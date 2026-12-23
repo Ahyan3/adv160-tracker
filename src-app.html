@@ -233,7 +233,7 @@ details{border-top:1px solid var(--line);margin-bottom:8px}summary{min-height:52
 #c-grip{position:absolute;right:-40px;bottom:-40px;width:40px;height:40px;border-radius:50%;background:var(--paint);border:3px solid #fff;touch-action:none;cursor:nwse-resize}
 #c-tg{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}#c-tg button{padding-inline:12px}#c-tg [aria-pressed=false]{background:var(--soft);color:var(--ink)}
 #c-say{min-height:3em;margin:10px 0}
-.three{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:8px;align-items:end}.three input{padding-inline:10px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:end}#c-say{white-space:pre-line;font-weight:600}#c-hand{margin:12px 0}.three{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:8px;align-items:end}.three input{padding-inline:10px}
 #c-tl{display:none}#c-form:has(#k-a:checked,#k-b:checked) #c-tl{display:block}.kinds{display:flex;gap:18px;flex-wrap:wrap}label.c input[type=radio]{width:24px}
 
 /* opening: lamps first, then the scooter behind them, then the name. Tap to skip. */
@@ -323,11 +323,10 @@ details{border-top:1px solid var(--line);margin-bottom:8px}summary{min-height:52
 <dialog id="wk" aria-labelledby="w-t"><h2 id="w-t" tabindex="-1" autofocus>Weekly check</h2><p class="sub" style="margin-bottom:12px">A quick look before you ride. Skip anything you did not look at. It is not an inspection.</p><label>Odometer (km)<input id="w-km" type="number" inputmode="decimal" step="any" min="0"></label><ul id="w-l"></ul><p id="w-err" role="alert"></p><div class="end"><button type="button" class="q" id="w-x">Cancel</button><button type="button" id="w-ok">Save check</button></div></dialog>
 <dialog id="zn" aria-labelledby="z-t"><h2 id="z-t" tabindex="-1" autofocus></h2><ul id="z-in"></ul><div class="end"><button type="button" class="q" data-x>Close</button></div></dialog>
 <dialog id="place"><h2 id="pl-t" tabindex="-1" autofocus>Put each dot on its part</h2><p class="sub" style="margin-bottom:12px">Drag the dots. With a keyboard, use the arrow keys.</p><div class="stage own" id="pl-s"></div><div class="acts" style="margin:12px 0 0"><button type="button" class="q" id="pl-f">Swap left and right</button></div><div class="end"><button type="button" class="q" id="pl-x">Cancel</button><button type="button" class="go" id="pl-ok">Save</button></div></dialog>
-<dialog id="chk"><form id="c-form" novalidate><h2>Check from a photo</h2>
+<dialog id="chk"><form id="c-form" novalidate><h2>Check from a photo</h2><p id="c-say" role="status"></p><div id="c-alt" class="acts" style="margin:0 0 10px" hidden></div>
 <div id="c-stage"><canvas id="c-img"></canvas><div id="c-box"><i id="c-grip"></i></div></div>
-<div id="c-tg"></div><div class="acts" style="margin:0"><button type="button" id="c-read">Read box</button><button type="button" class="q" id="c-zoom">Zoom in</button></div>
-<p id="c-say" role="status"></p>
-<div class="three"><label>Distance (km)<input id="c-km" type="number" inputmode="decimal" step="any" min="0"></label><label>Avg km/L<input id="c-avg" type="number" inputmode="decimal" step="any" min="0"></label><label>Battery V<input id="c-volts" type="number" inputmode="decimal" step="any" min="0"></label></div>
+<div class="two" style="margin-top:12px"><label>Distance (km)<input id="c-km" type="number" inputmode="decimal" step="any" min="0"></label><label>Avg km/L<input id="c-avg" type="number" inputmode="decimal" step="any" min="0"></label><label>Fuel bars (0 to 8)<input id="c-bars" type="number" inputmode="numeric" step="1" min="0" max="8"></label><label>Battery V<input id="c-volts" type="number" inputmode="decimal" step="any" min="0"></label></div>
+<details class="mix" id="c-hand"><summary>Read one number by hand</summary><div id="c-tg"></div><div class="acts" style="margin:0"><button type="button" id="c-read">Read box</button><button type="button" class="q" id="c-zoom">Zoom in</button></div></details>
 <fieldset class="kinds"><legend>That distance is</legend><label class="c"><input type="radio" name="c-kind" id="k-odo" value="odo">ODO</label><label class="c"><input type="radio" name="c-kind" id="k-a" value="a">Trip A</label><label class="c"><input type="radio" name="c-kind" id="k-b" value="b">Trip B</label></fieldset>
 <label id="c-tl">Total on the ODO screen, if you know it<input id="c-total" type="number" inputmode="decimal" step="any" min="0"></label>
 <label class="c"><input type="checkbox" id="c-run" checked>Engine was running</label>
@@ -624,7 +623,7 @@ function draw(){
   const L=tab!=='log'?[]:[...logs,...journal].sort(byNew).filter(l=>flt==='all'||l.type===flt);
   let mo='';const sums={};for(const l of L)if(l.cost){const m=l.date.slice(0,7);sums[m]=(sums[m]||0)+l.cost}
   $('logs').innerHTML=L.map(l=>{const m=l.date.slice(0,7),h=m===mo?'':`<h3 class="mo">${D(l.date).toLocaleDateString('en',{month:'long',year:'numeric'})}${sums[m]?`<span>${esc(money(sums[m]))}</span>`:''}</h3>`;mo=m;
-    const say=[near(l.date),l.severity&&'severity '+l.severity.toLowerCase(),l.trip&&'Trip '+l.trip.kind.toUpperCase()+' '+N(l.trip.val,1)+' km',l.km!=null&&(l.est?(l.low?'total at least ':'total about '):'')+N(l.km)+' km',l.type==='fuel'&&l.cost&&money2(l.cost/l.litres)+'/L',l.missed&&'refill missed before this',l.avg&&'dashboard '+l.avg+' km/L',l.volts&&l.volts+' V',l.looks&&Object.keys(l.looks).length&&(b=>b.length?b.map(x=>x[1]).join(', ')+' not right':Object.keys(l.looks).length+' looks, all fine')(LOOKS.filter(x=>l.looks[x[0]]==='bad')),l.type==='repair'&&done(l)&&'also done: '+done(l),l.parts&&'replaced: '+l.parts,l.book?.length&&done(l)&&bookOf(l),l.provider&&'at '+l.provider,l.mech&&'by '+l.mech,l.type!=='expense'&&ttl(l)!==l.note&&l.note,l.type==='expense'&&l.note].filter(Boolean).map(esc).join(', ');
+    const say=[near(l.date),l.severity&&'severity '+l.severity.toLowerCase(),l.trip&&'Trip '+l.trip.kind.toUpperCase()+' '+N(l.trip.val,1)+' km',l.km!=null&&(l.est?(l.low?'total at least ':'total about '):'')+N(l.km)+' km',l.type==='fuel'&&l.cost&&money2(l.cost/l.litres)+'/L',l.missed&&'refill missed before this',l.avg&&'dashboard '+l.avg+' km/L',l.volts&&l.volts+' V',l.bars!=null&&'fuel '+l.bars+' of 8 bars',l.looks&&Object.keys(l.looks).length&&(b=>b.length?b.map(x=>x[1]).join(', ')+' not right':Object.keys(l.looks).length+' looks, all fine')(LOOKS.filter(x=>l.looks[x[0]]==='bad')),l.type==='repair'&&done(l)&&'also done: '+done(l),l.parts&&'replaced: '+l.parts,l.book?.length&&done(l)&&bookOf(l),l.provider&&'at '+l.provider,l.mech&&'by '+l.mech,l.type!=='expense'&&ttl(l)!==l.note&&l.note,l.type==='expense'&&l.note].filter(Boolean).map(esc).join(', ');
     const jr=l.type==='journal'?`<span class="st${l.resolved?'':' '+l.status}">${esc(STATUS[l.status]+(l.resolved?', resolved '+fd(l.resolved):', open'))}</span>`+[l.obs,l.cause&&(l.causeOk?'Cause, confirmed by a mechanic: ':'Possible cause, unverified: ')+l.cause,l.resolution&&'Resolution: '+l.resolution].filter(Boolean).map(t=>`<span>${esc(t)}</span>`).join(''):'';
     return`<li>${h}<div class="cd"><button class="en" data-a="edit" data-id="${esc(l.id)}"><span class="ic ${l.type}${l.type==='journal'&&!l.resolved?' '+l.status:''}">${icon(l.lights?'camera':l.looks?'yes':l.type==='service'&&l.items?.length===1?ICON[ZONES.find(z=>z[2].includes(l.items[0]))?.[0]]||'service':l.type)}</span><span class="tx"><b>${esc(ttl(l))}</b><span>${say}</span>${jr}</span><b class="n amt">${l.cost?esc(money(l.cost)):''}</b></button>${l.files?.length?`<button class="t fv" data-a="view" data-id="${esc(l.id)}">${icon('image')}View ${l.files.length===1?'1 file':l.files.length+' files'}</button>`:''}</div></li>`}).join('')||`<li class="nil"><p>${flt==='all'?'Nothing here yet. Start with today\'s odometer.':'No '+KIND[flt].toLowerCase()+' entries yet.'}</p><button class="q" data-a="${flt==='all'?'odo':flt}" style="margin-top:12px">Add ${flt==='all'?'the odometer':/^[aeio]/.test(flt)?'an '+KIND[flt].toLowerCase()+' entry':'a '+KIND[flt].toLowerCase()+' entry'}</button></li>`;
   const paid=logs.filter(l=>l.cost),sum=a=>a.reduce((s,l)=>s+l.cost,0),all=sum(paid),kms=window.trips.kmLogs(logs).map(l=>l.km),span=kms.length?Math.max(...kms)-Math.min(...kms):0;
@@ -974,8 +973,9 @@ for(const i of['p-cam','p-pick'])$(i).onchange=e=>{
   const f=e.target.files[0];e.target.value='';if(!f)return;$('add').close();const was=care();
   if(!db||!got.logs){$('msg').textContent='Your log is still loading. Try again in a moment.';return}
   window.photoCheck(f,{last:odo(),say:t=>{$('msg').textContent=t},save:async v=>{
-    if(v.dist==null&&v.avg==null&&v.volts==null&&!v.lights.length)return'Nothing to save yet. Enter a number or tick a light.';
+    if(v.dist==null&&v.avg==null&&v.volts==null&&v.bars==null&&!v.lights.length)return'Nothing to save yet. Enter a number or tick a light.';
     if((v.avg!=null&&!(v.avg>0&&v.avg<100))||(v.volts!=null&&!(v.volts>=8&&v.volts<=18)))return'Check the average (under 100 km/L) and battery (8 to 18 V).';
+    if(v.bars!=null&&!(Number.isInteger(v.bars)&&v.bars>=0&&v.bars<=8))return'Fuel bars go from 0 to 8.';
     if(v.dist!=null&&!(v.dist>=0&&v.dist<1e6)||v.total!=null&&!(v.total>0))return'Check the distance. It should be a number above zero.';
     const now=Date.now(),d={date:today(),km:null};let note='';
     const total=v.dist==null?null:v.kind==='odo'?v.dist:v.total;
@@ -992,7 +992,7 @@ for(const i of['p-cam','p-pick'])$(i).onchange=e=>{
     }
     askedReset=null;
     try{
-      await db.collection('logs').add({type:'odo',...d,avg:v.avg,volts:v.volts,running:v.running,lights:v.lights,at:now});
+      await db.collection('logs').add({type:'odo',...d,avg:v.avg,volts:v.volts,...(v.bars!=null&&{bars:v.bars}),running:v.running,lights:v.lights,at:now});
       if(v.kind==='odo'&&total!=null)for(const l of window.trips.pairable(logs,now))await db.doc('logs/'+l.id).update({km:total,paired:true});
     }catch{return'Not saved. Try again.'}
     {const c=care();note=(note||'Panel check saved.')+(!was.now&&c.now&&c.n>1?' '+c.n+' weeks in a row.':'')+fresh()}setTimeout(()=>{$('msg').textContent=note},50);

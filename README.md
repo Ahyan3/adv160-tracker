@@ -12,7 +12,7 @@ Maintenance log and reminders for a Honda ADV160 (PHP, Asia/Manila). An Android 
 ## Features
 
 - Home: what is due next, the bike with tappable parts, and advice based on the log.
-- Photo of the panel: reads ODO, Trip A or Trip B on the phone (tesseract.js), and you confirm before it saves.
+- Photo of the panel: finds the panel and fills in ODO, Trip A or Trip B, the average, the fuel bars and lit warning lights, all on the phone (tesseract.js). You compare with the photo and save.
 - Log: services, fuel, expenses, problems, rides, with photos and files.
 - Costs and fuel use, with a six-month estimate from prices you paid.
 - Schedule: intervals by km and months, each labeled as from the manual, an estimate, or yours. Renewals too.
@@ -35,7 +35,7 @@ Maintenance log and reminders for a Honda ADV160 (PHP, Asia/Manila). An Android 
 
 ## Tests
 
-`npm test` after a build. The unit checks (`*t.mjs`, `*test.mjs`) run in Node, with PGlite for the database rules. The screen checks (`r2.js` to `r19.js`, `test.js`) need Playwright with Chromium, which is not in `package.json`.
+`npm test` after a build. The unit checks (`*t.mjs`, `*test.mjs`) run in Node, with PGlite for the database rules. The screen checks (`r2.js` to `r20.js`, `test.js`) need Playwright with Chromium, which is not in `package.json`.
 
 ## Rules
 

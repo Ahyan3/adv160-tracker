@@ -110,10 +110,10 @@ const turn=(src,deg)=>{const c=document.createElement('canvas');c.width=src.widt
 export const findPanel=solo(async(src,stop=()=>false)=>{
   const e=await worker('eng');await e.setParameters({tessedit_pageseg_mode:PSM.SPARSE_TEXT});
   // The panel is usually mid-photo, so look there first, straight and then tilted; the whole frame comes last.
-  for(const[H,rad,grow,deg,m]of[...[0,7,-7,14,-14,21,-21,28,-28].map(a=>[1200,.05,0,a,.2]),[1500,.03,0,0,.2],[1800,.03,1,0,0],[2400,.03,0,0,0]]){
+  for(const[H,rad,grow,deg,m]of[...[0,7,-7,14,-14,21,-21,28,-28].map(a=>[1200,.05,0,a,.2]),[1500,.03,0,0,.2],[700,.08,0,0,.2],[800,.12,0,0,.1],[1800,.03,1,0,0],[2400,.03,0,0,0]]){
     if(stop())return null;
     const img=deg?turn(src,deg):src,ox=img.width*m,oy=img.height*m,ch=img.height*(1-2*m);
-    if(H>ch*1.6)continue;
+    if(H>ch*2.1)continue;
     const{data}=await e.recognize(prep(img,[ox,oy,img.width*(1-2*m),ch],{invert:true,grow,H,rad}),{},{blocks:true}),k=ch/H;
     for(const b of data.blocks||[])for(const p of b.paragraphs)for(const l of p.lines){
       const a=l.words.find(q=>/AVG/i.test(q.text)),c=l.words.find(q=>/CONS/i.test(q.text));
@@ -123,9 +123,35 @@ export const findPanel=solo(async(src,stop=()=>false)=>{
       const d=Math.atan2(C[1]-A[1],C[0]-A[0]),fine=Math.abs(d)>.02,cx=img.width/2,cy=img.height/2,co=Math.cos(d),si=Math.sin(d);
       const [x,y]=fine?[cx+(L[0]-cx)*co+(L[1]-cy)*si,cy-(L[0]-cx)*si+(L[1]-cy)*co]:L,u=Math.hypot(C[0]-A[0],C[1]-A[1]);
       const all=deg-(fine?d*180/Math.PI:0);
-      return{img:all?turn(src,all):src,deg:all,avg:[x+.62*u,y+.17*u,.98*u,.52*u],low:[x-.04*u,y+.94*u,1.95*u,.6*u],label:[x+1.2*u,y+.76*u,1.05*u,.36*u]};
+      return{img:all?turn(src,all):src,deg:all,at:[x,y,u],avg:[x+.62*u,y+.17*u,.98*u,.52*u],low:[x-.04*u,y+.94*u,1.95*u,.6*u],label:[x+1.2*u,y+.76*u,1.05*u,.36*u]};
     }
   }
   return null;
 });
+// Fuel bars and warning lamps sit at fixed places from the "AVG CONS." label. at = [x, y, width of that label].
+const LAMP={abs:[-2.6,2.86],temp:[-.29,2.94],engine:[.47,2.94],tc:[-1,-2.4]};
+export function readExtras({img,at:[x,y,u]}){
+  const cut=(a,b,w,h,W,H)=>{const c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');g.imageSmoothingQuality='high';g.drawImage(img,x+a*u,y+b*u,w*u,h*u,0,0,W,H);return g.getImageData(0,0,W,H).data};
+  // 100 columns per label width, 2 rows per .05
+  const W=230,X=-2.35,d0=cut(X,1.1,2.3,.8,W,32),row=(j,n)=>{const o=new Float32Array(W);for(let i=0;i<W;i++){for(let q=j;q<j+n;q++){const k=(q*W+i)*4;o[i]+=(d0[k]+d0[k+1])/2/n}}return o};
+  const mean=(L,a,b)=>{let v=0,n=0;a=Math.max(0,Math.round(a));b=Math.min(W,Math.round(b));for(let i=a;i<b;i++,n++)v+=L[i];return n?v/n:0};
+  // Find the row where both closing brackets of the gauge show, then compare each of its 8 cells with the strip above.
+  let top=0,at=null;
+  for(let j=14;j<25;j++){const on=row(j,3);for(let R=172;R<196;R++){const r=mean(on,R,R+3)-mean(on,R+5,R+9);if(r<18||r<=top)continue;for(let w=16;w<=18;w+=.25){const l=R-8*w-7,e=mean(on,l,l+3)-mean(on,l-9,l-4);if(Math.min(e*2.2,r)>top){top=Math.min(e*2.2,r);at={j,R,w}}}}}
+  let bars=null;
+  if(at){
+    // the darker part of the strip above, because "km/h" is printed there
+    const{j,R,w}=at,px=(a,b,y0,y1,f)=>{const v=[];for(let q=Math.max(0,y0);q<y1;q++)for(let i=Math.round(a);i<b;i++){const k=(q*W+i)*4;v.push((d0[k]+d0[k+1])/2)}return v.sort((m,n)=>m-n)[v.length*f|0]};
+    const lit=[...Array(8)].map((_,k)=>{const a=R-(8-k)*w-1+w*.3,b=a+w*.4;return px(a,b,j,j+3,.5)-px(a,b,j-13,j-7,.3)});
+    let n=0;while(n<8&&lit[n]>top*.33)n++;
+    if(n&&(n===8||(lit[n]<top*.12&&Math.min(...lit.slice(0,n))>Math.max(...lit.slice(n)))))bars=n; // the first empty bar must be clearly empty
+  }
+  const lamps=[];
+  for(const k in LAMP){
+    const[a,b]=LAMP[k],d=cut(a-.36,b-.36,.72,.72,48,48);let n=0;
+    for(let i=0;i<d.length;i+=4){const r=d[i],g=d[i+1],l=d[i+2],m=Math.max(r,g,l),s=m-Math.min(r,g,l);if(r===m&&m>170&&s>m*.6&&g<r*.92)n++}
+    if(n>48*48*.03)lamps.push(k);
+  }
+  return{bars,lamps};
+}
 export const _prep=prep;
