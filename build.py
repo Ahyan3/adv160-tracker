@@ -39,4 +39,4 @@ import glob
 o=w/'ocr';o.mkdir()
 for f in ['node_modules/tesseract.js/dist/worker.min.js','ocr/ssd_int.traineddata','ocr/eng.traineddata',*glob.glob('node_modules/tesseract.js-core/*lstm.wasm.js')]:shutil.copy(f,o)
 if not os.path.exists('cover.jpg'):shutil.copy('cover.sample.jpg','cover.jpg')  # your own photo goes in cover.jpg, which git ignores
-for f in('cover.jpg','bike.webp','paint.png'):shutil.copy(f,w)
+for f in('cover.jpg','bike.webp','paint.png','shape.png','wheel.webp'):shutil.copy(f,w)

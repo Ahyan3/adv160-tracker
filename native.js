@@ -7,6 +7,7 @@ import {App} from '@capacitor/app';
 import seed from './seed.json';
 import {advise,TIPS} from './advice.js';
 import * as bike from './bike.js';
+import {ride} from './ride.js';
 import {streak,stickers} from './care.js';
 import {icon} from './icons-ui.js';
 import {LOGO} from './logo.js';
@@ -27,7 +28,7 @@ import {forecast} from './forecast.js';
 import {historyPdf} from './pdf.js';
 import './check.js';
 window.trips=trips;window.fuel=fuel;window.fuelSolve=solve;window.GEAR=GEAR;window.LEARN={TABS,ITEMS,SEEN,TOPICS,RCHECKED};window.BOOK={booklet,nameOf};
-window.forecast=forecast;window.shinroAdvise=advise;window.ui={LOGO,icon,...bike,streak,stickers,TIPS,PARTS,ART,art,thumb};
+window.forecast=forecast;window.shinroAdvise=advise;window.ui={LOGO,icon,ride,...bike,streak,stickers,TIPS,PARTS,ART,art,thumb};
 const Viewer=registerPlugin('Viewer'),DRAFT='shinro-draft';
 const root=document.documentElement;try{const t=localStorage.getItem('shinro-theme');if(t==='light'||t==='dark')root.dataset.theme=t}catch{}
 if(Capacitor.isNativePlatform())window.buzz=kind=>Viewer.buzz({kind}).catch(()=>{});

@@ -1,6 +1,6 @@
 {
   "name": "adv160-tracker",
-  "version": "2.5.0",
+  "version": "2.6.0",
   "description": "Offline maintenance log and reminders for a Honda ADV160",
   "scripts": {
     "build": "python3 build.py",
