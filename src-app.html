@@ -820,6 +820,7 @@ function view(l){
   $('v-in').onclick=async e=>{const b=e.target.closest('[data-o]');if(b)try{await window.att.open(l.files[b.dataset.o])}catch(x){b.textContent=x.user||'This file could not be opened.'}};
   $('vw').showModal();
 }
+let askedStep=null;
 const changed=(a,b)=>['km','months','first','firstMonths'].some(k=>(a[k]||null)!=(b[k]||null));
 const vals=()=>{const v={};for(const k of FORMS[cur.kind]||[]){if(k==='files'){v.files=[...cur.files];continue}if(k==='items'){v.items=[...document.querySelectorAll('[data-i]:checked')].map(e=>e.dataset.i);continue}if(k==='book'){const l=[...document.querySelectorAll('[data-bk]:checked')].map(e=>e.dataset.bk);if(l.length||cur.had)v.book=l;continue}const e=$('f-'+k);v[k]=e.type==='checkbox'?e.checked:e.type==='number'?(e.value===''?null:Number(e.value)):e.value.trim()}return v};
 function check(k,v){
@@ -836,10 +837,14 @@ function check(k,v){
   if(k==='paper'){if(!v.name)return'Give it a name.';if(!v.dueDate)return'Pick the expiry date.'}
   if(k==='renew'&&!v.dueDate)return'Pick the new expiry date.';
   if(k==='item'){if(!v.name)return'Give it a name.';if(!v.ikm&&!v.months&&!items.find(i=>i.id===cur.id)?.renew)return'Set a distance, a number of months, or both.';if((v.src==='manual'||v.src==='dealer')&&!v.srcNote&&!items.find(i=>i.id===cur.id)?.renew)return'Write the source, such as the booklet page or the dealer\u2019s name. Without one, choose Owner-defined or Estimated.';if(v.srcDate>today())return'The date checked is in the future.'}
+  if(v.km>999999)return'The odometer has six digits at most. Check the number.';
   if(v.km!=null&&v.date){
     const o=logs.filter(l=>l.km!=null&&!l.est&&l.id!==cur.id),lo=Math.max(0,...o.filter(l=>l.date<v.date).map(l=>l.km)),hi=Math.min(Infinity,...o.filter(l=>l.date>v.date).map(l=>l.km));
     if(v.km<lo)return'An earlier entry already reads '+N(lo)+' km. Check the number or the date.';
     if(v.km>hi)return'A later entry reads only '+N(hi)+' km. Check the number or the date.';
+    // One digit too many would block every later reading, so a very large step is asked about once.
+    const p=o.filter(l=>l.date<=v.date&&l.km<=v.km).sort((a,b)=>b.km-a.km)[0];
+    if(p&&v.km-p.km>1000*(days(p.date,v.date)+1)&&askedStep!==v.km){askedStep=v.km;return N(v.km)+' km is '+N(v.km-p.km)+' km more than on '+fd(p.date)+'. If that is right, save again.'}
   }
 }
 async function save(){
@@ -869,14 +874,14 @@ async function save(){
   if(id){await db.doc('logs/'+id).update(old?.est&&v.km!==old.km?{...v,est:false,low:false}:v);return'Changes saved.'+fresh()}
   const now=Date.now(),tie=k==='odo'&&v.date===today()?window.trips.pairable(logs,now):[];
   const n=await db.collection('logs').add({type:k,...v,at:now});
-  for(const l of tie)await db.doc('logs/'+l.id).update({km:v.km,paired:true});
+  try{for(const l of tie)await db.doc('logs/'+l.id).update({km:v.km,paired:true})}catch(x){await db.doc('logs/'+n.id).delete().catch(()=>{});throw x} // half a save would be entered twice
   undo=async()=>{await db.doc('logs/'+n.id).delete();for(const{id:i,...l}of tie)await db.doc('logs/'+i).set(l)};
   return praise(k,v,was);
 }
 $('f').onsubmit=async e=>{
   e.preventDefault();if(busy||!db)return;busy=true;undo=null;$('fs').disabled=true;$('ferr').textContent='';
   try{const t=await save();$('dlg').close();window.buzz?.('ok');if(t)setTimeout(()=>{good=t;$('msg').textContent=t},30)}
-  catch(x){if($('f-more')&&/date|future|mechanic/i.test(x?.user||''))$('f-more').open=true;$('ferr').textContent=x?.user||(x?.code==='quota_exceeded'?'Storage is full. Delete old entries, then try again.':'Not saved. Check your connection and press Save again.');mark(x?.user||'');window.buzz?.('no')}
+  catch(x){if($('f-more')&&/date|future|mechanic/i.test(x?.user||''))$('f-more').open=true;$('ferr').textContent=x?.user||(x?.message==='locked'?'Not saved. This log needs the newer version of the app. Install that first.':'Not saved. Free some phone storage, then press Save again.');mark(x?.user||'');window.buzz?.('no')}
   busy=false;$('fs').disabled=false;
 };
 $('undo').onclick=async()=>{const f=undo;undo=null;$('undo').hidden=true;if(f)try{await f();$('msg').textContent='Undone.'}catch{$('msg').textContent='That could not be undone. Edit the entry in the Log.'}};
@@ -912,7 +917,7 @@ $('w-ok').onclick=async()=>{
     const c=care(),n=Object.values(looks).filter(x=>x==='bad').length;
     const t='Weekly check saved.'+(n?' '+n+(n===1?' thing is':' things are')+' in your journal. Have '+(n===1?'it':'them')+' looked at.':'')+(!was.now&&c.now&&c.n>1?' '+c.n+' weeks in a row.':'')+fresh();
     $('wk').close();window.buzz?.('ok');if(location.hash&&location.hash!=='#home')location.hash='#home';setTimeout(()=>{lamp();good=t;$('msg').textContent=t},40);
-  }catch{$('w-err').textContent='Not saved. Free some phone storage, then try again.'}
+  }catch{for(const p of made)await db.doc(p).delete().catch(()=>{});$('w-err').textContent='Not saved. Free some phone storage, then try again.'}
   busy=false;
 };
 $('fx').onclick=()=>$('dlg').close();

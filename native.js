@@ -23,6 +23,7 @@ import {zip,data,open as openBackup} from './backup.js';
 import {saveFile,loadFile,dropFile,filesOf,sweep,b64,un64,addFile,urlOf,uriOf} from './files.js';
 import {account} from './account.js';
 import {hash} from './sync.js';
+import {mirror} from './mirror.js';
 import * as B from './bikes.js';
 import {forecast} from './forecast.js';
 import {historyPdf} from './pdf.js';
@@ -43,6 +44,17 @@ window.att={add:addFile,url:urlOf,
 const subs=new Set();
 const blank=()=>({items:structuredClone(seed),logs:{},settings:{main:{currency:'₱',kmDay:null}}});
 const store=openStore(localStorage,blank);let acct=null;
+// Browser storage can lose its last seconds, or everything. The copy in a file is then put back.
+const copy=mirror({read:async n=>(await Filesystem.readFile({path:n,directory:Directory.Data,encoding:'utf8'})).data,write:(n,data)=>Filesystem.writeFile({path:n,directory:Directory.Data,data,encoding:'utf8'})});
+async function heal(){
+  if(store.locked)return false;const n0=store.saved,had=store.stamp,c=await copy.newest();if(!c)return true;
+  if(store.lost){ // anything entered in the meantime is kept too
+    const s=migrate(c.state),S=store.state,bare=!store.note;
+    store.commit({...s,logs:{...s.logs,...S.logs},journal:{...s.journal,...S.journal}});store.said(bare?'':'Your log could not be read, so the app opened its second copy. Check your newest entries.');
+    tell();$('n-store').textContent=store.note;$('n-store').hidden=!store.note;say('Your log was brought back from its second copy.');
+  }else if(had>0&&c.stamp>had&&store.saved===n0){store.commit(migrate(c.state));tell()}
+  return true;
+}
 // The bike that is open on this phone. '' is the first one.
 const OPEN='shinro-bike';let P=localStorage.getItem(OPEN)||'';
 const known=()=>{if(P&&!store.state.settings[P+'profile']){P='';localStorage.removeItem(OPEN);window.shinroSwitched?.()}};known();
@@ -83,8 +95,9 @@ const note=n=>({id:n.id,title:n.title,body:n.body,isExactNotification:false,sche
 async function sync(){
   if(running||!allowed)return;running=true;
   try{while(want){const w=want;want=null;
-    const p=(await LN.getPending()).notifications.filter(n=>n.id!==TEST&&n.id!==LONG);if(p.length)await LN.cancel({notifications:p.map(({id})=>({id}))});
-    if(w.length)await LN.schedule({notifications:w.map(note)});
+    // New ones first (the same day replaces itself), then the leftovers go. Closed halfway, there are still alerts.
+    const on=new Set(w.map(n=>n.id));if(w.length)await LN.schedule({notifications:w.map(note)});
+    const p=(await LN.getPending()).notifications.filter(n=>n.id!==TEST&&n.id!==LONG&&!on.has(n.id));if(p.length)await LN.cancel({notifications:p.map(({id})=>({id}))});
   }}catch(e){say('Reminders could not be set. Close and reopen the app to try again.')}
   running=false;
 }
@@ -121,7 +134,11 @@ addEventListener('DOMContentLoaded',()=>{
   const lastMade=()=>{const t=LS.getItem(MADE);$('b-at').textContent=t?'Last backup: '+when(t)+'.':'No backup made yet.';$('b-undo').hidden=!js(BEFORE)};
   let working=false;const alone=f=>async(...a)=>{if(working)return;working=true;try{await f(...a)}finally{working=false;lastMade()}};
   $('b-save').onclick=alone(async()=>{
-    const s=store.state,cover=LS.getItem(COVER),made=new Date(),directory=Directory.Cache,path='adv160-tracker-backup-'+iso(made)+'.zip';
+    const s0=store.state,cover=LS.getItem(COVER),made=new Date(),directory=Directory.Cache,path='adv160-tracker-backup-'+iso(made)+'.zip';
+    // A photo can be missing after moving to a new phone. The backup is still made, without it.
+    say('Checking the photos');const gone=[];for(const f of new Map(filesOf(s0).map(f=>[f.path,f])).values())try{await Filesystem.stat({path:f.path,directory:Directory.Data})}catch{gone.push(f)}
+    if(gone.length&&!confirm((gone.length===1?'1 photo or file is':gone.length+' photos or files are')+' no longer on this phone: '+gone.slice(0,3).map(f=>f.name).join(', ')+(gone.length>3?' and more':'')+'.\n\nMake the backup without '+(gone.length===1?'it':'them')+'? Everything else is included.'))return say('No backup was made.');
+    const no=new Set(gone.map(f=>f.path)),fit=c=>Object.fromEntries(Object.entries(c||{}).map(([i,x])=>[i,x.files?.some(f=>no.has(f.path))?{...x,files:x.files.filter(f=>!no.has(f.path)),...(x.own?{own:false}:{})}:x])),s=no.size?{...s0,logs:fit(s0.logs),journal:fit(s0.journal),settings:fit(s0.settings)}:s0;
     say('Making the backup');
     try{
       try{for(const f of(await Filesystem.readdir({path:'',directory})).files)if(/^adv160-tracker-backup-/.test(f.name))await Filesystem.deleteFile({path:f.name,directory})}catch{}
@@ -149,9 +166,10 @@ addEventListener('DOMContentLoaded',()=>{
     settle();tell();lastMade();
   };
   // Finishes the cover part of a restore, also after the app was closed in the middle of one.
-  const settle=()=>{const n=js(NEXT);if(n&&n.id===store.state.restored){if(n.cover)LS.setItem(COVER,n.cover);else LS.removeItem(COVER)}LS.removeItem(NEXT)};
+  const settle=()=>{const n=js(NEXT);LS.removeItem(NEXT);if(n&&n.id===store.state.restored)try{if(n.cover)LS.setItem(COVER,n.cover);else LS.removeItem(COVER)}catch{say('The cover photo did not fit on this phone.')}};
   settle();lastMade();
-  if(!store.note)sweep([store.state,js(K.last),js(BEFORE)?.state,{logs:{d:js(DRAFT)?.v}}]);
+  // Unused photos are cleared only when the log is known to be whole.
+  heal().then(whole=>{store.onSave(t=>copy.keep(t,store.state));if(whole)copy.keep(Math.max(store.stamp,1),store.state);if(whole&&!store.lost&&!store.note)return sweep([store.state,js(K.last),js(BEFORE)?.state,{logs:{d:js(DRAFT)?.v}}])}).catch(()=>{store.onSave(t=>copy.keep(t,store.state))});
   // The cover lives apart from the log, so a large photo can never block saving an entry.
   // The first bike's cover is as it always was. Another bike has its own, kept with its other photos.
   const NONE='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200"><path fill="#8b979f" d="M0 0h320v200H0z"/><path fill="none" stroke="#f4f6f7" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" d="M110 118a18 18 0 1 0 .1 0M210 118a18 18 0 1 0 .1 0M128 136h50l20-46h-32l-20 20-26-6M198 90l-7-32h20"/></svg>');
@@ -170,7 +188,7 @@ addEventListener('DOMContentLoaded',()=>{
     const f=e.target.files[0];e.target.value='';if(!f)return;
     if(P){const id=P;try{const a=await addFile(f);put('settings',id+'cover',{files:[a]});say('Cover photo changed.')}catch(x){say(x?.user||'That photo could not be used. Try another one.')}return}
     try{const b=await createImageBitmap(f,{imageOrientation:'from-image'}),k=Math.min(1,1280/Math.max(b.width,b.height)),c=document.createElement('canvas');
-      c.width=b.width*k;c.height=b.height*k;c.getContext('2d').drawImage(b,0,0,c.width,c.height);localStorage.setItem(COVER,c.toDataURL('image/jpeg',.82));show();acct?.changed();say('Cover photo changed.')}
+      c.width=b.width*k;c.height=b.height*k;c.getContext('2d').drawImage(b,0,0,c.width,c.height);let u,q=.82;do{u=c.toDataURL('image/jpeg',q);q-=.15}while(u.length>8e5&&q>.2);localStorage.setItem(COVER,u);show();acct?.changed();say('Cover photo changed.')}
     catch{say('That photo could not be used. Try another one.')}
   };
   // The account keeps the same records online. The phone's copy stays the one the app works from.
@@ -183,7 +201,7 @@ addEventListener('DOMContentLoaded',()=>{
     const f=e.target.files[0];e.target.value='';if(!f)return;
     say('Checking the backup');let b;
     try{b=await openBackup(f)}catch(x){return say((x.code==='newer'?'That backup was made by a newer version of this app. Update the app first.':x.code==='damaged'?'That backup is damaged'+(x.message&&x.message!=='damaged'?' ('+x.message+' cannot be read)':'')+'.':'That file is not an ADV160 Tracker backup.')+' Nothing was changed.')}
-    if(!confirm('Replace everything in the app?\n\nBackup'+(b.made?' from '+when(b.made):'')+': '+count(b.state)+'.\nIn the app now: '+count(store.state)+'.\n\nYou can undo this until the next restore.'))return say('Nothing was changed.');
+    if(!confirm('Replace everything in the app?\n\nBackup'+(b.made?' from '+when(b.made):'')+': '+count(b.state)+'.\nIn the app now: '+count(store.state)+'.\n\n'+(acct?.on?'You are logged in, so what is saved online and on your other phones is replaced too.\n\n':'')+'You can undo this until the next restore.'))return say('Nothing was changed.');
     const made=[];
     try{
       const to={};for(const x of filesOf(b.state))if(!to[x.path]){to[x.path]=await saveFile(await b.files.get(x.path)(),x.mime);made.push(to[x.path])}

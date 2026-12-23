@@ -23,7 +23,7 @@ Maintenance log and reminders for a Honda ADV160 (PHP, Asia/Manila). An Android 
 ## Where things are
 
 - `src-app.html`: screens and styles. `native.js`: entry point that joins the modules and the phone features.
-- `store.js` storage and upgrades, `backup.js` backup file, `sync.js` and `account.js` online copy, `remind.js` alerts, `care.js`, `fuel.js`, `trip.js`, `forecast.js`, `booklet.js`, `bikes.js`, `pdf.js`.
+- `store.js` storage and upgrades, `mirror.js` second copy of the log as a file, `backup.js` backup file, `sync.js` and `account.js` online copy, `remind.js` alerts, `care.js`, `fuel.js`, `trip.js`, `forecast.js`, `booklet.js`, `bikes.js`, `pdf.js`.
 - `ride.js`: the turning bike (WebGL). `mk3d.py` makes its `shape.png` and `wheel.webp` from `bike.webp`.
 - `check.js`, `ocr.js`, `ocr/`: panel reading.
 - `accessories.js`, `riding.js`, `parts.js`, `advice.js`: the text and drawings.

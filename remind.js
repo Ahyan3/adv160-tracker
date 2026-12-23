@@ -31,7 +31,7 @@ export function plan(ds,lastRead,now=new Date(),since={}){
   }
   // One date for one bike, or [[date, bike name]] for several.
   const many=Array.isArray(lastRead);
-  for(const[r,n]of many?lastRead:lastRead?[[lastRead]]:[])for(const k of[7,14,21,28])push(at9(r,k),n?'Update the odometer of '+n:'Update your odometer','A fresh reading keeps your service reminders accurate.');
+  for(const[r,n]of many?lastRead:lastRead?[[lastRead]]:[])for(const k of[7,14,21,28,56,84,112,140,168])push(at9(r,k),n?'Update the odometer of '+n:'Update your odometer','A fresh reading keeps your service reminders accurate.');
   return Object.keys(day).sort().slice(0,60).map(k=>{
     const x=day[k],id=+k.replace(/-/g,'');
     return x.length===1?{...x[0],id}:{id,at:x[0].at,title:x.length+' reminders for your '+(many?'bikes':'ADV160'),body:x.map(y=>y.title).join('. ')+'.'};

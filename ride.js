@@ -72,7 +72,7 @@ export function ride(el,{calm,changed}){
     changed?.({turned:t,still:still||calm(),yaw:S.yaw,zoom:S.zoom});
   }
   function frame(now){
-    raf=0;const go=moving()&&seen&&!document.hidden,dt=Math.min(.1,(now-last)/1000);
+    raf=0;const go=moving()&&seen&&!document.hidden&&!document.querySelector('dialog[open]'),dt=Math.min(.1,(now-last)/1000);
     if(go&&now-last<30){raf=requestAnimationFrame(frame);return} // about 30 pictures a second is enough and saves battery
     last=now;speed+=((go?1:0)-speed)*Math.min(1,dt*2.2);if(!go&&(speed<.02||!seen||document.hidden))speed=0;
     spin=(spin+dt*speed*5.2)%(Math.PI*2*112*102);clock+=dt*speed;el.classList.toggle('going',go&&speed>.1);
@@ -90,7 +90,7 @@ export function ride(el,{calm,changed}){
     cv.addEventListener('webglcontextlost',()=>{G=null;box.remove();el.classList.remove('live');S.yaw=0;place()});
   })().catch(()=>{G=null;el.classList.remove('live')});
   new IntersectionObserver(l=>{seen=l.at(-1).isIntersecting;if(seen)kick()},{threshold:.15}).observe(el);
-  document.addEventListener('visibilitychange',kick);addEventListener('resize',()=>{size();place();kick()});
+  document.addEventListener('visibilitychange',kick);document.addEventListener('close',kick,true);addEventListener('resize',()=>{size();place();kick()});
   // One finger turns, two fingers zoom and move. An up or down swipe still scrolls the page.
   const F=new Map;let drag=null,pinch=null,moved=false;
   const two=()=>{const[a,b]=[...F.values()],r=el.getBoundingClientRect(),k=W/r.width;return{d:Math.hypot(a.x-b.x,a.y-b.y)||1,x:((a.x+b.x)/2-r.left)*k-W/2,y:((a.y+b.y)/2-r.top)*k-H/2}};
