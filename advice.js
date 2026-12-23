@@ -28,6 +28,7 @@ export function advise(ds,logs,kml,journal=[]){
   if(chk){
     const oil=logs.some(l=>(l.type==='service'||l.type==='repair')&&l.items?.includes('oil')&&byNew(l,chk)<=0);
     ['temp','engine','abs','tc','oil','fuel'].forEach((k,i)=>{if(!chk.lights.includes(k)||(k==='oil'&&oil))return;const L=LIGHTS[k];add(i-10,k!=='fuel',L[1],L[0]+', from your last check',L[2])});
+    if(chk.bars!=null&&chk.bars<=1&&!chk.lights.includes('fuel')&&!logs.some(l=>l.type==='fuel'&&byNew(l,chk)<=0))add(-4.5,false,'Refuel soon.','Fuel showed '+chk.bars+' of 8 bars on your last check','Do not run the tank dry.');
     const v=chk.volts;
     if(v){
       if(chk.running?v<13||v>15:v<12.4)add(-4,true,chk.running?'Have the battery and charging system tested.':'Charge the battery and have it tested.',v+' V with the engine '+(chk.running?'running':'off')+' (general guide, not a Honda limit)','Do not leave the ignition on with the engine off.');

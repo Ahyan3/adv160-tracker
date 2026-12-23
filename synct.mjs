@@ -7,7 +7,7 @@ let T=1e12,down=false;const cloud={},P=n=>`att/00000000-0000-4000-8000-000000000
 const q=async(u,s,a)=>{if(down)throw Error('offline');await db.exec(`set role authenticated;select set_config('request.uid','${u}',false)`);try{return(await db.query(s,a)).rows}finally{await db.exec('reset role')}};
 function phone(user,state){
   const m={},ls={getItem:k=>m[k]??null,setItem:(k,v)=>{m[k]=String(v)},removeItem:k=>delete m[k]},F={},p={s:state,F,m,user};
-  const make=()=>createSync({ls,now:()=>T,read:()=>structuredClone(p.s),apply:o=>{for(const k in o)if(o[k]===null)delete p.s[k];else p.s[k]=o[k]},
+  const make=()=>createSync({ls,now:()=>T,read:()=>structuredClone(p.s),apply:o=>{if(p.full)throw Error('full');for(const k in o)if(o[k]===null)delete p.s[k];else p.s[k]=o[k]},
     files:{get:async x=>F[x]??null,has:async x=>x in F,put:async(x,f)=>{F[x]=f}},
     api:{page:3,pull:async c=>{const r=(await q(p.user,'select coll,id,data,deleted,changed::float8 changed,rev::float8 rev from docs where rev>$1 order by rev limit 3',[c]));p.hook?.();return r},
       push:async rows=>{for(const r of rows)await q(p.user,'insert into docs(coll,id,data,deleted,changed) values($1,$2,$3,$4,$5) on conflict(user_id,coll,id) do update set data=excluded.data,deleted=excluded.deleted,changed=excluded.changed',[r.coll,r.id,r.data,r.deleted,r.changed]);if(p.cut){p.cut=false;throw Error('cut')}},
@@ -29,4 +29,12 @@ A.equal(sound('logs','x',{type:'odo',date:'2026-01-01',km:-4}),false);A.equal(so
 await q(U,`insert into docs(coll,id,data,changed) values('logs','evil','{"type":"odo","date":"x"}',5)`);await a.go();A(!a.s['logs/evil']);console.log('ok   damaged or unsafe records are not let in');
 const c=phone(V,{'logs/z':odo(1)});c.y.link(V);await c.go();A.deepEqual(Object.keys(c.s),['logs/z']);await a.go();A(!a.s['logs/z']);console.log('ok   accounts never see each other');
 b.m[META]='broken';b.reopen();A.equal(b.y.user,null);b.y.link(U);await b.go();same(a,b);console.log('ok   lost sync notes rebuild without loss');
-for(let i=0;i<40;i++){const w=[a,b][i%2],k='logs/r'+(i*7%9);if(i%5===4)delete w.s[k];else w.s[k]=odo(1000+i);w.y.waiting;T+=10;if(i%3===0)await w.go().catch(()=>{});if(i%8===7)w.reopen()}await a.go();await b.go();await a.go();same(a,b);console.log('ok   40 mixed edits end the same on both phones');console.log('sync ok');process.exit(0);
+for(let i=0;i<40;i++){const w=[a,b][i%2],k='logs/r'+(i*7%9);if(i%5===4)delete w.s[k];else w.s[k]=odo(1000+i);w.y.waiting;T+=10;if(i%3===0)await w.go().catch(()=>{});if(i%8===7)w.reopen()}await a.go();await b.go();await a.go();same(a,b);console.log('ok   40 mixed edits end the same on both phones');
+// 2.7: weak spots found in the review
+{const s0=structuredClone(a.s);a.s={'items/oil':{name:'Oil',km:6400}};a.reopen();a.y.relink();A.equal(a.y.waiting,0);await a.go();await b.go();A.equal(hash(a.s),hash(s0));same(a,b);console.log('ok   a phone that lost its log gets it back and never empties the account')}
+{const t0=T;T-=9e8;a.s['logs/late']=odo(5000);await a.y.run();a.s['logs/late']=odo(5001);a.y.waiting;await a.y.run();T=t0;await b.go();await a.go();same(a,b);
+ b.s['logs/late']=odo(5002);await b.go();await a.go();const t1=T;T-=9e8;a.s['logs/late']=odo(5003);a.y.waiting;await a.y.run();T=t1;await b.go();await a.go();A.equal(b.s['logs/late'].km,5003);same(a,b);console.log('ok   an edit counts even when the phone clock is behind')}
+{b.s['logs/full']=odo(6000);await b.go();a.full=true;await A.rejects(a.go());await A.rejects(a.go());a.full=false;await a.go();await b.go();same(a,b);A.equal(a.s['logs/full'].km,6000);console.log('ok   a full phone never sends old data back')}
+{await q(U,`update docs set data='{"type":"odo","date":"2026-12-01","km":77}',changed=changed+1 where id='evil'`);await a.go();a.reopen();await a.go();A.equal(a.s['logs/evil'].km,77);await q(U,`insert into docs(coll,id,data,changed) values('logs','new','{"type":"hologram","date":"2026-12-01"}',5)`);await a.go();A(!a.s['logs/new']);A(JSON.parse(a.m[META]).odd);a.reopen();await a.go();A(!a.s['logs/new']);A(JSON.parse(a.m[META]).odd);console.log('ok   records this version cannot read are tried again at each start')}
+{const x=phone(U,{'logs/mine':ex(12)});x.F[P(12)]='p';x.y.link(U);const up=x.go().catch(e=>e.message);x.hook=()=>{x.hook=null;x.y.unlink();x.y.link(V)};const r=await up;A.match(String(r),/changed/);A.equal((await q(V,`select count(*)::int n from docs where id='mine'`))[0].n,0);console.log('ok   changing accounts in the middle never sends one log to the other')}
+console.log('sync ok');process.exit(0);

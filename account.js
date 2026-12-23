@@ -24,6 +24,7 @@ export function account({store,ls,tell,say,wipe,keep,cover,setCover,files}){
       upload:async(p,f)=>{const{error:e}=await box().upload(me.id+'/'+p,f,{contentType:f.type});if(e&&!(+(e.statusCode||e.status)===409||/exists/i.test(e.message)))throw e},
       download:async p=>{const r=await box().download(me.id+'/'+p);if(r.error){if(gone(r.error)||+(r.error.originalError?.status)===400)return null;throw r.error}return r.data},
       erase:async l=>{ok(await box().remove(l.map(p=>me.id+'/'+p)))}}});
+  if(store.lost)sync.relink();
   async function run(loud){
     if(!me||sync.user!==me.id)return;clearTimeout(timer);state='Saving online';line();
     try{const r=await sync.run();state='';if(loud||r?.odd||r?.lost?.length)say(r?.odd?'Synced, but '+r.odd+' damaged records online were left out.':r?.lost?.length?'Synced, but '+r.lost.length+' photos are missing from this phone, so they are not online.':'Everything is saved online.')}
@@ -32,7 +33,7 @@ export function account({store,ls,tell,say,wipe,keep,cover,setCover,files}){
   }
   const soon=(ms=2500)=>{if(me){clearTimeout(timer);timer=setTimeout(run,ms)}};
   const status=()=>{const n=sync.waiting;return state||(n?n+(n===1?' change is':' changes are')+' waiting to be saved online.':sync.at?'Everything is saved online. Last checked '+new Date(sync.at).toLocaleString('en',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'})+'.':'Not saved online yet.')};
-  function line(){$('m-account').textContent=me?me.email:'Save your log online and use it on another phone';if($('ac-s'))$('ac-s').textContent=me?status():''}
+  function line(){$('m-account').textContent=me?me.email:ls.getItem(OWNER)?'You are logged out. New entries are only on this phone.':'Save your log online and use it on another phone';if($('ac-s'))$('ac-s').textContent=me?status():''}
   const field=(id,l,type,auto,v='')=>`<label>${l}<input id="${id}" type="${type}" autocomplete="${auto}" value="${esc(v)}"${type==='email'?' inputmode="email" autocapitalize="none" spellcheck="false"':''}></label>`,eye='<label class="c"><input type="checkbox" id="ac-eye">Show password</label>';
   function paint(m=mode,note=''){if(me)mail=me.email;
     mode=me&&m!=='new'?'me':m==='me'?'in':m;const T={in:'Log in',up:'Create your account',forgot:'Reset your password',sent:'Check your email',new:'Choose a new password',me:'Your account'}[mode];
@@ -63,7 +64,7 @@ export function account({store,ls,tell,say,wipe,keep,cover,setCover,files}){
     else if(mode==='up'){const m=email(),p=pass(),d=ok(await db.auth.signUp({email:m,password:p,options:{emailRedirectTo:BACK+'confirm'}}));
       if(d.session)await join(d.user);else if(d.user&&!d.user.identities?.length)throw{user:'That email already has an account. Log in instead.'};else paint('sent')}
     else if(mode==='forgot'){const m=email();ok(await db.auth.resetPasswordForEmail(m,{redirectTo:BACK+'reset'}));paint('sent')}
-    else if(mode==='new'){ok(await db.auth.updateUser({password:pass()}));paint('me');say('Password changed.')}
+    else if(mode==='new'){ok(await db.auth.updateUser({password:pass()}));const o=await db.auth.signOut({scope:'others'}).catch(e=>({error:e}));paint('me');say(o?.error?'Password changed.':'Password changed. Other phones have to log in again.')}
   })};
   $('ac').onchange=e=>{if(e.target.id==='ac-eye')$('ac-p').type=e.target.checked?'text':'password'};
   $('ac').onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;const m=b.dataset.m;
@@ -74,7 +75,7 @@ export function account({store,ls,tell,say,wipe,keep,cover,setCover,files}){
       for(;;){const l=ok(await box().list(me.id+'/att',{limit:100}));if(!l.length)break;const x=ok(await box().remove(l.map(f=>me.id+'/att/'+f.name)));if(!x.length)throw Error('stuck')}
       ok(await db.rpc('delete_account'));await db.auth.signOut({scope:'local'}).catch(()=>{});me=null;state='';sync.unlink();ls.removeItem(OWNER);paint('up');say('Your account is deleted.')});
     paint(m);$('ac-m')?.focus()};
-  db.auth.onAuthStateChange((ev,s)=>{if(ev==='SIGNED_OUT'&&me)setTimeout(()=>{if(!me)return;me=null;state='';paint('in','You were logged out. Log in again to keep saving online.')},0)});
+  db.auth.onAuthStateChange((ev,s)=>{if(ev==='SIGNED_OUT'&&me)setTimeout(()=>{if(!me)return;me=null;state='';paint('in','You were logged out. Log in again to keep saving online.');say('You were logged out of your account. New entries stay on this phone until you log in again.')},0)});
   addEventListener('online',()=>soon(500));
   paint();
   // Opened without internet, the login cannot be renewed yet, but the rider is still logged in.
