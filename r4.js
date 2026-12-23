@@ -1,0 +1,16 @@
+const{run,A,ago}=require('./h.js');const li=(p,s,n)=>p.locator(s+'>li',{hasText:n}).first();
+run(8132,{logs:{o:{type:'odo',date:ago(1),km:660,at:1},v:{type:'service',date:ago(9),km:400,items:['tires','gone'],names:{gone:'Chain lube'},note:'',cost:null,at:2}}},async p=>{
+ A.match(await p.innerText('#s1'),/--/);await p.tab('log');A.match(await p.innerText('#logs'),/Tire pressure check, Chain lube/);p.ok('old service keeps the name of a deleted item');
+ await li(p,'#logs','Chain lube').locator('[data-a=edit]').click();await p.fill('#f-provider','Motortrade');await p.save();A.deepEqual((await p.db()).logs.v.items.sort(),['gone','tires']);A.match(await p.innerText('#logs'),/Tire pressure check, Chain lube[^]*at Motortrade/);p.ok('editing an old service keeps deleted items');
+ await p.tab('home');await p.screenshot({path:'/tmp/r4.png'});await p.click('.acts [data-a=service]');await p.check('#i-oil');await p.check('#i-brakes');await p.fill('#f-km','1000');await p.fill('#f-parts','Oil 0.75 L');await p.fill('#f-provider','Motortrade');await p.fill('#f-cost','450');await p.fill('#f-note','First PMS');await p.save();
+ A.match(await p.innerText('#due'),/Engine oil[^]*7,400 km/);A.match(await li(p,'#due','Brake pads').innerText(),/7,400 km/);p.ok('one visit restarts several items');
+ await p.click('.acts [data-a=repair]');A.match(await p.err(),/Say what was repaired/);await p.fill('#f-work','Fixed flat tire');await p.fill('#f-km','1200');await p.check('#i-tires');await p.fill('#f-cost','150');await p.fill('#f-provider','Vulcanizing shop');await p.save();
+ A.match(await li(p,'#due','Tire pressure').innerText(),/by /);await p.tab('log');A.match(await p.innerText('#logs li:first-child'),/Fixed flat tire[^]*also done: Tire pressure check, at Vulcanizing shop[^]*₱150/);p.ok('repair saved and linked to the schedule');
+ await p.click('[data-f=repair]');A.equal(await p.locator('#logs>li').count(),1);await p.click('[data-f=all]');p.ok('repair filter');
+ await p.tab('costs');A.match(await p.innerText('#cat'),/Service[^]*450[^]*Repair[^]*150/);p.ok('repair in costs');
+ await p.tab('schedule');await li(p,'#items','Brake pads').locator('button').click();await p.click('#pt [data-a=item]');await p.click('[data-a=delitem]');A.match(await p.innerText('#ff'),/archived/);await p.save();A.match(await li(p,'#items','Brake pads').innerText(),/Archived/);
+ await p.tab('home');A.doesNotMatch(await p.innerText('#due'),/Brake pads/);await p.click('.acts [data-a=service]');A.equal(await p.locator('#i-brakes').count(),0);await p.click('#fx');await p.tab('log');A.match(await p.innerText('#logs'),/Engine oil, Brake pads check/);p.ok('archived item: no reminder, history kept');
+ await p.tab('schedule');await li(p,'#items','Brake pads').locator('button').click();await p.waitForTimeout(100);await p.tab('home');A.match(await li(p,'#due','Brake pads').innerText(),/7,400/);p.ok('brought back with its countdown');
+ await p.tab('schedule');await li(p,'#items','Spark plug').locator('button').click();await p.click('#pt [data-a=item]');await p.click('[data-a=delitem]');await p.save();A.equal((await p.db()).items.plug,undefined);p.ok('item without history is deleted');
+ await p.tab('log');await p.del(li(p,'#logs','Fixed flat'));await p.save();await p.tab('home');A.match(await li(p,'#due','Tire pressure').innerText(),/by /);await p.fit();
+},'ROUND 4');

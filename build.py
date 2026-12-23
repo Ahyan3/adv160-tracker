@@ -1,0 +1,42 @@
+import os,re,shutil,subprocess,pathlib
+s=open('src-app.html').read()
+def r(a,b):
+    global s
+    assert s.count(a)==1,a
+    s=s.replace(a,b)
+w=pathlib.Path('www');shutil.rmtree(w,ignore_errors=True);w.mkdir()
+css=''
+for fam,pk,ws in(('Barlow','barlow',(400,500,600)),('Saira Semi Condensed','saira-semi-condensed',(600,700))):
+    for k in ws:
+        for sub,rng in(('latin-ext','U+0100-02FF,U+1E00-1EFF,U+20A0-20AB,U+20AD-20CF'),('latin','U+0000-00FF,U+2000-206F,U+20AC,U+2122')):
+            f=f'{pk}-{sub}-{k}-normal.woff2';shutil.copy(f'node_modules/@fontsource/{pk}/files/{f}',w/f)
+            css+=f"@font-face{{font-family:'{fam}';font-weight:{k};src:url({f}) format('woff2');unicode-range:{rng}}}\n"
+shutil.copy('node_modules/dseg/fonts/DSEG7-Classic/DSEG7Classic-Bold.woff2',w)
+css+="@font-face{font-family:LCD;src:url(DSEG7Classic-Bold.woff2) format('woff2');unicode-range:U+30-39}\n"
+s=re.sub(r'<link rel="stylesheet"[^>]*>\n','',s)
+s=re.sub(r'<meta name="claude:search"[^>]*>\n','',s)
+r('<title>Shinro ADV160 log</title>','<title>ADV160 Tracker</title>')
+r('initial-scale=1"','initial-scale=1,viewport-fit=cover"')
+r('<style>\n','<style>\n'+css+'@supports not (color:light-dark(#fff,#000)){:root{--bg:#e9edef!important;--card:#fff!important;--ink:#1c2125!important;--mute:#566168!important;--line:#d3dadd!important;--soft:#e1e7ea!important;--acc:#7d5200!important;--red:#c2202a!important;--ok:#157347!important;--soon:#8a5a00!important}}\n')
+r('</style>','''body{--top:var(--safe-area-inset-top,env(safe-area-inset-top,0px));--bot:var(--safe-area-inset-bottom,env(safe-area-inset-bottom,0px))}
+nav{padding-bottom:max(4px,var(--bot))}
+main{padding-top:calc(20px + var(--top));padding-bottom:calc(150px + var(--bot))}[data-v=home] main{padding-top:20px}.bay{padding-top:calc(12px + var(--top))}
+#fab{bottom:calc(78px + var(--bot))}#toast{bottom:calc(148px + var(--bot))}.end{padding-bottom:max(20px,var(--bot))}
+body{-webkit-tap-highlight-color:transparent}button{user-select:none}
+#hon ol{margin:0 0 10px;padding-left:22px}#hon li{display:list-item;padding:5px 0;border:0}
+#n-store{background:var(--card);border-radius:18px;padding:12px 16px;margin-bottom:20px;font-weight:600}
+#n-on{display:flex;gap:12px;align-items:center;justify-content:space-between;background:var(--card);border-radius:18px;padding:12px 16px;margin-bottom:20px}
+</style>
+<script src="native.js"></script>''')
+r('<section id="v-home">','<section id="v-home"><p id="n-store" role="alert" hidden></p><div id="n-on" hidden><p>Get service alerts on this phone.</p><button id="b-on">Turn on</button></div>')
+r('<!--phone-->','<p id="n-st" role="status" style="font-weight:600;margin-top:12px"></p><p class="sub">Alerts come around 9 AM, at most one a day.</p><div class="acts"><button class="q" id="b-test">Test reminder</button><button class="q" id="b-long">15-minute test</button></div><details class="mix" id="hon"><summary>If alerts do not arrive on an Honor phone</summary><ol><li>Open the phone\'s Settings and search for <b>App launch</b>. It can also be in the Optimizer app or under Battery.</li><li>Find ADV160 Tracker and turn off <b>Manage automatically</b>.</li><li>Turn on <b>Auto-launch</b>, <b>Secondary launch</b> and <b>Run in background</b>.</li><li>Search Settings for <b>Battery optimization</b>, find this app under All apps, and choose <b>Don\'t allow</b>.</li><li>Run the 15-minute test with the app closed and the phone locked.</li></ol><p class="sub">The first four steps come from Honor support. Names can differ by phone version.</p><div class="acts"><button class="q" id="b-app">Open this app in Settings</button></div></details><h2>Backup</h2><p class="sub">Without an account, your log is stored only on this phone. A backup holds everything, with your photos and files. Save one now and then, and before you uninstall.</p><div class="acts"><button id="b-save">Back up</button><button class="q" id="b-load">Restore</button><button class="q" id="b-undo" hidden>Undo restore or reset</button></div><p class="sub" id="b-at"></p><input type="file" id="file" hidden><h2>Reset</h2><p class="sub">Clears everything and starts the app like new.</p><button class="t del" id="b-reset">Reset all data</button>')
+r('\nfunction draw(){\n  if(window.shinroHold)return;','\nfunction draw(){\n  if(window.shinroHold)return;\n  if(got.items&&got.logs)window.onShinroDraw?.(...alerts());')
+r('<!--intro-->',subprocess.run(['node','--input-type=module','-e','import{INTRO}from"./logo.js";process.stdout.write(INTRO)'],capture_output=True,text=True,check=True).stdout)
+(w/'index.html').write_text(s)
+subprocess.run('npx esbuild native.js --bundle --format=iife --target=chrome100 --outfile=www/native.js',shell=True,check=True)
+
+import glob
+o=w/'ocr';o.mkdir()
+for f in ['node_modules/tesseract.js/dist/worker.min.js','ocr/ssd_int.traineddata','ocr/eng.traineddata',*glob.glob('node_modules/tesseract.js-core/*lstm.wasm.js')]:shutil.copy(f,o)
+if not os.path.exists('cover.jpg'):shutil.copy('cover.sample.jpg','cover.jpg')  # your own photo goes in cover.jpg, which git ignores
+for f in('cover.jpg','bike.webp','paint.png'):shutil.copy(f,w)

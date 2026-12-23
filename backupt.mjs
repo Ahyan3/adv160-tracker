@@ -1,0 +1,17 @@
+import {zip,unzip,open,crc,data,bad} from './backup.js';import {migrate} from './store.js';import A from 'assert';import fs from 'fs';import {execSync} from 'child_process';
+const seed=JSON.parse(fs.readFileSync('seed.json')),pic=new Uint8Array(70000).map((_,i)=>i*7),cov=new Uint8Array([255,216,255,1]);
+const st=()=>migrate({items:structuredClone(seed),settings:{main:{currency:'₱',kmDay:null},profile:{bname:'Shinro'}},logs:{s:{type:'service',date:'2026-12-01',km:500,items:['oil'],note:'Ñ ₱',files:[{name:'r.jpg',mime:'image/jpeg',size:70000,path:'att/a.jpg'}]},f:{type:'fuel',date:'2026-12-02',km:600,litres:4,cost:240,full:true}},journal:{j:{date:'2026-12-03',status:'monitoring',symptom:'Rattle',km:610}}});
+const make=async(d,drop)=>{const c=[],E=[{name:'data.json',bytes:async()=>new TextEncoder().encode(JSON.stringify(d))},{name:'cover.jpg',bytes:async()=>cov},{name:'files/att/a.jpg',bytes:async()=>pic}].filter(e=>e.name!==drop);await zip(E,async u=>{c.push(u.slice())});return new Blob(c)};
+const T=async(n,f)=>{await f();console.log('ok  ',n)},no=async(f,code)=>A.rejects(open(f),e=>e.code===code||(console.log(e),false));
+const good=await make(data(st(),true,'2026-12-22T01:00:00Z')),buf=Buffer.from(await good.arrayBuffer());
+await T('crc',()=>A.equal(crc(new TextEncoder().encode('123456789')),0xCBF43926));
+await T('ordinary zip tools accept it',()=>{fs.writeFileSync('/tmp/bk.zip',buf);A.match(execSync('unzip -t /tmp/bk.zip').toString(),/No errors/);execSync('python3 -c "import zipfile;assert zipfile.ZipFile(\'/tmp/bk.zip\').testzip() is None"')});
+await T('round trip is identical',async()=>{const b=await open(good);A.deepEqual(b.state,st());A.deepEqual(b.cover,cov);A.deepEqual(await b.files.get('att/a.jpg')(),pic)});
+await T('any single flipped byte in data or files is caught',async()=>{let miss=0;for(let i=40;i<buf.length-300;i+=997){const c=Buffer.from(buf);c[i]^=1;try{const b=await open(new Blob([c]));A.deepEqual(b.state,st());miss++}catch(e){}}A.equal(miss,0)});
+await T('cut off file',async()=>{for(const n of[3,100,5000,buf.length-10])await A.rejects(open(new Blob([buf.subarray(0,n)])))});
+await T('missing attachment or data',async()=>{await no(await make(data(st(),true),'files/att/a.jpg'),'damaged');await no(await make(data(st(),true),'data.json'),'damaged');await no(await make(data(st(),true),'cover.jpg'),'damaged')});
+await T('newer versions refused',async()=>{await no(await make({...data(st(),true),v:3}),'newer');await no(await make({...data(st(),true),format:4}),'newer')});
+await T('other files refused',async()=>{await no(new Blob(['hello']),'notours');await no(new Blob(['{"x":1}']),'notours');await no(new Blob([]),'notours')});
+await T('bad records refused',async()=>{for(const g of[s=>s.logs.f.km='6',s=>s.logs.f.type='x',s=>s.logs.f.date='soon',s=>s.items.oil.name=5,s=>s.logs.s.files[0].mime='text/html',s=>s.logs.s.items='oil',s=>s.journal.j.status='broken',s=>s.logs.f.litres=-1,s=>s.settings.profile.bname={}]){const s=st();g(s);A(bad(s));await no(await make(data(s,true)),'damaged')}});
+await T('1.0 and 1.1 backups still open',async()=>{const s=st();for(const l of Object.values(s.logs))delete l.files;const b=await open(new Blob([JSON.stringify({app:'shinro',v:1,items:s.items,logs:s.logs,settings:s.settings,cover:'data:image/jpeg;base64,AAAA'})]));A.equal(b.state.v,2);A.match(b.cover,/^data/)});
+console.log('backup ok');

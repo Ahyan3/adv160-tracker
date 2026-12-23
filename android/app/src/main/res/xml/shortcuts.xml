@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut android:shortcutId="fuel" android:enabled="true" android:icon="@drawable/sc_fuel" android:shortcutShortLabel="@string/sc_fuel">
+        <intent android:action="android.intent.action.VIEW" android:targetPackage="com.ahyan3.shinro" android:targetClass="com.ahyan3.shinro.MainActivity" android:data="shinro://add/fuel" />
+    </shortcut>
+    <shortcut android:shortcutId="odo" android:enabled="true" android:icon="@drawable/sc_odo" android:shortcutShortLabel="@string/sc_odo">
+        <intent android:action="android.intent.action.VIEW" android:targetPackage="com.ahyan3.shinro" android:targetClass="com.ahyan3.shinro.MainActivity" android:data="shinro://add/odo" />
+    </shortcut>
+    <shortcut android:shortcutId="service" android:enabled="true" android:icon="@drawable/sc_service" android:shortcutShortLabel="@string/sc_service">
+        <intent android:action="android.intent.action.VIEW" android:targetPackage="com.ahyan3.shinro" android:targetClass="com.ahyan3.shinro.MainActivity" android:data="shinro://add/service" />
+    </shortcut>
+</shortcuts>

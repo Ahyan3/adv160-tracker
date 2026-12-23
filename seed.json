@@ -1,0 +1,12 @@
+{"oil":{"name":"Engine oil","km":6400,"months":12,"first":1000,"src":"manual","order":1,"note":"First change at 1,000 km. 10W-30, JASO MB."},
+"final-drive":{"name":"Final drive oil","km":null,"months":24,"src":"manual","order":2,"note":""},
+"air-cleaner":{"name":"Air cleaner element","km":12800,"months":null,"src":"estimate","order":3,"note":"Sooner if you ride in dust or rain."},
+"cvt":{"name":"CVT cleaning and belt check","km":12800,"months":null,"src":"estimate","order":4,"note":""},
+"belt":{"name":"Drive belt replacement","km":25600,"months":null,"src":"estimate","order":5,"note":""},
+"plug":{"name":"Spark plug","km":12800,"months":null,"src":"estimate","order":6,"note":""},
+"brakes":{"name":"Brake pads check","km":6400,"months":null,"src":"estimate","order":7,"note":""},
+"brake-fluid":{"name":"Brake fluid","km":null,"months":24,"src":"manual","order":8,"note":"DOT 3 or DOT 4."},
+"coolant":{"name":"Radiator coolant","km":null,"months":36,"src":"manual","order":9,"note":""},
+"tires":{"name":"Tire pressure check","km":null,"months":1,"src":"manual","order":10,"note":""},
+"registration":{"name":"Registration renewal","renew":true,"km":null,"months":12,"src":"yours","order":11,"note":""},
+"insurance":{"name":"Insurance renewal","renew":true,"km":null,"months":12,"src":"yours","order":12,"note":""}}

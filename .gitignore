@@ -1,0 +1,24 @@
+# dependencies and build output
+/node_modules
+/www
+/android/build/
+/android/app/build/
+/android/.gradle/
+local.properties
+
+# android app and its signing key
+*.apk
+*.aab
+*.idsig
+*.jks
+*.keystore
+password*
+
+# env files
+.env*
+
+# your own cover photo
+/cover.jpg
+
+.DS_Store
+*.log

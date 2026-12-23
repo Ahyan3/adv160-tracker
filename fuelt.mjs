@@ -1,0 +1,17 @@
+import {fuel,solve} from './fuel.js';import A from 'assert';let at=0;
+const f=(km,litres,full,cost=litres*60,x={})=>({type:'fuel',date:'2026-12-'+String(++at).padStart(2,'0'),km,litres,full,cost,at,...x});
+const near=(a,b)=>A(Math.abs(a-b)<1e-9,a+' '+b),T=(n,g)=>{at=0;g();console.log('ok  ',n)};
+T('one full tank is not enough',()=>A.equal(fuel([f(500,5,true)]).kml,null));
+T('full to full: 200 km on 4 L = 50',()=>{const r=fuel([f(500,5,true),f(700,4,true)]);near(r.kml,50);near(r.perKm,240/200);near(r.price,60)});
+T('partial fills count toward the next full: 300 km on 2+4 L = 50',()=>{const r=fuel([f(500,5,true),f(600,2,false),f(800,4,true)]);near(r.kml,50);A.equal(r.tanks[0].fills,2)});
+T('trailing partial is ignored',()=>near(fuel([f(500,5,true),f(700,4,true),f(750,1,false)]).kml,50));
+T('partials before the first full are ignored',()=>near(fuel([f(400,3,false),f(500,5,true),f(700,4,true)]).kml,50));
+T('missed refill breaks the tank, next one counts',()=>{const r=fuel([f(500,5,true),f(900,4,true,240,{missed:true}),f(1100,4,true)]);A.equal(r.tanks.length,1);near(r.kml,50)});
+T('missed on a partial waits for the next full',()=>{const r=fuel([f(500,5,true),f(700,2,false,120,{missed:true}),f(800,4,true),f(1000,4,true)]);A.equal(r.tanks.length,1);near(r.kml,50)});
+T('average is weighted: 100/4 and 300/5 = 44.4',()=>near(fuel([f(0,5,true),f(100,4,true),f(400,5,true)]).kml,400/9));
+T('unlikely tank is flagged and left out',()=>{const r=fuel([f(0,5,true),f(200,4,true),f(1200,4,true)]);A.equal(r.tanks[1].odd,true);near(r.kml,50)});
+T('missing cost: use still counts, cost per km does not',()=>{const r=fuel([f(0,5,true),f(200,4,true,null),f(400,4,true)]);near(r.kml,50);near(r.perKm,240/200)});
+T('same odometer twice, any entry order',()=>{const a=[f(500,5,true),f(500,1,true),f(700,4,true)];near(fuel(a).kml,50);near(fuel([...a].reverse()).kml,50)});
+T('dashboard readings never mix in',()=>near(fuel([f(500,5,true),f(700,4,true),{type:'odo',date:'2026-12-20',km:700,avg:35.7}]).kml,50));
+T('solve',()=>{A.deepEqual(solve({cost:200,price:58.5}),{litres:3.42,cost:200});A.deepEqual(solve({litres:4,price:60}),{litres:4,cost:240});A(solve({litres:4,cost:100,price:60}).error);A.deepEqual(solve({litres:4,cost:null,price:null}),{litres:4,cost:null})});
+console.log('fuel ok');

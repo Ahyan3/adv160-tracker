@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Attachments stay out of Google's backup, whose 25 MB limit they could exceed. Phone-to-phone transfer includes them. -->
+<data-extraction-rules>
+    <cloud-backup>
+        <exclude domain="file" path="att/" />
+    </cloud-backup>
+</data-extraction-rules>

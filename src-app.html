@@ -1,0 +1,1043 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Shinro ADV160 log</title>
+<meta name="claude:search" content="A phone-friendly motorcycle maintenance tracker for a Honda ADV160 scooter. The rider updates the odometer, logs fuel fill-ups, services and expenses, and sees which service or renewal is due next by distance or date. A red page with a black instrument-cluster panel at the top. Also known as a service log, fuel log, garage or vehicle expense tracker.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap">
+<style>
+:root{--lamp:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='50 60 100 48'%3E%3Cpath fill='%23F5B81C' d='M54 63 94 83 94 105 64 90ZM146 63 106 83 106 105 136 90Z'/%3E%3C/svg%3E");color-scheme:light dark;--bg:light-dark(#e9edef,#161a1d);--card:light-dark(#fff,#20262b);--ink:light-dark(#1c2125,#eef2f4);--mute:light-dark(#566168,#a5b0b7);--line:light-dark(#d3dadd,#333c42);--soft:light-dark(#e1e7ea,#2c343a);--paint:#f5b81c;--paintink:#1c2125;--acc:light-dark(#7d5200,#f5b81c);--red:light-dark(#c2202a,#ff7b80);--ok:light-dark(#157347,#4cc38a);--soon:light-dark(#8a5a00,#f5b81c);--panel:#20262b;--pline:#c9d2d7;--l-ok:#4cc38a;--l-soon:#f5b81c;--l-over:#ff5a60;--l-none:#6c7981}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.n{font-family:"Saira Semi Condensed","Arial Narrow",sans-serif;font-weight:700;line-height:1.15;margin:0}
+.n{font-variant-numeric:tabular-nums}
+p{margin:0}
+.in{max-width:760px;margin:0 auto;padding-inline:16px}
+button,input,select{font:inherit;color:inherit}
+button{min-height:48px;border:0;border-radius:14px;padding:8px 18px;font-weight:600;cursor:pointer;background:var(--ink);color:var(--bg);touch-action:manipulation}
+button.q{background:var(--soft);color:var(--ink)}
+button.t{background:none;color:var(--acc);padding-inline:8px}
+button.go{background:var(--paint);color:var(--paintink)}
+button:disabled{opacity:.5;cursor:default}
+button:active:not(:disabled){transform:scale(.97)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+[hidden]{display:none!important}
+
+/* top of the page: a photo on Home, a plain title elsewhere */
+header .meter{display:none}
+header h1,.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+[data-v=home] header .meter{display:block}
+[data-v=home] header{padding:0;background:var(--panel);color:#fff;clip-path:polygon(0 0,100% 0,100% calc(100% - 30px),calc(100% - 34px) 100%,34px 100%,0 calc(100% - 30px))}
+[data-v=home] header .in{padding:0}
+header :focus-visible{outline-color:var(--paint)}
+/* the bike in its bay: silver by day, workshop grey at night */
+.bay{--s1:light-dark(#dfe5e8,#98a4ab);--s2:light-dark(#bfc9ce,#7f8b92);background:var(--s2) linear-gradient(var(--s1),var(--s2));color:#1c2125;padding-top:12px;position:relative}
+.bay :focus-visible,.top :focus-visible{outline-color:#1c2125}
+.top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:0 16px;margin-bottom:-58px;position:relative;z-index:2;pointer-events:none}.top>*{pointer-events:auto}
+.top h2{font-size:36px;line-height:1;overflow-wrap:anywhere}
+.sw{display:inline-flex;align-items:center;min-height:44px;margin:-4px 0;color:inherit;font-size:15px;font-weight:600;text-underline-offset:3px;text-decoration-thickness:2px;text-decoration-color:#7d5200}
+.stage.bare{display:grid;place-items:center;min-height:210px}.stage.bare>:not(.ask){display:none}.ask{padding:70px 16px 24px;text-align:center;font-weight:600}.stage:not(.bare)>.ask{display:none}#look .ask{padding:24px 16px}.ask a{color:inherit;display:inline-block;padding:12px 0}
+#ages,#fo ul{margin:10px 0 0}#ages{background:var(--card);border-radius:18px;padding:2px 16px}#ages li:first-child{border:0}#fo li:first-child{border:0}#fo>b{display:block;font-size:34px}#fo li{padding:10px 0}#fo li b{font-size:18px}
+#bi li{display:block}#bi button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;text-align:left;background:none;color:inherit;min-height:68px;padding:10px 0;font-weight:400}#bi b{display:block;font:600 18px/1.25 "Saira Semi Condensed",sans-serif;overflow-wrap:anywhere}#bi span span{color:var(--mute);font-size:15px}#bi em{font-style:normal;font-weight:600;color:var(--ok)}#bi .t{color:var(--red);min-height:44px;width:auto;margin:-6px 0 8px -8px;padding-inline:8px;font-weight:600}
+#rd-due:not(:empty){background:var(--soft);border-radius:12px;padding:12px 14px;margin-bottom:10px}#rd-due p+p{margin-top:6px}#rd .end button:last-child{background:var(--paint);color:var(--paintink)}#rd-l small{display:block;font-size:14px;color:var(--mute);font-weight:400}#rd-l label.c{padding:8px 0;border-top:1px solid var(--line)}
+.me{flex:none;display:block;border-radius:50%}.me img{display:block;width:48px;height:48px;border-radius:50%;object-fit:cover;object-position:50% 38%;border:3px solid #fff;box-shadow:0 1px 4px #0005}
+.bay:has(.own) .top{margin-bottom:10px}
+.od{background:none;color:inherit;padding:6px 8px 2px 0;min-height:48px;text-align:left;border-radius:8px;display:block}
+.od .n{display:block;font-size:28px;line-height:1.1;white-space:nowrap;font-family:LCD,"Saira Semi Condensed",sans-serif}
+.od small{font:600 15px Barlow,sans-serif;margin-left:6px}
+.od i{font-style:normal;font-size:15px;font-weight:600;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:2px;text-decoration-color:#7d5200}
+.panel{padding:14px 16px 34px}
+.panel .go{width:100%;margin-top:14px;min-height:52px;font-size:17px}
+#a-h{font-size:25px;font-weight:600}
+#nx{color:var(--pline)}#oe{color:var(--pline);font-size:14px}#oe:empty{display:none}
+.bay .stage{clip-path:none;background:none}.bay .own{background:#0003}
+.stage{position:relative;overflow:hidden;background:linear-gradient(light-dark(#dfe5e8,#98a4ab),light-dark(#bfc9ce,#7f8b92));clip-path:polygon(20px 0,calc(100% - 20px) 0,100% 20px,100% calc(100% - 20px),calc(100% - 20px) 100%,20px 100%,0 calc(100% - 20px),0 20px)}
+.stage>*{display:block;width:100%}.stage canvas{height:auto}.stage svg{position:absolute;inset:0;height:100%}
+.own>svg,.own>canvas,.stage:not(.own)>img{display:none}
+.beam{fill:#fff;opacity:0}
+.z,.pin{--c:#fff}.over{--c:var(--l-over)}.soon{--c:var(--l-soon)}.ok{--c:#3ecf8e}.part{--c:#3ecf8e}
+.z{cursor:pointer}.z path{fill:none;stroke:var(--c);stroke-width:25;opacity:.62;transition:stroke .5s,opacity .5s}.z .d{stroke-width:15}.z .f{fill:var(--c);stroke-width:4;stroke-linejoin:round;transition:fill .5s}
+.z.none path{opacity:0}.z.part path{opacity:.38}.z.ok path{opacity:.5}
+.pin{position:absolute;width:44px;height:44px;min-height:44px;margin:-22px 0 0 -22px;padding:0;background:none;display:grid;place-items:center;border-radius:50%}
+.stage .pin{width:44px}
+.pin i{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:#1c2125;background:var(--c);border:2px solid #fff;box-shadow:0 1px 5px #000a;transition:background .5s}
+.pin.none i{width:24px;height:24px;background:#fffffff2;color:#4a555c;border:1.5px dashed #4a555c;box-shadow:none}.pin.none svg.i{width:14px;height:14px}.pin.part i{background:linear-gradient(90deg,var(--c) 50%,#fff 50%)}
+.pin svg.i{position:static;width:18px;height:18px}
+@keyframes hit{0%,100%{opacity:1}25%,75%{opacity:.15}50%{opacity:1}}
+.z.hit{animation:hit 1.1s ease-in-out}.pin.hit i{animation:pop 1.1s ease-in-out}@keyframes pop{0%,100%{transform:none}25%,70%{transform:scale(1.45)}48%{transform:scale(1.1)}}
+
+#zs{display:flex;gap:8px;overflow-x:auto;margin:0 -16px;padding:2px 16px 12px;scrollbar-width:none}
+#zs button{flex:none;display:grid;grid-template-columns:auto auto;gap:0 8px;align-items:center;text-align:left;background:#313a40;color:#fff;padding:7px 14px;font-size:16px;line-height:1.25;min-height:52px}#zs span{grid-column:2;font-size:14px;font-weight:500;color:var(--pline)}
+#zs i{width:11px;height:11px;border-radius:50%;background:var(--l-ok)}
+#zs .over i{background:var(--l-over);border-radius:2px;transform:rotate(45deg)}#zs .soon i{background:var(--l-soon);border-radius:2px}#zs .none i{background:none;border:2px dashed #a5b0b7}#zs .part i{background:linear-gradient(90deg,var(--l-ok) 50%,#0000 50%);border:2px solid var(--l-ok)}
+.tr{height:7px;border-radius:4px;background:#3b464d;overflow:hidden;margin-top:10px}.tr i{display:block;height:100%;border-radius:4px;background:var(--l-ok)}.tr .soon{background:var(--l-soon)}.tr .over{background:var(--l-over)}
+
+main{padding-block:20px 150px}
+main section{animation:fade .16s ease-out}@keyframes fade{from{opacity:0}}
+#k-b{margin-top:14px;width:100%}
+#w-l li{display:block;padding:12px 0}#w-l h3{font-size:18px}#w-l p{font-size:15px;color:var(--mute)}
+.look3{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.look3 button{background:var(--soft);color:var(--ink);min-height:46px}.look3 [aria-pressed=true]{background:var(--ok);color:var(--card)}.look3 .n0[aria-pressed=true]{background:var(--red)}
+#w-l input{display:block;width:100%;min-height:50px;margin-top:8px;padding:8px 14px;border:1.5px solid var(--mute);border-radius:12px;background:var(--card)}
+#wk label{margin-bottom:4px}#w-err{color:var(--red);font-weight:600}#wk .end button:last-child{background:var(--paint);color:var(--paintink)}
+li .pace{font-size:14px;color:var(--mute);font-weight:400}
+main h2{font-size:22px;margin:30px 0 4px}
+main section>h2:first-child{margin-top:0;font-size:34px}main #v-home>h2{font-size:22px}
+.sub{color:var(--mute);font-size:15px}
+.card{background:var(--card);border-radius:18px;padding:16px}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
+.acts button{flex:1 1 100px}
+ul{list-style:none;margin:10px 0 0;padding:0}
+li{padding:14px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center}
+li h3{font-size:18px;font-weight:600}
+li p{font-size:15px;color:var(--mute)}
+li .st{font-weight:600;color:var(--ink)}
+li.over .st{color:var(--red)}li.soon .st{color:var(--soon)}
+li.over .st::before{content:"Overdue. "}
+li .row{grid-column:1/-1;display:flex;gap:4px;flex-wrap:wrap}
+#due li:first-child,#items li:first-child,#tanks li:first-child{border-top:0}
+#due,#items,#tanks{background:var(--card);border-radius:18px;padding:4px 16px}
+#due .q{min-width:92px}
+.bar{height:7px;border-radius:4px;background:var(--soft);overflow:hidden;margin-top:7px;grid-column:1/-1}.bar i{display:block;height:100%;background:var(--ok);border-radius:4px}
+.over .bar i{background:var(--red)}.soon .bar i{background:var(--paint)}.none .bar{display:none}
+#more{width:100%;margin-top:8px}
+
+.setup{background:var(--card);border-radius:18px;padding:16px 16px 8px;margin-bottom:8px}
+.setup h2{margin:0;font-size:22px}
+.setup button{display:flex;width:100%;align-items:center;gap:12px;background:none;color:inherit;text-align:left;padding:8px 0;border-radius:8px;min-height:52px}
+.setup button+button{border-top:1px solid var(--line)}
+.setup svg.i{margin-left:auto}.setup p{font-weight:600;padding-top:10px}.setup .yn{display:flex;gap:8px;padding:8px 0}.setup .yn button{flex:1;justify-content:center;background:var(--soft);min-height:48px;border:0;border-radius:14px;padding-inline:12px}
+.adv{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px;margin:10px 0}
+.adv>div{background:var(--card);border-radius:18px;padding:14px 16px}
+.adv h3{font-size:18px;display:flex;gap:8px;align-items:center}.adv h3 svg{color:var(--ok)}.adv .bad h3 svg{color:var(--red)}
+.adv ul{margin-top:4px}.adv li{display:block;padding:10px 0}.adv li:first-child{border:0}.adv li b{font-weight:600}.adv li p{font-size:14px}
+.weeks{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;margin:12px 0 10px}
+.weeks i{height:26px;border-radius:5px;background:var(--soft);transform:skewX(-14deg)}.weeks i.on{background:var(--paint)}.weeks i.now{outline:2px solid var(--ink);outline-offset:2px}
+.care b{font-size:22px}
+
+/* log */
+#fil{display:flex;gap:8px;overflow-x:auto;margin:12px -16px 0;padding:0 16px 4px;scrollbar-width:none}
+#fil button{flex:none;padding-inline:16px;min-height:44px}#fil [aria-pressed=false]{background:var(--card);color:var(--ink)}
+#logs li{border:0;padding:0 0 8px;display:block}
+.mo{font-size:19px;margin:18px 0 8px;display:flex;justify-content:space-between;align-items:baseline;gap:12px}.mo span{font:600 15px Barlow,sans-serif;color:var(--mute)}
+.cd{background:var(--card);border-radius:18px;overflow:hidden}
+.tx{display:grid;gap:2px}.tx>*{overflow-wrap:anywhere}.tx>b{font:600 18px/1.25 "Saira Semi Condensed",sans-serif}.tx>span{font-size:15px;color:var(--mute)}
+.en{display:grid;grid-template-columns:42px minmax(0,1fr) auto;gap:12px;align-items:start;width:100%;text-align:left;background:none;color:var(--ink);border-radius:18px;padding:14px;font-weight:400}
+.ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:var(--soft)}.ic.service,.ic.repair{background:var(--paint);color:var(--paintink)}.ic.critical,.ic.attention{background:var(--red);color:var(--card)}
+.amt{font-size:18px;text-align:right}
+.tx .st{font-weight:600;color:var(--ink)}.tx .st.critical,.tx .st.attention{color:var(--red)}
+.fv{display:flex;align-items:center;gap:8px;margin:-6px 0 6px 58px}
+
+/* topic tabs for gear and riding advice */
+.chi{display:flex;gap:8px;overflow-x:auto;margin:14px -16px 0;padding:3px 16px 6px;scrollbar-width:none}.chi button{flex:none;padding-inline:16px;min-height:46px;scroll-margin:0 40px}.chi [aria-pressed=false]{background:var(--card);color:var(--ink)}
+#v-gear li h3{font-size:18px}.gd{margin-left:34px;border:0;margin-bottom:0}.gd summary{min-height:46px}.gd ul{margin:0 0 8px;padding-left:20px;background:none!important}.gd li{display:list-item;list-style:disc;padding:3px 0;border:0}.gd p{margin-bottom:8px}.gp{font-weight:600;color:var(--ink)!important}.mu{display:inline-block;border:1.5px solid var(--ok);color:var(--ok);border-radius:6px;padding:0 7px;font-weight:600;font-size:13px}
+#ra>div{background:var(--card);border-radius:18px;padding:14px 16px;margin-top:10px}#ra h3{font-size:20px;margin-bottom:8px}#ra .dw{display:grid;grid-template-columns:24px minmax(0,1fr);gap:4px 10px}#ra .dw svg{width:22px;height:22px;margin-top:1px;color:var(--ok)}#ra .dw .n0{color:var(--red)}#ra .sub{margin-top:12px}#ra a,.gd a,#v-gear #g-f a{color:var(--acc);font-weight:600}
+
+/* costs */
+#cm b{display:block;font-size:52px}#cm p{font-weight:600}#cm .sub{font-weight:400}
+#tanks .bar{margin-top:8px}
+.bars{margin:12px 0;display:grid;gap:10px;background:var(--card);border-radius:18px;padding:16px}
+.bars div{display:grid;grid-template-columns:5.5em minmax(0,1fr) auto;gap:10px;align-items:center}
+.bars s{display:block;height:20px;background:var(--soft);border-radius:5px;overflow:hidden}.bars i{display:block;height:100%;background:var(--paint)}
+.big{display:grid;grid-template-columns:repeat(auto-fit,minmax(124px,1fr));gap:16px;margin:12px 0}
+.big b{display:block;font-size:26px}#fu b,#p-big b{font-size:26px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:18px;border-top:1px solid #46525a;padding-top:12px}
+.stats b{display:block;font-size:21px}.stats span{font-size:14px;color:var(--pline)}
+
+/* schedule */
+.bl{display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:14px;align-items:center;background:var(--card);border-radius:18px;padding:14px 16px;margin:12px 0;color:inherit;text-decoration:none}.bl b{display:block;font:600 18px/1.25 "Saira Semi Condensed",sans-serif}.bl span span{color:var(--mute);font-size:15px}
+#items li{padding:0}
+.it{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;text-align:left;background:none;color:var(--ink);padding:14px 0;font-weight:400;border-radius:8px}.it>svg{color:var(--mute)}
+#ac{margin-top:14px;display:grid;gap:2px}#ac>.go{width:100%;min-height:54px;font-size:17px}#ac>.t{justify-self:start;margin-left:-8px}#ac>.sub{margin-bottom:14px}#ac label.c{margin-bottom:12px}#ac-e{color:var(--red);font-weight:600}#ac-e:not(:empty){margin:6px 0 12px}
+.art{display:block;width:100%;background:#e1e7ea;border-radius:16px;margin:10px 0 14px}.art text{font:600 14px Barlow,sans-serif;fill:#1c2125}.art .b{font-size:13px;font-weight:700}.ld{fill:none;stroke:#566168;stroke-width:1.5}
+.th{display:block;width:48px;height:48px;padding:4px;background:#e1e7ea;border-radius:12px;flex:none}.th text,.th .ld{display:none}
+.pn{display:flex;align-items:center;gap:12px;background:none;color:inherit;text-align:left;padding:0;min-height:48px;width:100%;border-radius:12px;font:inherit}.pn .st{margin-top:2px}.pn:active{background:var(--soft)}
+#pt h3{font-size:19px;margin:14px 0 4px}#pt .wh{position:relative;background:#e1e7ea;border-radius:16px;margin-top:10px;overflow:hidden}#pt .wh img{display:block;width:100%}#pt .wh i{position:absolute;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;border:4px solid #c2202a;background:#fff6;box-shadow:0 0 0 3px #fff}
+#pt-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin-top:10px}#pt-g button{background:var(--soft);color:inherit;border-radius:16px;padding:10px;display:grid;justify-items:center;gap:8px;align-content:start;font-weight:600;text-align:center;min-height:0}#pt-g .th{width:84px;height:72px}
+.it.wt{grid-template-columns:48px minmax(0,1fr) auto}.lk{margin:-6px 0 12px}#gear li>div{display:flex;gap:12px;align-items:center}#gear .c{flex:1;margin:0}#gear .pn{width:auto;min-width:48px}
+#v-booklet h2~h2{margin-top:28px}.bo{background:var(--card);border-radius:18px;padding:2px 16px;margin-top:10px}.bo li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}.bo li:first-child{border-top:0}.bo h3{font-size:18px}.bo .skip h3,.bo .later h3{color:var(--mute)}.bo .st{font-weight:600}.bo .soon .st,.bo .open .st{color:var(--acc)}.bo .stamp{border:2px solid var(--ok);color:var(--ok);border-radius:8px;padding:3px 10px;font:700 15px/1.3 "Saira Semi Condensed",sans-serif;transform:rotate(-5deg);background:none;min-height:0}#bo-p{background:var(--card);border-radius:18px;padding:14px 16px;margin-top:14px}#bo-p dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;margin:0 0 8px}#bo-p dt{color:var(--mute)}#bo-p dd{margin:0;font-weight:600;overflow-wrap:anywhere}
+#items .gh{padding:18px 0 6px;font-weight:600;color:var(--mute);border-top:1px solid var(--line)}#items .gh::before{content:"";display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:8px;background:var(--ok)}#items .gh.over::before{background:var(--red);border-radius:2px;transform:rotate(45deg)}#items .gh.soon::before{background:var(--paint);border-radius:2px}#items .gh.none::before{background:none;border:2px dashed var(--mute)}#items .gh+li{border-top:0}
+#items li{display:block}#items li.ar{display:grid;padding:14px 0}
+.src{font-size:14px!important}.src b{display:inline-block;border:1.5px solid currentColor;border-radius:6px;padding:0 7px;font-weight:600;font-size:13px;color:var(--ink)}.src.estimate b{border-style:dashed}.src.dealer b,.src.manual b{color:var(--ok)}
+
+/* profile */
+.menu{background:var(--card);border-radius:18px;padding:2px 16px;margin-top:22px}.menu li:first-child{border:0}.menu li{padding:0;display:block}
+.menu a{display:grid;grid-template-columns:42px minmax(0,1fr) auto;gap:14px;align-items:center;min-height:68px;padding:10px 0;color:inherit;text-decoration:none;border-radius:8px}.menu b{display:block;font:600 18px/1.25 "Saira Semi Condensed",sans-serif}.menu span span{font-size:15px;color:var(--mute)}.menu a>svg{color:var(--mute)}
+.menu a:active,.it:active,.en:active{background:var(--soft)}
+.bk{display:inline-flex;align-items:center;gap:6px;min-height:48px;padding-right:14px;margin:-8px 0 4px -6px;color:var(--acc);font-weight:600;text-decoration:none;border-radius:8px}.bk svg{transform:rotate(180deg)}
+main .bk+h2{margin-top:0;font-size:34px}
+.pen{background:none;color:var(--ink);width:48px;padding:0;display:grid;place-items:center;border-radius:50%;margin-right:-8px}.pen:active{background:var(--soft)}
+#cover{display:block;width:100%;height:min(70vw,400px);object-fit:cover;object-position:center 45%;border-radius:18px}
+.ph{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:14px}.ph h2{font-size:34px;margin:0}
+.st-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:16px 8px;margin-top:14px;text-align:center}
+.st-g div{font-size:14px;line-height:1.3}.st-g b{display:block;font-size:15px;margin-top:6px}
+.sk{width:68px;height:68px;margin:auto;display:grid;place-items:center;border:4px solid #fff;border-radius:50%;background:var(--k);color:#1c2125;filter:drop-shadow(0 1px 1px #0006);transform:rotate(var(--r))}
+.sk svg{width:32px!important;height:32px!important}.sk.sq{border-radius:14px}.sk.ld{border-radius:50% 50% 50% 14px}
+.no .sk{background:none;border:2px dashed var(--mute);filter:none;color:var(--mute);transform:none}.no span{color:var(--mute)}
+#gear ul{background:var(--card);border-radius:18px;padding:2px 16px}#gear li:first-child{border:0}
+
+.shot{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}
+.shot label,.shot>button{display:flex;align-items:center;justify-content:center;gap:8px;min-height:54px;margin:0;border-radius:14px;background:var(--paint);color:var(--paintink);font-weight:600;cursor:pointer;text-align:center;padding:6px 10px}
+.shot label+label,.shot>button,.shot label:has(#p-cover){background:var(--soft);color:var(--ink)}
+.shot label:focus-within{outline:3px solid var(--acc);outline-offset:2px}
+.shot input{position:absolute;opacity:0;width:1px;min-height:1px;height:1px;padding:0;margin:0}
+
+nav{position:fixed;inset:auto 0 0;z-index:5;background:var(--card);border-top:1px solid var(--line);padding-bottom:6px}
+nav .in{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding-inline:2px}
+nav a{font-size:13px;min-height:58px;display:grid;place-items:center;place-content:center;gap:1px;text-decoration:none;color:var(--mute);font-weight:600}
+nav a[aria-current]{color:var(--ink)}nav a svg{padding:2px 0;width:52px!important;height:28px!important;border-radius:14px}nav a[aria-current] svg{background:var(--paint);color:var(--paintink)}
+#fab{position:fixed;z-index:6;right:max(16px,calc(50vw - 364px));bottom:84px;display:grid;place-items:center;background:var(--paint);color:var(--paintink);width:60px;height:60px;padding:0;border-radius:18px;box-shadow:0 4px 14px #0005}#fab svg{width:30px;height:30px;stroke-width:2.4}
+
+/* messages slide up over the page */
+#toast{min-height:50px;position:fixed;z-index:20;left:50%;bottom:154px;width:min(520px,calc(100vw - 32px));translate:-50% 0;background:var(--ink);color:var(--bg);border-radius:14px;font-weight:500;transition:opacity .25s,transform .25s;box-shadow:0 6px 20px #0005;display:flex;align-items:center}
+#msg{flex:1;padding:14px 16px}#toast.off{opacity:0;transform:translateY(16px);pointer-events:none}#toast:has(#msg:empty){display:none}
+#undo{background:none;color:light-dark(#f5b81c,#7d5200);min-height:50px;padding-inline:16px}
+
+dialog{border:0;border-radius:24px 24px 0 0;padding:20px;margin:auto auto 0;width:min(560px,100vw);max-width:none;max-height:92dvh;overflow:auto;background:var(--card);color:var(--ink);overscroll-behavior:contain}
+dialog[open]{animation:up .22s ease-out}@keyframes up{from{transform:translateY(40px);opacity:0}}
+dialog::backdrop{background:#0009}
+dialog h2:focus{outline:0}dialog h2{font-size:25px;margin-bottom:12px}
+label{display:block;margin-bottom:14px;font-weight:500}
+label input,label select{display:block;width:100%;min-height:52px;margin-top:4px;padding:8px 14px;border:1.5px solid var(--mute);border-radius:12px;background:var(--card);font-size:18px}
+.odo#dlg #f-km,.expense#dlg #f-cost{font:700 34px "Saira Semi Condensed",sans-serif;min-height:68px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:10px;align-items:end}.cols input{padding-inline:10px}
+input[type=number]{appearance:textfield;-moz-appearance:textfield}input::-webkit-inner-spin-button,input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+input[aria-invalid=true],select[aria-invalid=true]{border-color:var(--red);box-shadow:0 0 0 1.5px var(--red)}
+/* a grip on every sheet: pull it down to close */
+.sheet::before{content:"";display:block;width:44px;height:5px;border-radius:3px;background:var(--mute);opacity:.55;margin:-8px auto 13px}.sheet.drag{animation:none;transition:none}.sheet.back{transition:transform .2s ease-out}
+#fv{background:var(--soft);border-radius:12px;padding:12px 14px;margin:-2px 0 14px;font-weight:600}#fv:empty{display:none}#fv span{display:block;font-weight:400;font-size:15px;color:var(--mute)}
+button.del{color:var(--red)}#rs-ok{background:var(--red);color:var(--card)}#rs-ok:disabled{opacity:.45}#dlg.del #fs,#dlg.delitem #fs{background:var(--red);color:var(--card)}
+label.c{display:flex;align-items:center;gap:10px;min-height:48px;margin:0}
+label.c input{width:24px;min-height:24px;height:24px;margin:0;accent-color:var(--ok);flex:none}
+fieldset{border:0;padding:0;margin:0 0 14px}legend{font-weight:500;padding:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips legend{margin-bottom:8px}
+.chips label.c{position:relative;border:1.5px solid var(--mute);border-radius:12px;padding:4px 14px}.chips label.c input{position:absolute;inset:0;width:100%;height:100%;opacity:0}.chips label.c:has(:focus-visible){outline:3px solid var(--acc);outline-offset:2px}.chips label.c:has(:checked){background:var(--paint);border-color:var(--paint);color:var(--paintink)}
+.step{display:flex;gap:8px;margin:-4px 0 14px}.step button{flex:1;padding-inline:4px}
+details{border-top:1px solid var(--line);margin-bottom:8px}summary{min-height:52px;display:flex;align-items:center;font-weight:600;color:var(--acc);cursor:pointer;list-style:none;gap:8px}summary::-webkit-details-marker{display:none}summary svg{transition:transform .2s}details[open] summary svg{transform:rotate(180deg)}
+.end{display:flex;gap:8px;margin-top:8px;position:sticky;bottom:-20px;background:var(--card);padding:10px 0 20px;margin-bottom:-20px}.end button{flex:1}.end button:last-child{flex:2}#dlg:not(.del):not(.delitem) #fs,#c-ok{background:var(--paint);color:var(--paintink)}
+#ferr,#c-err{color:var(--red);font-weight:600}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0}
+.tiles button{display:grid;place-items:center;align-content:center;gap:6px;min-height:92px;background:var(--soft);color:var(--ink);padding:8px 4px}.tiles svg{width:28px!important;height:28px!important}
+#z-in li{border-radius:0}#z-in .tip{grid-column:1/-1;font-size:15px}
+.fl{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}.fl img,.fl i{width:56px;height:56px;object-fit:cover;border-radius:10px;background:var(--soft);display:grid;place-items:center;font-style:normal;font-weight:600;font-size:14px}.fl span{overflow-wrap:anywhere;font-size:15px}
+#v-in img{width:100%;border-radius:12px;margin-bottom:12px;display:block}#v-in button{width:100%;margin-bottom:12px;overflow-wrap:anywhere}
+
+/* photo check */
+#chk{width:min(620px,100vw);max-height:96dvh}
+#c-stage{position:relative;overflow:auto;max-height:46dvh;border-radius:12px;background:#000}
+#c-img{display:block;width:100%}
+#c-box{position:absolute;border:3px solid #fff;box-shadow:0 0 0 2px #1c2125;touch-action:none;cursor:move}
+#c-grip{position:absolute;right:-40px;bottom:-40px;width:40px;height:40px;border-radius:50%;background:var(--paint);border:3px solid #fff;touch-action:none;cursor:nwse-resize}
+#c-tg{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}#c-tg button{padding-inline:12px}#c-tg [aria-pressed=false]{background:var(--soft);color:var(--ink)}
+#c-say{min-height:3em;margin:10px 0}
+.three{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:8px;align-items:end}.three input{padding-inline:10px}
+#c-tl{display:none}#c-form:has(#k-a:checked,#k-b:checked) #c-tl{display:block}.kinds{display:flex;gap:18px;flex-wrap:wrap}label.c input[type=radio]{width:24px}
+
+/* opening: lamps first, then the scooter behind them, then the name. Tap to skip. */
+#intro{position:fixed;inset:0 0 -34px;z-index:50;background:#20262b;clip-path:polygon(0 0,100% 0,100% calc(100% - 30px),calc(100% - 34px) 100%,34px 100%,0 calc(100% - 30px));animation:bail 0s 7s forwards}
+@keyframes bail{to{visibility:hidden}}
+/* 144 px wide and centred on the screen, where the phone's own start screen puts the lamps */
+.im{position:absolute;left:50%;top:calc(50% - 17px);width:288px;transform:translate(-50%,-64.8px)}.im svg,.iw{display:block;width:100%;overflow:visible}
+.iw{position:absolute;left:50%;top:calc(50% + 78px);width:216px;translate:-50% 0}
+.lb{fill:#fff}.ll,.y{fill:#f5b81c}.lw path{fill:#fff}.lw .y{fill:#f5b81c}
+.lb path,.mk,.lw path{transform-box:fill-box;transform-origin:50% 100%}
+#intro .lb path,#intro .lw path,.lc{opacity:0}
+#intro.go{animation:lift .4s 1.75s cubic-bezier(.6,0,.8,.3) forwards}
+@keyframes lift{99%{visibility:visible}to{transform:translateY(-100%);visibility:hidden}}
+.go .ll{animation:flick .42s linear}@keyframes flick{0%,45%,100%{opacity:1}22%{opacity:.15}68%{opacity:.35}}
+.go .lc{animation:cone 1.05s .3s ease-out both}@keyframes cone{0%{opacity:0}25%{opacity:.8}100%{opacity:0}}
+.go .lb path{animation:show .4s .36s cubic-bezier(.2,.8,.2,1) forwards}@keyframes show{from{opacity:0}to{opacity:1}}
+#intro.go .c1,#intro.go .c2{animation:drop .34s .58s cubic-bezier(.2,.8,.2,1) forwards}#intro.go .c2{animation-delay:.66s}@keyframes drop{from{opacity:0;transform:translateY(-22px)}to{opacity:1;transform:none}}
+.go .mk{animation:dip .42s .72s ease-out}@keyframes dip{35%{transform:translateY(5px) scale(1.02,.96)}70%{transform:translateY(-2px)}}
+.go .lw path{animation:rise .42s calc(.8s + var(--i,6)*45ms) cubic-bezier(.2,.8,.2,1) forwards}@keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+.cone{fill:#fff7d6;opacity:0}.lit .beam{animation:flick .42s linear,cone 1.6s ease-out}.lit .cone{animation:cone 1.6s ease-out}
+.sws{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}.sws button{display:grid;justify-items:center;gap:6px;padding:8px 2px;background:var(--card);color:var(--ink);font-size:14px;font-weight:500;border:2px solid transparent}.sws i{width:34px;height:34px;border-radius:50%;background:var(--k);border:1px solid var(--mute)}.sws [aria-pressed=true]{border-color:var(--ink);font-weight:600}
+.mix input{appearance:none;-webkit-appearance:none;height:30px;min-height:30px;border:1px solid var(--mute);padding:0 4px;border-radius:15px;background:var(--g)}.mix input::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:#fff;border:3px solid #1c2125}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}.seg.three{grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch}.seg.three button{padding-inline:6px}.seg [aria-pressed=false]{background:var(--card);color:var(--ink)}
+.look{margin-top:12px}.look .pin{pointer-events:none}.look:not(.own)>svg,.look:not(.own)>.pins{display:none}
+#pl-s{clip-path:none;border-radius:12px;touch-action:none}#pl-s .pin{touch-action:none;cursor:grab;color:inherit}#pl-s .pin b{position:absolute;top:36px;background:#1c2125;color:#fff;font-size:13px;line-height:1.3;padding:1px 6px;border-radius:5px;white-space:nowrap;pointer-events:none}#pl-s .pin i{background:var(--paint)}
+.logo{display:block;width:100%;background:#20262b;border-radius:18px;padding:26px 28px;margin:10px 0 12px}.logo svg{display:block;width:100%;max-width:420px;margin:auto}
+#toast.yes{padding-left:48px}#toast.yes::before{content:"";position:absolute;left:14px;top:50%;width:36px;height:22px;margin-top:-11px;background:var(--lamp) center/contain no-repeat;animation:flick .5s .15s linear}
+/* a new sticker is slapped on, stays a moment, and never blocks a tap */
+#pop{position:fixed;inset:0;z-index:30;display:grid;place-content:center;justify-items:center;gap:14px;pointer-events:none;color:#fff;text-align:center;background:#1c2125e0;animation:popbg 2.3s ease-out forwards}
+#pop .sk{width:148px;height:148px;border-width:8px;animation:slap .42s cubic-bezier(.2,.9,.3,1.3) both}#pop .sk svg{width:72px!important;height:72px!important}#pop b{font:700 28px/1.1 "Saira Semi Condensed",sans-serif}#pop span{font-size:16px}
+@keyframes popbg{0%{opacity:0}8%,82%{opacity:1}100%{opacity:0;visibility:hidden}}@keyframes slap{0%{transform:scale(2.4) rotate(18deg);opacity:0}70%{transform:scale(.94) rotate(-9deg);opacity:1}100%{transform:rotate(-6deg)}}
+@media (prefers-reduced-motion:reduce){#intro{display:none}}
+@media (prefers-reduced-motion:reduce){*,::backdrop{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body data-v="home"><!--intro-->
+<header><div class="in"><h1>ADV160 Tracker</h1>
+<div class="meter">
+<div class="bay"><div class="top"><div><h2 id="h-name">Shinro</h2><a class="sw" id="h-sw" href="#profile-bikes" hidden>Switch bike</a><button class="od" data-a="odo"><span class="n"><span id="odo">--</span><small>km</small></span><i>Update odometer</i></button></div><a class="me" href="#profile" aria-label="Open your profile"><img id="hero" src="cover.jpg" alt=""></a></div>
+<div id="map"></div></div>
+<div class="panel"><div id="zs"></div><h3 id="a-h">Condition</h3><p id="nx">Loading your log</p><div class="tr"><i id="nb" style="width:0"></i></div><p id="oe"></p><div id="nd"></div>
+<div class="stats"><div><b class="n" id="s1">--</b><span>km/L measured</span></div><div><b class="n" id="s2">--</b><span>km per day</span></div><div><b class="n" id="s3">--</b><span>spent this month</span></div></div></div>
+</div></div></header>
+<main class="in">
+<section id="v-home"><div class="setup" id="setup" hidden></div>
+<h2>Coming up</h2><p class="sub">Whichever comes first, distance or date.</p><ul id="due"></ul><button class="q" id="more" hidden></button>
+<h2>Care streak</h2><div class="card care"><p id="k-t"></p><div class="weeks" id="k-w" aria-hidden="true"></div><p class="sub" id="k-s"></p><button class="q" id="k-b">Do a weekly check</button><button class="q" data-a="ride" style="width:100%;margin-top:8px">Before a long ride</button></div>
+<h2>Riding advice</h2><p class="sub" id="a-s"></p><a class="bl" href="#profile-riding"><svg class="i" data-i-c="flag"></svg><span><b>How to ride well</b><span id="h-riding"></span></span><svg class="i" data-i-c="go"></svg></a><div class="adv"><div><h3><svg class="i" data-i-c="yes"></svg>Best to do</h3><ul id="a-do"></ul></div><div class="bad"><h3><svg class="i" data-i-c="no"></svg>Bad to do</h3><ul id="a-bad"></ul></div></div><p class="sub" id="a-n"></p></section>
+<section id="v-log" hidden><h2>Log</h2><div id="fil"></div><ul id="logs"></ul></section>
+<section id="v-costs" hidden><h2>Costs</h2><div id="cm"></div><div class="big" id="tot"></div><h2 id="mon-t">Last six months</h2><div class="bars" id="mon"></div><h2>Where it went</h2><div class="bars" id="cat"></div><h2>Next six months</h2><p class="sub">Estimated from prices you paid before.</p><div class="card" id="fo"></div><h2>Fuel</h2><p class="sub">Measured from one full tank to the next. The dashboard figure is the bike's own estimate, so it is kept separate.</p><div class="big" id="fu"></div><ul id="tanks"></ul></section>
+<section id="v-schedule" hidden><h2>Schedule</h2><p class="sub">Tap an item to see what it looks like, or to correct its interval. Estimated ones are common practice, not Honda's, so check them against your service booklet.</p><a class="bl" href="#profile-booklet"><svg class="i" data-i-c="book"></svg><span id="bo-s"></span><svg class="i" data-i-c="go"></svg></a><ul id="items"></ul><div class="acts"><button data-a="item">Add reminder</button><button class="q" data-a="paper">Add document</button></div><h2>Tires and battery</h2><p class="sub">Their age and distance. The app does not say when to replace them. Ask your shop to check them.</p><ul id="ages"></ul></section>
+<section id="v-profile" hidden><h2 class="vh">Profile</h2><img id="cover" src="cover.jpg" alt="Your bike">
+<div class="ph"><div><h2 id="p-name">Shinro</h2><p class="sub" id="p-sub">Honda ADV160</p></div><button class="pen" data-a="profile" aria-label="Edit bike details"><svg class="i" data-i-c="pen"></svg></button></div>
+<div class="big" id="p-big"></div>
+<ul class="menu"><li><a href="#profile-account"><span class="ic"><svg class="i" data-i-c="profile"></svg></span><span><b>Account</b><span id="m-account"></span></span><svg class="i" data-i-c="go"></svg></a></li><li id="r-bikes"><a href="#profile-bikes"><span class="ic"><svg class="i" data-i-c="tires"></svg></span><span><b>Bikes</b><span id="m-bikes"></span></span><svg class="i" data-i-c="go"></svg></a></li><li id="r-history"><a href="#profile-history"><span class="ic"><svg class="i" data-i-c="log"></svg></span><span><b>Service history PDF</b><span id="m-history">One file for a mechanic or a buyer</span></span><svg class="i" data-i-c="go"></svg></a></li><li id="r-booklet"><a href="#profile-booklet"><span class="ic"><svg class="i" data-i-c="book"></svg></span><span><b>Service booklet</b><span id="m-booklet"></span></span><svg class="i" data-i-c="go"></svg></a></li><li><a href="#profile-look"><span class="ic"><svg class="i" data-i-c="paint"></svg></span><span><b>Photos and color</b><span id="m-look"></span></span><svg class="i" data-i-c="go"></svg></a></li><li><a href="#profile-stickers"><span class="ic"><svg class="i" data-i-c="flag"></svg></span><span><b>Stickers</b><span id="m-stickers"></span></span><svg class="i" data-i-c="go"></svg></a></li><li><a href="#profile-gear"><span class="ic"><svg class="i" data-i-c="gear"></svg></span><span><b>Gear to buy</b><span id="m-gear"></span></span><svg class="i" data-i-c="go"></svg></a></li><li><a href="#profile-riding"><span class="ic"><svg class="i" data-i-c="flag"></svg></span><span><b>Riding advice</b><span id="m-riding"></span></span><svg class="i" data-i-c="go"></svg></a></li><li><a href="#profile-phone"><span class="ic"><svg class="i" data-i-c="shield"></svg></span><span><b>Reminders and backup</b><span id="m-phone">Alerts, backup, currency</span></span><svg class="i" data-i-c="go"></svg></a></li><li><a href="#profile-about"><span class="ic"><svg class="i" data-i-c="journal"></svg></span><span><b>Why this app exists</b><span id="m-about">The story of Shinro</span></span><svg class="i" data-i-c="go"></svg></a></li></ul></section>
+<section id="v-account" hidden><a class="bk" href="#profile"><svg class="i" data-i-c="go"></svg>Profile</a><h2 id="ac-t">Log in</h2><form id="ac" novalidate></form></section>
+<section id="v-booklet" hidden><a class="bk" href="#profile"><svg class="i" data-i-c="go"></svg>Profile</a><h2>Service booklet</h2><p class="sub">From the owner's manual printed by Honda Philippines, 32K0WA200. Keep the paper one too. The dealer signs it.</p><div id="bo-p"></div>
+<h2>Free service coupons</h2><p class="sub">Each one has a window. The dealer must have sent in your warranty card, or the coupon is not valid. You may still pay for the oil.</p><ul class="bo" id="bo-c"></ul>
+<h2>Checkups</h2><p class="sub">Whichever comes first, the distance or the months since you bought it.</p><ul class="bo" id="bo-k"></ul>
+<h2>Repairs</h2><p class="sub">Services other than the checkups above.</p><ul class="bo" id="bo-r"></ul><div class="acts"><button class="q" data-a="repair">Log repair</button></div>
+<p style="margin-top:18px"><a style="color:var(--acc);font-weight:600" href="https://www.hondamotopub.com/HPI" target="_blank" rel="noopener">Honda Philippines manuals online</a></p></section>
+<section id="v-bikes" hidden><a class="bk" href="#profile"><svg class="i" data-i-c="go"></svg>Profile</a><h2>Bikes</h2><p class="sub">Each bike has its own log, schedule, costs and photos. Reminders come for all of them.</p><ul class="menu" id="bi"></ul><div class="acts"><button data-a="bike">Add a bike</button></div></section>
+<section id="v-history" hidden><a class="bk" href="#profile"><svg class="i" data-i-c="go"></svg>Profile</a><h2>Service history PDF</h2><p class="sub">Lists every service and repair in your log, newest first. Photos are not included.</p><div class="card" style="margin-top:14px"><label class="c"><input type="checkbox" id="hi-cost" checked>Costs</label><label class="c"><input type="checkbox" id="hi-open" checked>Open problems from the journal</label><label class="c"><input type="checkbox" id="hi-ids">Owner, plate, frame and engine numbers</label></div><p class="sub" id="hi-n" style="margin-top:12px"></p><div class="acts"><button id="hi-ok">Make the PDF</button></div></section>
+<section id="v-look" hidden><a class="bk" href="#profile"><svg class="i" data-i-c="go"></svg>Profile</a><h2 id="bk-t">Photos and color</h2><div class="stage look" id="look"></div>
+<div class="seg" id="bk-seg" hidden><button id="bk-std">Studio picture</button><button id="bk-own">My photo</button></div>
+<div id="bk-c"><h3 style="margin-top:16px">Paint color</h3><div class="sws" id="sws"></div>
+<details class="mix" id="mix"><summary>Mix my own color</summary><label>Color<input type="range" id="mx-h" min="0" max="359"></label><label>Strength<input type="range" id="mx-s" min="0" max="100"></label><label>Brightness<input type="range" id="mx-l" min="8" max="95"></label></details></div>
+<h3 style="margin-top:16px">Your own ADV160</h3><p class="sub">Use a side view with the whole bike in it. You then drag each dot onto its part. The paint colors only work on the studio picture.</p>
+<div class="shot"><label>Take a photo<input type="file" id="bk-cam" accept="image/*" capture="environment"></label><label>Choose a photo<input type="file" id="bk-pick" accept="image/*"></label></div>
+<div class="acts" id="bk-acts" style="margin-top:0" hidden><button class="q" id="bk-move">Move the dots</button><button class="q" id="bk-del">Remove my photo</button></div>
+<h3 style="margin-top:24px">Light or dark</h3><div class="seg three" id="thm"><button data-t="">Automatic</button><button data-t="light">Light</button><button data-t="dark">Dark</button></div>
+<h3 style="margin-top:24px">Cover photo</h3><p class="sub">The large photo at the top of Profile, and the small round one on Home.</p><div class="shot"><label>Change cover photo<input type="file" id="p-cover" accept="image/*"></label><button class="q" id="p-reset">Use first photo</button></div>
+</section>
+<section id="v-stickers" hidden><a class="bk" href="#profile"><svg class="i" data-i-c="go"></svg>Profile</a><h2>Stickers</h2><p class="sub" id="st-n"></p><div class="st-g" id="st-g"></div></section>
+<section id="v-gear" hidden><a class="bk" href="#profile"><svg class="i" data-i-c="go"></svg>Profile</a><h2>Gear to buy</h2><p class="sub">Tick what you already have. General riding advice, not a Honda list.</p><p id="g-n" style="font-weight:600;margin-top:8px"></p><p class="sub" id="g-x"></p><div class="chi" id="g-t"></div><div id="gear"></div><p class="sub" id="g-f"></p></section>
+<section id="v-riding" hidden><a class="bk" href="#profile"><svg class="i" data-i-c="go"></svg>Profile</a><h2>Riding advice</h2><p class="sub">General advice for a scooter. It does not replace a riding course.</p><div class="chi" id="ra-t"></div><div id="ra"></div></section>
+<section id="v-phone" hidden><a class="bk" href="#profile"><svg class="i" data-i-c="go"></svg>Profile</a><h2>Reminders and backup</h2><!--phone--><h2>Units and pace</h2><div class="acts"><button class="q" data-a="settings">Currency and usual km per day</button></div></section>
+<section id="v-about" hidden><a class="bk" href="#profile"><svg class="i" data-i-c="go"></svg>Profile</a><h2>Why this app exists</h2><button class="logo" id="logo" aria-label="Play the opening animation"></button><p>The owner of a Honda ADV160 named Shinro wanted an app that keeps track of the bike's condition and reminds them what it needs, before something wears out. ADV160 Tracker started as that one rider's log for Shinro.</p></section>
+</main>
+<div id="toast" class="off"><p id="msg" role="status"></p><button id="undo" hidden>Undo</button></div>
+<button id="fab" aria-label="Add" aria-haspopup="dialog"><svg class="i" data-i-c="plus"></svg></button>
+<nav><div class="in"><a href="#home"><svg class="i" data-i-c="home"></svg>Home</a><a href="#log"><svg class="i" data-i-c="log"></svg>Log</a><a href="#costs"><svg class="i" data-i-c="costs"></svg>Costs</a><a href="#schedule"><svg class="i" data-i-c="schedule"></svg>Schedule</a><a href="#profile"><svg class="i" data-i-c="profile"></svg>Profile</a></div></nav>
+<dialog id="add" aria-labelledby="add-t"><h2 id="add-t" tabindex="-1" autofocus>Add to the log</h2>
+<div class="shot"><label><svg class="i" data-i-c="camera"></svg>Panel photo<input type="file" id="p-cam" accept="image/*" capture="environment"></label><label><svg class="i" data-i-c="image"></svg>Choose a photo<input type="file" id="p-pick" accept="image/*"></label></div>
+<p class="sub" style="margin-bottom:14px">The app reads ODO, Trip A or Trip B from a close-up. The photo stays on your phone and is not saved in the app.</p>
+<div class="tiles"><button data-a="odo"><svg class="i" data-i-c="odo"></svg>Odometer</button><button data-a="fuel"><svg class="i" data-i-c="fuel"></svg>Fuel</button><button data-a="service"><svg class="i" data-i-c="service"></svg>Service</button><button data-a="repair"><svg class="i" data-i-c="repair"></svg>Repair</button><button data-a="expense"><svg class="i" data-i-c="expense"></svg>Expense</button><button data-a="journal"><svg class="i" data-i-c="journal"></svg>Journal</button></div><div class="end"><button type="button" class="q" data-x>Close</button></div></dialog>
+<dialog id="wk" aria-labelledby="w-t"><h2 id="w-t" tabindex="-1" autofocus>Weekly check</h2><p class="sub" style="margin-bottom:12px">A quick look before you ride. Skip anything you did not look at. It is not an inspection.</p><label>Odometer (km)<input id="w-km" type="number" inputmode="decimal" step="any" min="0"></label><ul id="w-l"></ul><p id="w-err" role="alert"></p><div class="end"><button type="button" class="q" id="w-x">Cancel</button><button type="button" id="w-ok">Save check</button></div></dialog>
+<dialog id="zn" aria-labelledby="z-t"><h2 id="z-t" tabindex="-1" autofocus></h2><ul id="z-in"></ul><div class="end"><button type="button" class="q" data-x>Close</button></div></dialog>
+<dialog id="place"><h2 id="pl-t" tabindex="-1" autofocus>Put each dot on its part</h2><p class="sub" style="margin-bottom:12px">Drag the dots. With a keyboard, use the arrow keys.</p><div class="stage own" id="pl-s"></div><div class="acts" style="margin:12px 0 0"><button type="button" class="q" id="pl-f">Swap left and right</button></div><div class="end"><button type="button" class="q" id="pl-x">Cancel</button><button type="button" class="go" id="pl-ok">Save</button></div></dialog>
+<dialog id="chk"><form id="c-form" novalidate><h2>Check from a photo</h2>
+<div id="c-stage"><canvas id="c-img"></canvas><div id="c-box"><i id="c-grip"></i></div></div>
+<div id="c-tg"></div><div class="acts" style="margin:0"><button type="button" id="c-read">Read box</button><button type="button" class="q" id="c-zoom">Zoom in</button></div>
+<p id="c-say" role="status"></p>
+<div class="three"><label>Distance (km)<input id="c-km" type="number" inputmode="decimal" step="any" min="0"></label><label>Avg km/L<input id="c-avg" type="number" inputmode="decimal" step="any" min="0"></label><label>Battery V<input id="c-volts" type="number" inputmode="decimal" step="any" min="0"></label></div>
+<fieldset class="kinds"><legend>That distance is</legend><label class="c"><input type="radio" name="c-kind" id="k-odo" value="odo">ODO</label><label class="c"><input type="radio" name="c-kind" id="k-a" value="a">Trip A</label><label class="c"><input type="radio" name="c-kind" id="k-b" value="b">Trip B</label></fieldset>
+<label id="c-tl">Total on the ODO screen, if you know it<input id="c-total" type="number" inputmode="decimal" step="any" min="0"></label>
+<label class="c"><input type="checkbox" id="c-run" checked>Engine was running</label>
+<fieldset style="margin-top:12px"><legend>Tick any light that is on</legend><p class="sub">ABS and T light up at a standstill and go out once you ride. That is normal.</p><div id="c-lights"></div></fieldset>
+<p id="c-err" role="alert"></p><div class="end"><button type="button" class="q" id="c-x">Cancel</button><button id="c-ok">Save and see advice</button></div></form></dialog>
+<dialog id="pt" aria-labelledby="pt-t"><h2 id="pt-t" tabindex="-1" autofocus></h2><div id="pt-in"></div><div class="end"><button type="button" class="q" data-x>Close</button></div></dialog>
+<dialog id="rst" aria-labelledby="rs-t"><h2 id="rs-t" tabindex="-1" autofocus>Reset all data?</h2><p id="rs-n" style="margin:10px 0"></p><p id="rs-a" style="margin-bottom:10px"></p><p class="sub">One safety copy stays on this phone. To bring everything back, tap Undo restore or reset under Reminders and backup. The next reset or restore replaces that copy, and uninstalling removes it.</p><label class="c" style="margin:14px 0"><input type="checkbox" id="rs-c">Yes, clear everything</label><div class="end"><button type="button" class="q" data-x>Cancel</button><button type="button" id="rs-ok" class="red" disabled>Reset</button></div></dialog>
+<dialog id="rd" aria-labelledby="rd-t"><h2 id="rd-t" tabindex="-1" autofocus>Before a long ride</h2><p class="sub" style="margin-bottom:12px">A memory aid, not an inspection. Your ticks stay until tomorrow.</p><label>How far, there and back (km)<input id="rd-km" type="number" inputmode="decimal" step="any" min="0"></label><div id="rd-due" role="status"></div><div id="rd-l"></div><div class="end"><button type="button" class="q" id="rd-0">Clear ticks</button><button type="button" data-x>Close</button></div></dialog>
+<dialog id="vw"><h2 id="v-t"></h2><div id="v-in" style="margin-top:12px"></div><div class="end"><button type="button" class="q" id="v-x">Close</button></div></dialog>
+<dialog id="dlg"><form id="f" novalidate><h2 id="ft"></h2><div id="ff"></div><p id="ferr" role="alert"></p><div class="end"><button type="button" class="q" id="fx">Cancel</button><button id="fs">Save</button></div></form></dialog>
+<script type="module">
+{
+const $=i=>document.getElementById(i),{icon,ZONES,STATE,zones,SVG,PINS,HIDDEN,COLORS,isColor,hex,hsl,repaint,streak,stickers,TIPS,PARTS,ART,art,thumb}=window.ui,esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const pad=n=>String(n).padStart(2,'0'),iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()),today=()=>iso(new Date());
+const D=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)};
+const days=(a,b)=>Math.round((D(b)-D(a))/864e5);
+const addD=(s,n)=>{const d=D(s);d.setDate(d.getDate()+n);return iso(d)};
+const addM=(s,n)=>{const d=D(s),k=d.getDate();d.setDate(1);d.setMonth(d.getMonth()+n);d.setDate(Math.min(k,new Date(d.getFullYear(),d.getMonth()+1,0).getDate()));return iso(d)};
+const N=(n,k=0)=>Number(n).toLocaleString('en',{maximumFractionDigits:k}),fd=s=>D(s).toLocaleDateString('en',{day:'numeric',month:'short',year:'numeric'}),near=s=>{const n=days(s,today());return n===0?'Today':n===1?'Yesterday':D(s).toLocaleDateString('en',{weekday:'short',day:'numeric',month:'short'})};
+for(const e of document.querySelectorAll('[data-i-c]'))e.outerHTML=icon(e.dataset.iC);
+$('map').innerHTML='<div class="stage" id="stage"></div>';$('logo').innerHTML=window.ui.LOGO;
+let showAll=false,tab='home',undo=null,db=null,mcp=null,items=[],logs=[],journal=[],set={},look={},got={},prof={},gear={},flt='all',cur=null,busy=false;
+const money=n=>(set.currency??'₱')+N(n,0),AGE=[['tire-front','Front tire'],['tire-rear','Rear tire'],['battery','Battery']],isAge=i=>AGE.some(a=>a[0]===i),ageName=i=>AGE.find(a=>a[0]===i)?.[1];
+const money2=n=>(set.currency??'₱')+Number(n).toLocaleString('en',{minimumFractionDigits:2,maximumFractionDigits:2});
+const KIND={odo:'Odometer',fuel:'Fuel',service:'Service',repair:'Repair',expense:'Expense',journal:'Journal'};
+const STATUS={normal:'Normal',monitoring:'Monitoring',attention:'Attention required',critical:'Critical'};
+// Work that restarts a reminder: a service, or a repair that included it.
+const work=l=>l.type==='service'||l.type==='repair';
+const rec=id=>logs.find(l=>l.id===id)||journal.find(j=>j.id===id),coll=id=>journal.some(j=>j.id===id)?'journal/':'logs/';
+const size=n=>n<1048576?Math.max(1,Math.round(n/1024))+' KB':N(n/1048576,1)+' MB';
+const byNew=(a,b)=>b.date.localeCompare(a.date)||(b.km??0)-(a.km??0)||(b.at??0)-(a.at??0);
+const odo=()=>window.trips.kmLogs(logs).reduce((m,l)=>Math.max(m,l.km),0);
+
+// average distance per day over the last 90 days of readings
+function pace(){
+  const r=window.trips.kmLogs(logs).filter(l=>days(l.date,today())<=90).sort((a,b)=>a.date.localeCompare(b.date)||a.km-b.km);
+  if(r.length<2)return set.kmDay||null;
+  const n=days(r[0].date,r.at(-1).date),k=r.at(-1).km-r[0].km;
+  return n>=7&&k>0?k/n:set.kmDay||null;
+}
+const kml=()=>window.fuel(logs).kml;
+function due(it){
+  const t=today(),o=odo();
+  if(it.renew){
+    if(!it.dueDate)return{it,s:'none',rank:1e6,text:'Expiry date not set'};
+    const d=days(t,it.dueDate);
+    return{it,s:d<0?'over':d<=30?'soon':'ok',rank:d,date:it.dueDate,pct:1-d/365,text:(d<0?N(-d)+' days ago, ':'In '+N(d)+' days, ')+fd(it.dueDate)};
+  }
+  const last=logs.filter(l=>work(l)&&l.items?.includes(it.id)).sort(byNew)[0];
+  let km=null,date=null,base=0,first=false,nu=false,fm=it.months;
+  if(last){if(it.km&&last.km!=null){km=last.km+it.km;base=last.km}if(it.months)date=addM(last.date,it.months)}
+  else{ // no service logged yet: the first one has its own limits, until a second would be due
+    if(it.first&&o>0&&o<it.first+(it.km||it.first)){km=it.first;first=true}
+    if(it.firstMonths&&prof.bought){const f=addM(prof.bought,it.firstMonths);if(t<addM(f,it.months||it.firstMonths)){date=f;first=true;fm=it.firstMonths}}
+    // Bought new, and the rider said so: whatever has no entry is counted from the first day.
+    if(prof.fresh&&prof.bought&&!quick(it)){if(km==null&&it.km&&o>0){km=it.km;nu=true}if(!date&&it.months){date=addM(prof.bought,it.months);nu=true}}
+  }
+  if(km==null&&!date)return{it,last,s:'none',rank:1e6,text:'Last done date not logged'};
+  const left=km==null?null:km-o,dl=date?days(t,date):null,p=pace();
+  const kd=left==null?null:left<=0?left:p?Math.ceil(left/p):left/30;
+  const rank=Math.min(kd??1e5,dl??1e5);
+  const s=left<0||(dl!=null&&dl<0)?'over':(left!=null&&left<=500)||(dl!=null&&dl<=30)?'soon':'ok';
+  const text=[left!=null&&(left<0?N(-left)+' km past '+N(km)+' km':N(left)+' km left, at '+N(km)+' km'),date&&(dl<0?(left==null?'Was due ':'was due '):'by ')+fd(date)].filter(Boolean).join(', or ');
+  const guess=left!=null&&left>0&&p?addD(t,Math.min(3650,Math.ceil(left/p))):null;
+  const when=[date,guess,left!=null&&left<=0?t:null].filter(Boolean).sort()[0]??null;
+  return{it,last,s,rank,km,by:date,date:when,guess:when!==date,nu,text:(first?'First service: ':nu?'Counted from new: ':'')+text,pct:Math.max(left!=null&&km>base?(o-base)/(km-base):0,dl!=null?1-dl/(fm*30.4):0)};
+}
+// Short checks by date only, such as tire pressure, are done in one tap.
+function quick(it){return !it.renew&&!it.km&&it.months>0&&it.months<=3}
+const span=(km,m)=>[km&&N(km)+' km',m&&(m===1?'month':m%12?m+' months':m/12+(m>12?' years':' year'))].filter(Boolean).join(' or ');
+const every=it=>it.renew?(it.months?'Renew every '+it.months+' months':'Renew by its expiry date'):(it.first||it.firstMonths?'First at '+span(it.first,it.firstMonths).replace(/^month$|(?<=or )month$/,'1 month')+', then every ':'Every ')+span(it.km,it.months);
+// Where an interval comes from. Only a named source can be Honda Official or Dealer Confirmed.
+const SRC={manual:'Honda Official',dealer:'Dealer Confirmed',yours:'Owner-defined',estimate:'Estimated'};
+const done=l=>(l.items||[]).map(i=>l.names?.[i]||items.find(x=>x.id===i)?.name||ageName(i)).filter(Boolean).join(', ');
+const bookOf=l=>(l.book||[]).map(window.BOOK.nameOf).filter(Boolean).join(', ');
+// The booklet is the ADV160's own, so another model has none.
+const book=()=>prof.other?{lines:[],next:null,coupon:null,alerts:[]}:window.BOOK.booklet({logs,bought:prof.bought,odo:odo(),today:today(),pace:pace(),addM,addD,say:fd});
+const model=()=>prof.other?prof.model||'Motorcycle':'Honda ADV160';
+// Runs f as if another bike were open.
+function as(raw,f){const k=[items,logs,prof,set];({items,logs,prof,set}=raw);try{return f()}finally{[items,logs,prof,set]=k}}
+// What the phone should remind about, for every bike. Papers of the rider are counted once.
+function alerts(){
+  const L=window.bikes.list(),one=()=>items.filter(i=>!i.archived).map(due).concat(book().alerts),last=()=>window.trips.kmLogs(logs).map(l=>l.date).sort().at(-1);
+  if(L.length<2)return[one(),logs.filter(l=>l.km!=null).map(l=>l.date).sort().at(-1)];
+  const ds=[],R=[];
+  for(const b of L){const mine=b.id===window.bikes.open,name=b.bname||'Shinro',raw=mine?{items,logs,prof,set}:window.bikes.raw(b.id);
+    as({...raw,logs:raw.logs.filter(l=>l.date)},()=>{for(const d of one())if(!d.it.rider||mine)ds.push(d.it.rider?d:{...d,it:{...d.it,id:b.id+d.it.id,name:d.it.name+' ('+name+')'}});const t=last();if(t)R.push([t,name])})}
+  return[ds,R];
+}
+window.shinroAlerts=alerts;
+const ttl=l=>l.type==='service'?done(l)||bookOf(l)||l.note||'Service':l.type==='repair'?l.work||'Repair':l.type==='fuel'?N(l.litres,2)+' L'+(l.full?', full tank':', partial'):l.type==='expense'?l.cat||'Expense':l.type==='journal'?l.symptom:l.looks?'Weekly check':Array.isArray(l.lights)?'Panel check':'Odometer reading';
+
+// Gear and riding advice are each one page with topic tabs, so only one topic is on screen.
+const{TABS:GT,ITEMS:GI,SEEN,TOPICS,RCHECKED}=window.LEARN,out=(u,t)=>`<a href="${u}" target="_blank" rel="noopener">${esc(t)}</a>`;
+let gTab=GT[0][0],rTab=TOPICS[0].id;
+const chips=(box,L,on,at)=>{$(box).innerHTML=L.map(([k,n])=>`<button type="button" data-${at}="${k}" aria-pressed="${k===on}">${n}</button>`).join('')},center=box=>{const b=$(box).querySelector('[aria-pressed=true]');if(b)$(box).scrollLeft=b.offsetLeft-$(box).offsetLeft-($(box).clientWidth-b.offsetWidth)/2};
+function drawGear(){
+  const T=GT.find(t=>t[0]===gTab);chips('g-t',GT.map(t=>[t[0],t[1]]),gTab,'gt');
+  $('gear').innerHTML='<ul style="margin:10px 0 0">'+T[3].map(x=>`<li style="display:block"><div><label class="c" style="font-weight:600;font-size:17px"><input type="checkbox" id="g-${x.id}" data-g="${x.id}"${gear[x.id]?' checked':''}>${esc(x.name)}</label><button type="button" class="pn" data-a="part" data-id="${x.id}" aria-label="${esc(x.name)}. See what it looks like">${thumb(x.id)}</button></div><p style="padding-left:34px">${x.must?'<span class="mu">Must have</span> ':''}${esc(x.why)}</p>${x.price?`<p class="gp" style="padding-left:34px">${esc(x.price)}</p>`:''}<details class="gd"><summary>${icon('down')}What to look for</summary><ul>${x.look.map(l=>`<li>${esc(l)}</li>`).join('')}</ul><p><b>Avoid:</b> ${esc(x.avoid)}</p>${x.seen?`<p><b>Seen in shops:</b> ${esc(x.seen)}. ${out(x.url,'Open the page')}</p>`:''}</details></li>`).join('')+'</ul>';
+  $('g-f').textContent='Prices were seen online on '+SEEN+' and change often. Where no price is shown, none was checked. Examples are not tested or sponsored.';
+}
+function drawRiding(){
+  const T=TOPICS.find(t=>t.id===rTab);chips('ra-t',TOPICS.map(t=>[t.id,t.name]),rTab,'rt');
+  $('ra').innerHTML=T.list.map(([h,a,b,...src])=>`<div><h3>${esc(h)}</h3>${T.rules?`<p>${esc(a)}</p><p class="sub">Source: ${src.map(x=>out(x[1],x[0])).join(', ')}</p>`:`<div class="dw">${icon('yes')}<p>${esc(a)}</p>${icon('no').replace('class="i"','class="i n0"')}<p><b>Do not:</b> ${esc(b[0].toLowerCase()+b.slice(1))}</p></div>`}</div>`).join('')
+   +`<p class="sub">${T.rules?'Checked on '+RCHECKED+'. Rules and fines change, and cities can add their own. Ask the LTO, or the MMDA in Metro Manila. This is not legal advice.':T.src.length?'Based on the '+T.src.map(x=>out(x[1],x[0])).join(' and the ')+', reworded for a scooter, with general advice for Philippine roads.':'General scooter advice. Your manual comes first.'}</p>`;
+}
+$('g-t').onclick=e=>{const b=e.target.closest('[data-gt]');if(b){gTab=b.dataset.gt;drawGear();center('g-t')}};
+$('ra-t').onclick=e=>{const b=e.target.closest('[data-rt]');if(b){rTab=b.dataset.rt;drawRiding();center('ra-t')}};
+drawGear();drawRiding();$('m-riding').textContent=TOPICS.length+' topics, from braking to road rules';$('h-riding').textContent='Braking, corners, rain, night, emergencies and more';
+$('gear').onchange=e=>{const g=e.target.dataset.g;if(g&&db)db.doc('settings/gear').set({...gear,[g]:e.target.checked}).then(()=>{const t=fresh();if(t)$('msg').textContent=t.trim()}).catch(()=>{$('msg').textContent='Not saved. Try again.'})};
+const doneBtn=(d,dis='',c='q',t='')=>`<button class="${c}" data-a="${d.it.renew?'renew':quick(d.it)?'quick':'service'}" data-id="${esc(d.it.id)}"${dis}>${t||(d.it.renew?(d.it.dueDate?'Renewed':'Set date'):quick(d.it)?'Done today':d.last||d.nu?'Done':'Log last')}</button>`;
+// How much of the interval is used up.
+const bar1=d=>d.s==='none'||d.pct==null?'':`<div class="bar"><i style="width:${Math.max(3,Math.min(100,d.pct*100))}%"></i></div>`;
+// The headlight on the bike map comes on, once after opening and after each finished job.
+const lamp=()=>{const m=$('map');m.classList.remove('lit');void m.offsetWidth;m.classList.add('lit')};
+const intro=$('intro'),play=()=>{if(calm())return;intro.className='';intro.hidden=false;window.onShinroTab?.('intro');void intro.offsetWidth;intro.className='go'},shut=()=>{if(!intro.hidden){intro.hidden=true;window.onShinroTab?.(tab);lamp()}};
+intro.onclick=shut;intro.onanimationend=e=>{if(e.animationName==='lift'||e.animationName==='bail')shut()};
+$('logo').onclick=play;
+// Starts once the first screen is drawn, so it stays smooth. Skipped when a half-finished entry is waiting.
+const begin=()=>{let d=null;try{d=localStorage.getItem('shinro-draft')}catch{}if(d||calm()){intro.hidden=true;window.onShinroTab?.(tab)}else requestAnimationFrame(()=>requestAnimationFrame(()=>intro.className='go'))};
+document.readyState==='complete'?begin():addEventListener('load',begin);
+let good='';
+const calm=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
+let Z=[];
+// ---- the bike picture: the studio one, recoloured here, or the rider's own photo with movable dots
+const ICON={tires:'tires',brakes:'shield',engine:'service',cooling:'cool',air:'air',drive:'drive',papers:'book',other:'log'};
+const pinHtml=(pins,name)=>Object.entries(pins).map(([k,[x,y]])=>`<button type="button" class="pin" data-b="pin" data-${name?'d':'z'}="${k}" ${name?`aria-label="${(ZONES.find(z=>z[0]===k)||[,'Other'])[1]}"`:'tabindex="-1" aria-hidden="true"'} style="left:${x}%;top:${y}%"><i>${icon(ICON[k])}</i>${name?`<b>${(ZONES.find(z=>z[0]===k)||[,'Other'])[1]}</b>`:''}</button>`).join('');
+for(const i of['stage','look'])$(i).innerHTML='<div class="ask"><p id="'+i+'-ask"></p>'+(i==='stage'?'<a href="#profile-look">Add its photo</a>':'')+'</div><canvas width="840" height="570"></canvas>'+SVG+'<img alt=""><div class="pins"></div>';
+const pics=(()=>{const get=u=>new Promise((k,x)=>{const m=new Image;m.onload=()=>{const c=document.createElement('canvas');c.width=840;c.height=570;const g=c.getContext('2d',{willReadFrequently:true});g.drawImage(m,0,0);k(g.getImageData(0,0,840,570))};m.onerror=x;m.src=u});return Promise.all([get('bike.webp'),get('paint.png')])})();
+pics.catch(()=>{});
+let shown=null,want=null,painting=false;
+async function paint(color){ // only the newest color is drawn, so dragging a slider stays smooth
+  want=isColor(color)?color:'';if(painting)return;painting=true;
+  try{const[b,m]=await pics;while(want!==shown){const c=want,d=new ImageData(new Uint8ClampedArray(b.data),840,570);if(c)repaint(d.data,m.data,c);
+    for(const e of document.querySelectorAll('.stage canvas'))e.getContext('2d').putImageData(d,0,0);shown=c;await new Promise(requestAnimationFrame)}}
+  catch{}finally{painting=false}
+}
+let lookKey='',ownUrl=null,ownPath=null;
+const pinsOf=()=>({...PINS,...Object.fromEntries(Object.entries(look.pins||{}).filter(([k,v])=>PINS[k]&&Array.isArray(v)))});
+function drawLook(){
+  const file=look.files?.[0],own=!!(look.own&&file),key=JSON.stringify([look,prof.other,prof.bname]);if(key===lookKey)return;lookKey=key;
+  for(const i of['stage','look']){$(i).classList.toggle('own',own);$(i).classList.toggle('bare',!own&&!!prof.other);$(i+'-ask').textContent='No picture of '+(prof.bname||'this bike')+' yet';$(i).querySelector('.pins').innerHTML=pinHtml(own?pinsOf():PINS)}
+  paint(look.color);
+  if(file&&ownPath!==file.path){ownPath=file.path;const p=file.path;window.att.url(file).then(u=>{if(ownPath!==p)return URL.revokeObjectURL(u);if(ownUrl)URL.revokeObjectURL(ownUrl);ownUrl=u;for(const i of['stage','look'])$(i).querySelector('img').src=u},()=>{if(ownPath!==p)return;ownPath=null;$('msg').textContent='Your bike photo is not on this phone, so the studio picture is shown.';for(const i of['stage','look'])$(i).classList.remove('own')})}
+  $('bk-seg').hidden=!file||!!prof.other;$('bk-acts').hidden=!file;$('bk-std').setAttribute('aria-pressed',!own);$('bk-own').setAttribute('aria-pressed',own);$('bk-move').hidden=!own;$('bk-c').hidden=own||!!prof.other;
+  const mine=isColor(look.color)&&!COLORS.some(c=>c[0]===look.color);
+  $('sws').innerHTML=COLORS.map(([c,n])=>`<button data-c="${c||''}" aria-pressed="${(look.color||null)===c}" style="--k:${c||'#a3966c'}"><i></i>${n}</button>`).join('');
+  if(mine)$('mix').open=true;sliders(isColor(look.color)?look.color:'#a3966c');
+}
+const MX=['h','s','l'];
+function sliders(c){hsl(c).forEach((v,i)=>$('mx-'+MX[i]).value=v);tracks()}
+function tracks(){const[h,s,l]=MX.map(k=>+$('mx-'+k).value),q=a=>`linear-gradient(90deg,${a.join()})`;$('mx-h').style.setProperty('--g',q([0,60,120,180,240,300,359].map(x=>hex([x,80,50]))));$('mx-s').style.setProperty('--g',q([hex([h,0,l]),hex([h,100,l])]));$('mx-l').style.setProperty('--g',q([hex([h,s,8]),hex([h,s,50]),hex([h,s,95])]))}
+const saveLook=(d,t)=>db?db.doc('settings/bike').set({...look,...d}).then(()=>{if(t)$('msg').textContent=t}).catch(()=>{$('msg').textContent='Not saved. Free some phone storage, then try again.';lookKey='';drawLook()}):0;
+$('sws').onclick=e=>{const b=e.target.closest('[data-c]');if(b)saveLook({color:b.dataset.c||null})};
+$('mix').oninput=()=>{tracks();paint(hex(MX.map(k=>+$('mx-'+k).value)))};
+$('mix').onchange=()=>saveLook({color:hex(MX.map(k=>+$('mx-'+k).value))});
+const theme=()=>{const t=document.documentElement.dataset.theme||'';for(const b of $('thm').children)b.setAttribute('aria-pressed',b.dataset.t===t)};theme();
+$('thm').onclick=e=>{const b=e.target.closest('[data-t]');if(!b)return;const t=b.dataset.t;if(t)document.documentElement.dataset.theme=t;else delete document.documentElement.dataset.theme;try{t?localStorage.setItem('shinro-theme',t):localStorage.removeItem('shinro-theme')}catch{}theme();window.onShinroTab?.(tab)};
+$('bk-std').onclick=()=>saveLook({own:false});$('bk-own').onclick=()=>saveLook({own:true});
+$('bk-del').onclick=()=>{if(confirm('Remove your photo from Home? '+(prof.other?'':'The studio picture comes back.')))saveLook({own:false,files:[],pins:null},'Your photo was removed.')};
+// Placing the dots on a new photo, or moving them later.
+let place=null;
+function placing(files,url,pins){
+  place={files,url,pins:structuredClone(pins)};
+  $('pl-s').innerHTML=`<img alt="Your bike" src="${url}"><div class="pins">${pinHtml(pins,true)}</div>`;$('place').showModal();
+}
+const put=(b,x,y)=>{const v=[x,y].map(n=>Math.round(Math.max(3,Math.min(97,n))*10)/10);place.pins[b.dataset.d]=v;b.style.left=v[0]+'%';b.style.top=v[1]+'%'};
+{let d=null;const S=$('pl-s');
+  S.ondragstart=e=>e.preventDefault();
+  S.onpointerdown=e=>{const b=e.target.closest('.pin');if(!b)return;e.preventDefault();b.focus();S.querySelector('.pins').append(b);const p=place.pins[b.dataset.d];d={b,x:e.clientX,y:e.clientY,p};b.setPointerCapture(e.pointerId)};
+  S.onpointermove=e=>{if(!d)return;const r=S.getBoundingClientRect();put(d.b,d.p[0]+(e.clientX-d.x)/r.width*100,d.p[1]+(e.clientY-d.y)/r.height*100)};
+  S.onpointerup=S.onpointercancel=()=>{d=null};
+  S.onkeydown=e=>{const b=e.target.closest('.pin'),m={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(!b||!m)return;e.preventDefault();const p=place.pins[b.dataset.d];put(b,p[0]+m[0],p[1]+m[1])}}
+$('pl-f').onclick=()=>{for(const b of $('pl-s').querySelectorAll('.pin')){const p=place.pins[b.dataset.d];put(b,100-p[0],p[1])}};
+$('pl-x').onclick=()=>$('place').close();
+$('place').onclose=()=>{if(place?.url&&place.url!==ownUrl)URL.revokeObjectURL(place.url);place=null;$('pl-s').innerHTML=''};
+$('pl-ok').onclick=async()=>{const p=place;if(!p)return;await saveLook({own:true,files:p.files,pins:p.pins},'Your ADV160 is on Home.');$('place').close()};
+$('bk-move').onclick=()=>{if(ownUrl)placing(look.files,ownUrl,pinsOf())};
+for(const i of['bk-cam','bk-pick'])$(i).onchange=async e=>{
+  const f=e.target.files[0];e.target.value='';if(!f||!db)return;$('msg').textContent='Opening the photo';
+  try{
+    let b;try{b=await createImageBitmap(f,{imageOrientation:'from-image'})}catch{throw{user:'That file is not a photo this phone can read.'}}
+    // A tall photo is cut to a square from the middle, so the bike stays large on Home.
+    const h=Math.min(b.height,b.width),k=Math.min(1,1400/b.width),c=document.createElement('canvas');c.width=Math.round(b.width*k);c.height=Math.round(h*k);c.getContext('2d').drawImage(b,0,(b.height-h)/2,b.width,h,0,0,c.width,c.height);b.close?.();
+    const blob=await new Promise(r=>c.toBlob(r,'image/jpeg',.85)),file=await window.att.add(new File([blob],'My ADV160.jpg',{type:'image/jpeg'}));
+    $('msg').textContent='';placing([file],await window.att.url(file),PINS);
+  }catch(x){$('msg').textContent=x?.user||'That photo could not be used. Try another one.'}
+};
+function drawBike(ds){
+  Z=zones(ds);const by=Object.fromEntries(Z.map(z=>[z.id,z]));
+  drawLook();
+  for(const g of document.querySelectorAll('.stage [data-z]')){const z=by[g.dataset.z],hit=g.classList.contains('hit');g.setAttribute('class',g.dataset.b+' '+(z?z.s:'none')+(hit?' hit':''));g.style.display=z?'':'none'}
+  const R=['over','soon','ok','part','none'];
+  $('zs').innerHTML=[...Z].sort((a,b)=>R.indexOf(a.s)-R.indexOf(b.s)).map(z=>`<button class="${z.s}" data-z="${z.id}" aria-label="${z.name}, ${STATE[z.s].toLowerCase()}"><i></i>${z.name}<span>${STATE[z.s]}</span></button>`).join('');
+  const o=odo(),todo=[!o&&['odo','Enter the odometer'],!prof.bought&&['profile','Add the day you bought it']].filter(Boolean),ask=prof.bought&&prof.fresh==null;
+  $('setup').hidden=!(todo.length||ask)||!got.prof;
+  $('setup').innerHTML='<h2>Set up '+esc(prof.bname||'Shinro')+'</h2>'+todo.map(([a,t])=>`<button data-a="${a}">${t}${icon('go')}</button>`).join('')+(ask?'<p>Was it brand new when you bought it?</p><div class="yn"><button data-a="new" data-id="1">Yes, brand new</button><button data-a="new" data-id="">No, or not sure</button></div>':'');
+  const k=care(),w=n=>n+(n===1?' week':' weeks');
+  $('k-t').innerHTML=k.n?`<b class="n">${w(k.n)} in a row</b>`:'<b class="n">Start this week</b>';
+  $('k-w').innerHTML=k.last8.map((on,i)=>`<i class="${on?'on':''}${i===7?' now':''}"></i>`).join('');
+  $('k-s').textContent=(k.now?'This week is done.':k.n?'Log anything this week to keep it going.':'Any entry counts: the odometer, fuel, or a quick tire check.')+(k.best>k.n?' Your best is '+w(k.best)+'.':'');
+  fresh(false);
+}
+const care=()=>streak([...logs,...journal].map(l=>l.date),today());
+const LOOK={start:['flag','#f5b81c','sq'],oil:['service','#8fd0b0',''],brakes:['shield','#ff9c93','ld'],tires:['tires','#c9d2d7',''],four:['week','#fff','sq'],twelve:['week','#f5b81c',''],book:['book','#9fc6e8','sq'],fuel:['fuel','#f5b81c','ld'],eyes:['journal','#8fd0b0','sq'],gear:['gear','#c9d2d7',''],backup:['shield','#9fc6e8','']};
+// Draws the stickers and names the ones earned since the last look. The first look after an update stays quiet.
+function fresh(tell=true){
+  const get=k=>{try{return localStorage.getItem(k)}catch{return null}};
+  const KEY='shinro-stickers'+(window.bikes.open?'-'+window.bikes.open:''),S=stickers({logs,journal,items,gear,must:window.GEAR[0][1].map(x=>x[0]),best:care().best,tanks:window.fuel(logs).tanks.filter(t=>!t.odd).length,backup:get('shinro-backup-at')}),G=S.filter(x=>x.got);
+  $('m-stickers').textContent=G.length+' of '+S.length+' collected';
+  $('st-n').textContent=G.length+' of '+S.length+'. You get them for looking after the bike, never for distance or speed.';
+  $('st-g').innerHTML=S.map((x,i)=>`<div class="${x.got?'':'no'}"><div class="sk ${LOOK[x.id][2]}" style="--k:${LOOK[x.id][1]};--r:${[-8,5,-3,9,-6][i%5]}deg">${icon(LOOK[x.id][0])}</div><b>${x.name}</b><span>${x.got?'':x.how}</span></div>`).join('');
+  let seen=null;try{seen=JSON.parse(get(KEY))}catch{}
+  const news=seen?G.filter(x=>!seen.includes(x.id)):[];
+  if(!seen||(tell&&news.length))try{localStorage.setItem(KEY,JSON.stringify([...new Set([...(seen||[]),...G.map(x=>x.id)])]))}catch{}
+  if(tell&&news.length&&!calm()){document.getElementById('pop')?.remove();const x=news[0],L=LOOK[x.id];document.body.insertAdjacentHTML('beforeend',`<div id="pop" aria-hidden="true"><div class="sk ${L[2]}" style="--k:${L[1]};--r:-6deg">${icon(L[0])}</div><b>${x.name}</b><span>New sticker</span></div>`);$('pop').onanimationend=e=>{if(e.animationName==='popbg')e.currentTarget.remove()}}
+  return tell&&news.length?' New sticker: '+news.map(x=>x.name).join(', ')+'.':'';
+}
+window.shinroFresh=()=>fresh();
+// A picture of the part, what it is and where it sits. Opens from every list that names one.
+const NG=[...window.GEAR[0][1],...window.GEAR[1][1]];
+const pn=(d,x='')=>ART[d.it.id]?`<button class="pn" data-a="part" data-id="${esc(d.it.id)}" aria-label="${esc(d.it.name)}. See what it looks like">${thumb(d.it.id)}<span><h3>${esc(d.it.name)}</h3><p class="st">${esc(d.text)}</p>${x}</span></button>`:`<h3>${esc(d.it.name)}</h3><p class="st">${esc(d.text)}</p>${x}`;
+function part(id){
+  const i=items.find(x=>x.id===id&&!x.archived),P=PARTS[id],g=NG.find(x=>x[0]===id);if(!ART[id])return;
+  $('pt-t').textContent=i?.name||g?.[1]||'';const d=i&&due(i);
+  $('pt-in').innerHTML=art(id)+(P?`<p>${esc(P.what)}</p>${prof.other?'':`<h3>Where it is</h3><p>${esc(P.where)}${P.left?' That is the side without the exhaust.':''}</p>`}${P.at&&!prof.other?`<div class="wh"><img src="bike.webp" alt="Your bike from the right side, with the place marked">${P.at.map(([x,y])=>`<i style="left:${x}%;top:${y}%"></i>`).join('')}</div>`:''}<h3>Remember</h3><p>${esc(TIPS[id]?.[1]||'')}</p>`:`<p>${esc(g[2])}</p>`)
+   +(d?`<h3>On your bike</h3><p>${esc(d.text)}</p>${$('dlg').open?'':`<div class="acts" style="margin-top:12px">${doneBtn(d)}<button class="q" data-a="item" data-id="${esc(id)}">${i.renew?'Change reminder':'Change interval'}</button></div>`}`:'')+($('dlg').open?'<button type="button" class="q" data-a="parts" style="margin-top:12px">See all parts</button>':'')+'<p class="sub" style="margin-top:12px">The drawing is an example. Your bike or brand can look a little different.</p>';
+  if(!$('pt').open)$('pt').showModal();$('pt').scrollTop=0;
+}
+function parts(){
+  $('pt-t').textContent='What each part looks like';
+  $('pt-in').innerHTML='<div id="pt-g">'+items.filter(i=>ART[i.id]&&!i.renew&&!i.archived).sort((a,b)=>(a.order??99)-(b.order??99)).map(i=>`<button type="button" data-a="part" data-id="${esc(i.id)}">${thumb(i.id)}${esc(i.name)}</button>`).join('')+'</div>';
+  if(!$('pt').open)$('pt').showModal();$('pt').scrollTop=0;
+}
+function zone(id){
+  const z=Z.find(z=>z.id===id);if(!z)return;
+  $('z-t').textContent=z.name;
+  $('z-in').innerHTML=z.list.map(d=>`<li class="${d.s}"><div>${pn(d)}</div>${doneBtn(d)}${bar1(d)}${quick(d.it)?`<div class="row"><button class="t" data-a="service" data-id="${esc(d.it.id)}">Done on another day</button></div>`:''}<p class="src tip ${esc(d.it.src||'yours')}">${esc(every(d.it))} <b>${SRC[d.it.src]||SRC.yours}</b></p>${TIPS[d.it.id]?`<p class="tip">${esc(TIPS[d.it.id][1])}</p>`:''}</li>`).join('');
+  if(HIDDEN[id]&&!(look.own&&look.files?.length))$('z-in').insertAdjacentHTML('beforeend','<li><p class="tip">This part is on the left side of the bike, out of view in the studio picture.</p></li>');
+  $('zn').showModal();
+}
+// After a save: what happened, when it is next due, and any streak or sticker it earned.
+function praise(k,v,was){
+  const now=care(),t=[];
+  if(k==='service'||k==='repair'){
+    const D1=v.items.map(i=>items.find(x=>x.id===i)).filter(i=>i&&!i.archived).map(due);
+    const A1=v.items.filter(isAge).map((i,n)=>n?ageName(i).toLowerCase():ageName(i)),aged=A1.length?A1.join(' and ')+' replaced.':'';
+    t.push(!D1.length&&aged?aged:D1.length===1?D1[0].it.name+' done.':k==='repair'?'Repair saved.':D1.length?D1.length+' services done.':v.book?.length?v.book.map(window.BOOK.nameOf).join(' and ')+' marked.':'Service saved.');if(D1.length&&aged)t.push(aged);
+    const n=D1.filter(d=>d.s!=='none').sort((a,b)=>a.rank-b.rank)[0];if(n)t.push((D1.length>1?'Next is '+n.it.name+': ':'Next: ')+n.text+'.');
+    if(D1.length&&tab!=='booklet'){location.hash='#home';setTimeout(()=>glow(D1.map(d=>d.it.id)),60)}
+  }else if(k==='odo')t.push(N(v.km)+' km saved.');
+  else if(k==='fuel'){const g=window.fuel(logs).last;t.push(v.full&&g&&g.date===v.date&&g.km===v.km&&!g.odd?'Fuel saved. That tank gave '+N(g.kml,1)+' km/L.':'Fuel saved.')}
+  else t.push({expense:'Expense saved.',journal:'Journal entry saved.',renew:'Renewal date saved.'}[k]||'Saved.');
+  if(v.book?.length&&v.items.length)t.push(v.book.map(window.BOOK.nameOf).join(' and ')+' marked in your booklet.');
+  if(!was.now&&now.now&&now.n>1)t.push(now.n+' weeks in a row.');
+  return t.join(' ')+fresh();
+}
+// The booklet pages. Every mark is a service in the log, so editing or deleting that entry changes the page too.
+const until=x=>N(x.km)+' km'+(x.date?' or '+fd(x.date):' or '+x.months+(x.months===1?' month':' months')+' after you bought it');
+const bookLine=()=>{const b=book(),c=b.coupon,n=b.next;return'<b>Service booklet</b><span>'+esc(c?.s==='open'?c.name+' can be used now, until '+until(c):n?n.s==='late'?n.name+' is not marked yet':'Next: '+n.name+(n.date?', or '+fd(n.date):''):'All 12 checkups are marked')+'</span>'};
+function drawBook(){
+  const b=book(),c=x=>x.s==='done',say=x=>({open:'Ready to use, until '+until(x),soon:'Coming up, at '+until(x),later:x.kind==='coupon'?N(x.from)+' to '+N(x.km)+' km, or by '+(x.date?fd(x.date):x.months+' months after you bought it'):'At '+until(x),late:x.kind==='coupon'?'Its window has passed. Ask the dealer if it still counts.':'Was due at '+until(x)+'. Mark it if it was done.',skip:'Not marked. Was due at '+until(x)+'.'})[x.s];
+  const row=x=>`<li class="${x.s}"><div><h3>${x.name}</h3><p class="st">${esc(c(x)?[fd(x.log.date),x.log.km!=null&&N(x.log.km)+' km',x.log.provider,x.log.mech].filter(Boolean).join(', '):say(x))}</p></div>${c(x)?`<button class="stamp" data-a="edit" data-id="${esc(x.log.id)}" aria-label="${x.name}, done. Open the entry">Done</button>`:x.s==='later'?'':`<button class="q" data-a="booked" data-id="${x.id}">Mark done</button>`}</li>`;
+  $('bo-c').innerHTML=b.lines.filter(x=>x.kind==='coupon').map(row).join('');$('bo-k').innerHTML=b.lines.filter(x=>x.kind==='checkup').map(row).join('');
+  const R=logs.filter(l=>l.type==='repair').sort(byNew);
+  $('bo-r').innerHTML=R.slice(0,12).map(l=>`<li><div><h3>${esc(ttl(l))}</h3><p>${esc([fd(l.date),l.km!=null&&N(l.km)+' km',l.parts&&'replaced: '+l.parts,l.provider,l.mech].filter(Boolean).join(', '))}</p></div><button class="t" data-a="edit" data-id="${esc(l.id)}">Edit</button></li>`).join('')||'<li><p>No repairs logged.</p></li>';
+  const P=[['Bought',prof.bought&&fd(prof.bought)],['Dealer',prof.dealer],['Frame no.',prof.frame],['Engine no.',prof.engine],['Coupon no.',prof.coupon]].filter(x=>x[1]);
+  $('bo-p').innerHTML=(P.length?'<dl>'+P.map(([k,v])=>`<dt>${k}</dt><dd>${esc(v)}</dd>`).join('')+'</dl>':'')+(prof.bought?'':'<p style="margin-bottom:8px">Add the day you bought it, so the deadlines by month can be shown.</p>')+`<button class="q" data-a="profile">${P.length>4?'Edit':'Add details'}</button>`;
+  $('m-booklet').textContent=b.lines.filter(x=>x.kind==='coupon'&&c(x)).length+' of 3 coupons used, '+b.lines.filter(x=>x.kind==='checkup'&&c(x)).length+' of 12 checkups marked';
+}
+function glow(ids){
+  const z=ZONES.filter(z=>z[2].some(i=>ids.includes(i))).map(z=>z[0]);if(!z.length)return;
+  lamp();$('map').scrollIntoView({block:'center',behavior:calm()?'auto':'smooth'});
+  for(const g of $('map').querySelectorAll('[data-z]'))if(z.includes(g.dataset.z)){g.classList.add('hit');setTimeout(()=>g.classList.remove('hit'),1700)}
+}
+function draw(){
+  if(window.shinroHold)return;
+  const o=odo(),act=items.filter(i=>!i.archived),ds=act.map(due).sort((a,b)=>a.rank-b.rank||a.it.name.localeCompare(b.it.name)),k=kml(),p=pace(),m=today().slice(0,7);
+  $('odo').textContent=o?N(o):'0';
+  {const e=window.trips.kmLogs(logs).filter(l=>l.km===o)[0];$('oe').textContent=e?.est?(e.low?'At least this. ':'Estimated from ')+'Trip '+e.trip.kind.toUpperCase()+(e.low?' was reset, so':'.')+' '+(e.low?'enter':'Enter')+' the ODO reading to make it exact.':''}
+  $('s1').textContent=k?N(k,1):'--';$('s2').textContent=p?N(p,0):'--';
+  $('s3').textContent=money(logs.filter(l=>l.date.startsWith(m)).reduce((s,l)=>s+(l.cost||0),0));
+  const ready=got.items&&got.logs,nx=ds.find(d=>d.s!=='none');
+  if(ready)$('nx').textContent=nx?'Next: '+nx.it.name+'. '+nx.text:o?'Log your last service to start the countdowns':'Enter your odometer to begin';
+  $('nb').className=nx?.s||'';$('nb').style.width=(nx?Math.max(3,Math.min(100,nx.pct*100)):0)+'%';
+  const dis=db&&ready?'':' disabled',stale=o&&days(window.trips.kmLogs(logs).reduce((m,l)=>l.date>m?l.date:m,''),today())>=7;
+  // One next step, in gold. Nothing shows when nothing needs doing.
+  $('nd').innerHTML=!ready?'':!o?`<button class="go" data-a="odo"${dis}>Enter the odometer</button>`:nx&&nx.s!=='ok'?doneBtn(nx,dis,'go',nx.it.renew?'Set the new expiry date':quick(nx.it)?'Mark it done today':'Log it as done'):stale?`<button class="go" data-a="week"${dis}>Do this week\'s check</button>`:nx?'':`<button class="go" data-a="service"${dis}>Log your last service</button>`;
+  $('due').innerHTML=ds.map((d,i)=>`<li class="${d.s}"${!showAll&&i>3?' hidden':''}><div>${pn(d,d.guess&&d.date&&d.s!=='over'&&days(today(),d.date)<3000?`<p class="pace">About ${esc(fd(d.date))} at your pace</p>`:'')}</div>${doneBtn(d,dis)}${bar1(d)}${d.date&&mcp?`<div class="row"><button class="t" data-a="cal" data-id="${esc(d.it.id)}">${d.it.calDate===d.date?'In calendar':'Add to Google Calendar'}</button></div>`:''}</li>`).join('')||(ready?'<li><p>No reminders yet. Add one under Schedule.</p></li>':'');
+  $('more').hidden=ds.length<5;$('more').textContent=showAll?'Show fewer':'Show all '+ds.length;
+  if(ready)drawBike(ds);
+  $('fil').innerHTML=[['all','All'],...Object.entries(KIND)].map(([a,b])=>`<button data-f="${a}" aria-pressed="${flt===a}">${b}</button>`).join('');
+  // The list is only built while it is on screen, so a long log never slows a save.
+  const L=tab!=='log'?[]:[...logs,...journal].sort(byNew).filter(l=>flt==='all'||l.type===flt);
+  let mo='';const sums={};for(const l of L)if(l.cost){const m=l.date.slice(0,7);sums[m]=(sums[m]||0)+l.cost}
+  $('logs').innerHTML=L.map(l=>{const m=l.date.slice(0,7),h=m===mo?'':`<h3 class="mo">${D(l.date).toLocaleDateString('en',{month:'long',year:'numeric'})}${sums[m]?`<span>${esc(money(sums[m]))}</span>`:''}</h3>`;mo=m;
+    const say=[near(l.date),l.severity&&'severity '+l.severity.toLowerCase(),l.trip&&'Trip '+l.trip.kind.toUpperCase()+' '+N(l.trip.val,1)+' km',l.km!=null&&(l.est?(l.low?'total at least ':'total about '):'')+N(l.km)+' km',l.type==='fuel'&&l.cost&&money2(l.cost/l.litres)+'/L',l.missed&&'refill missed before this',l.avg&&'dashboard '+l.avg+' km/L',l.volts&&l.volts+' V',l.looks&&Object.keys(l.looks).length&&(b=>b.length?b.map(x=>x[1]).join(', ')+' not right':Object.keys(l.looks).length+' looks, all fine')(LOOKS.filter(x=>l.looks[x[0]]==='bad')),l.type==='repair'&&done(l)&&'also done: '+done(l),l.parts&&'replaced: '+l.parts,l.book?.length&&done(l)&&bookOf(l),l.provider&&'at '+l.provider,l.mech&&'by '+l.mech,l.type!=='expense'&&ttl(l)!==l.note&&l.note,l.type==='expense'&&l.note].filter(Boolean).map(esc).join(', ');
+    const jr=l.type==='journal'?`<span class="st${l.resolved?'':' '+l.status}">${esc(STATUS[l.status]+(l.resolved?', resolved '+fd(l.resolved):', open'))}</span>`+[l.obs,l.cause&&(l.causeOk?'Cause, confirmed by a mechanic: ':'Possible cause, unverified: ')+l.cause,l.resolution&&'Resolution: '+l.resolution].filter(Boolean).map(t=>`<span>${esc(t)}</span>`).join(''):'';
+    return`<li>${h}<div class="cd"><button class="en" data-a="edit" data-id="${esc(l.id)}"><span class="ic ${l.type}${l.type==='journal'&&!l.resolved?' '+l.status:''}">${icon(l.lights?'camera':l.looks?'yes':l.type==='service'&&l.items?.length===1?ICON[ZONES.find(z=>z[2].includes(l.items[0]))?.[0]]||'service':l.type)}</span><span class="tx"><b>${esc(ttl(l))}</b><span>${say}</span>${jr}</span><b class="n amt">${l.cost?esc(money(l.cost)):''}</b></button>${l.files?.length?`<button class="t fv" data-a="view" data-id="${esc(l.id)}">${icon('image')}View ${l.files.length===1?'1 file':l.files.length+' files'}</button>`:''}</div></li>`}).join('')||`<li class="nil"><p>${flt==='all'?'Nothing here yet. Start with today\'s odometer.':'No '+KIND[flt].toLowerCase()+' entries yet.'}</p><button class="q" data-a="${flt==='all'?'odo':flt}" style="margin-top:12px">Add ${flt==='all'?'the odometer':/^[aeio]/.test(flt)?'an '+KIND[flt].toLowerCase()+' entry':'a '+KIND[flt].toLowerCase()+' entry'}</button></li>`;
+  const paid=logs.filter(l=>l.cost),sum=a=>a.reduce((s,l)=>s+l.cost,0),all=sum(paid),kms=window.trips.kmLogs(logs).map(l=>l.km),span=kms.length?Math.max(...kms)-Math.min(...kms):0;
+  $('tot').innerHTML=[[money(all),'logged in total'],[span?(set.currency??'₱')+N(all/span,2):'--','per km since your first entry'],...(prof.other?[]:[[k?N(k*8.1)+' km':'--','range on a full 8.1 L tank']])].map(([a,b])=>`<div><b class="n">${esc(a)}</b><span class="sub">${b}</span></div>`).join('');
+  {const t=new Date(),q=new Date(t.getFullYear(),t.getMonth()-1,1),pm=iso(q).slice(0,7),a=sum(paid.filter(l=>l.date.startsWith(m))),b=sum(paid.filter(l=>l.date.startsWith(pm))),pn=q.toLocaleDateString('en',{month:'long'});
+    $('cm').innerHTML=`<b class="n">${esc(money(a))}</b><p>spent in ${t.toLocaleDateString('en',{month:'long'})}</p>${b?`<p class="sub">${esc(money(b))} in ${pn}, the whole month.</p>`:''}`}
+  const G=window.fuel(logs),dash=[...logs].filter(l=>l.avg).sort(byNew)[0],q=(v,f)=>v?f(v):'--';
+  $('fu').hidden=!G.litres&&!dash;$('mon').hidden=$('mon-t').hidden=!paid.length;
+  $('fu').innerHTML=[[q(G.kml,v=>N(v,1)+' km/L'),'Measured, average'],[q(G.last,t=>N(t.kml,1)+' km/L'),'Measured, last full tank'],[dash?dash.avg+' km/L':'--','Dashboard'+(dash?', '+fd(dash.date):'')],[q(G.perKm,money2),'fuel per km'],[q(G.lastPrice,money2),'last price per litre'],[q(G.price,money2),'average price per litre'],[money(G.spent),'spent on fuel'],[N(G.litres,1)+' L','fuel logged']].map(([a,b])=>`<div><b class="n">${esc(a)}</b><span class="sub">${esc(b)}</span></div>`).join('');
+  const top=Math.max(1,...G.tanks.filter(t=>!t.odd).map(t=>t.kml));$('tanks').innerHTML=G.tanks.slice(-12).reverse().map(t=>`<li><div><h3>${N(t.kml,1)} km/L</h3><p>${esc([fd(t.date),N(t.km)+' km on '+N(t.litres,2)+' L',t.fills>1&&t.fills+' refills',t.cost&&money2(t.cost/t.km)+' per km'].filter(Boolean).join(', '))}</p>${t.odd?'<p class="st" style="color:var(--acc)">Unlikely figure, so it is left out of the average. Check the entries, or mark a missed refill.</p>':''}</div>${t.odd?'':`<div class="bar"><i style="width:${t.kml/top*100}%"></i></div>`}</li>`).join('')||'<li><p>Log two full tanks to see measured fuel use.</p></li>';
+  const bar=r=>{if(!r.length)return'';const x=Math.max(1,...r.map(a=>a[1]));return r.map(([a,b])=>`<div><span>${esc(a)}</span><s><i style="width:${b/x*100}%"></i></s><b class="n">${esc(money(b))}</b></div>`).join('')};
+  const d=new Date();$('mon').innerHTML=bar([5,4,3,2,1,0].map(i=>{const q=new Date(d.getFullYear(),d.getMonth()-i,1);return[q.toLocaleDateString('en',{month:'short',year:'2-digit'}),sum(paid.filter(l=>l.date.startsWith(iso(q).slice(0,7))))]}));
+  const c={};for(const l of paid){const n=l.type==='expense'?l.cat||'Other':KIND[l.type];c[n]=(c[n]||0)+l.cost}
+  $('cat').innerHTML=bar(Object.entries(c).sort((a,b)=>b[1]-a[1]))||'<p class="sub">Costs appear once you log fuel, a service or an expense.</p>';
+  if(ready)$('bo-s').innerHTML=bookLine();document.querySelector('.bl').hidden=$('r-booklet').hidden=!!prof.other;
+  if(ready){drawAges();drawCast(ds)}drawBikes();
+  $('items').innerHTML=[['over','Overdue'],['soon','Due soon'],['ok','On track'],['none','No date yet']].map(([k,h])=>{const g=ds.filter(d=>d.s===k);return g.length?`<li class="gh ${k}">${h}, ${g.length}</li>`+g.map(d=>{const i=d.it;return`<li><button class="it${ART[i.id]?' wt':''}" data-a="${ART[i.id]?'part':'item'}" data-id="${esc(i.id)}">${thumb(i.id)}<span class="tx"><b>${esc(i.name)}</b>${k==='none'?'':`<span style="font-weight:600;color:var(--ink)">${esc(d.text)}</span>`}<span>${esc(every(i))}</span><span class="src ${esc(i.src||'yours')}"><b>${SRC[i.src]||SRC.yours}</b>${i.srcNote?esc('. '+i.srcNote):''}${i.srcDate?esc('. Checked '+fd(i.srcDate)):''}</span>${i.note?`<span>${esc(i.note)}</span>`:''}</span>${icon('go')}</button></li>`}).join(''):''}).join('')+items.filter(i=>i.archived).map(i=>`<li class="ar"><div><h3>${esc(i.name)}</h3><p>Archived. No reminders.</p></div><button class="q" data-a="unarch" data-id="${esc(i.id)}">Bring back</button></li>`).join('');
+  for(const b of document.querySelectorAll('header [data-a],.acts [data-a],#add [data-a]'))b.disabled=!!dis;
+
+
+  for(const e of document.querySelectorAll('[data-g]'))e.checked=!!gear[e.dataset.g];
+  $('g-n').textContent=window.GEAR[0][1].filter(x=>gear[x[0]]).length+' of '+window.GEAR[0][1].length+' must-haves ticked';{const x=GI.find(x=>x.must&&!gear[x.id]);$('g-x').textContent=x?'Buy next: '+x.name+(x.price?', '+x.price:'')+'.':'You have every must-have.'}$('m-gear').textContent=$('g-n').textContent;$('m-look').textContent=look.own&&look.files?.length?'Your own photo':isColor(look.color)?(COLORS.find(c=>c[0]===look.color)?.[1]||'Your own color'):'Studio picture, original color';
+  if(ready)widget(nx);
+  $('p-name').textContent=$('h-name').textContent=prof.bname||'Shinro';
+  $('p-sub').textContent=[model()+(prof.year?' '+prof.year:''),prof.plate,prof.owner&&'Owner: '+prof.owner,(prof.bought||prof.dealer)&&'bought '+[prof.bought&&fd(prof.bought),prof.dealer&&'from '+prof.dealer].filter(Boolean).join(' ')].filter(Boolean).join(', ');
+  $('p-big').innerHTML=[[N(o)+' km','on the odometer'],[N(logs.filter(l=>l.type==='service').length),'services logged'],[N(logs.filter(l=>l.type==='repair').length),'repairs logged'],[money(all),'spent in total']].map(([a,b])=>`<div><b class="n">${esc(a)}</b><span class="sub">${b}</span></div>`).join('');
+  drawBook();{const n=logs.filter(work).length;$('hi-n').textContent=n?n+(n===1?' service or repair':' services and repairs')+' will be listed.':'No services or repairs are logged yet.';$('hi-ok').disabled=!n}
+  const A=window.shinroAdvise?.(ds,logs,k,journal);
+  if(A&&ready){
+    $('a-h').textContent=A.head;$('a-s').textContent=A.chk?'Last panel check '+fd(A.chk.date)+'. Based on that, your log and the schedule.':'Based on your log and the schedule. A panel check adds warning lights and battery.';
+    $('a-do').innerHTML=A.good.map(g=>`<li><b>${esc(g.text)}</b><p>${esc(g.why)}</p></li>`).join('')||(A.none.length===ds.length?'<li>Log when each service was last done, so this list can work.</li>':'<li>Nothing for now. Update the odometer once a week.</li>');
+    $('a-bad').innerHTML=A.bad.map(g=>`<li>${esc(g.text)}</li>`).join('');
+    $('a-n').textContent=A.none.length&&A.none.length<ds.length?'Not checked, because the last date is missing: '+A.none.join(', ')+'.':'';
+  }
+}
+
+const ago=(a,b)=>{const m=(D(b).getFullYear()-D(a).getFullYear())*12+D(b).getMonth()-D(a).getMonth()-(D(b).getDate()<D(a).getDate()?1:0),y=Math.floor(m/12),k=m%12,p=(n,w)=>n&&n+' '+w+(n===1?'':'s');return m<1?p(days(a,b),'day')||'today':[p(y,'year'),p(k,'month')].filter(Boolean).join(' ')};
+function drawAges(){
+  const o=odo();
+  $('ages').innerHTML=AGE.map(([id,n])=>{
+    const l=logs.filter(l=>work(l)&&l.items?.includes(id)).sort(byNew)[0],from=l?.date||(prof.fresh&&prof.bought)||null,km=l?(l.km!=null&&o?o-l.km:null):from&&o?o:null,old=from&&ago(from,today());
+    return`<li><div><h3>${n}</h3><p class="st">${from?esc((old==='today'?'New today':old+' old')+(km>0?', '+N(km)+' km':'')):'Not logged'}</p>${from?`<p>${l?'Replaced '+esc(fd(l.date)):'The first one, counted from the day you bought the bike'}</p>`:''}</div><button class="q" data-a="service" data-id="${id}">Replaced</button></li>`}).join('');
+}
+function drawCast(ds){
+  const G=window.fuel(logs),p=pace(),t=today(),end=addD(t,182),c=window.forecast({ds,logs,today:t,until:end,skip:quick,perKm:G.perKm,km:p?p*182:0});
+  $('fo').innerHTML=(c.total?`<b class="n">About ${esc(money(c.total))}</b><p class="sub">until ${esc(fd(end))}</p>`:'')+(c.rows.length||c.fuel?'<ul>'+c.rows.map(r=>`<li><div><h3>${esc(r.name)}</h3><p>${esc((r.day?'About '+fd(r.day):'Overdue')+'. '+(r.shared?(r.again?'In the same visit as above, ':'Whole visit, '):'You paid this on ')+fd(r.from))}</p></div><b class="n">${r.again?'':esc(money(r.cost))}</b></li>`).join('')+(c.fuel?`<li><div><h3>Fuel</h3><p>${esc(N(p,0)+' km a day at '+money2(G.perKm)+' per km')}</p></div><b class="n">${esc(money(c.fuel))}</b></li>`:'')+'</ul>':'')
+   +(c.none.length?`<p class="sub">No price yet for ${esc(c.none.join(', '))}. Log what you pay, and it is counted next time.</p>`:c.rows.length||c.fuel?'':'<p>Nothing to estimate yet. It needs services with a cost, or two full tanks.</p>');
+}
+function drawBikes(){
+  const L=window.bikes.list(),id=window.bikes.open;
+  $('h-sw').hidden=L.length<2;$('m-bikes').textContent=L.length<2?'Add another bike':L.length+' bikes';
+  $('bi').innerHTML=L.map(b=>`<li><button data-a="use" data-id="${esc(b.id)}" aria-pressed="${b.id===id}"><span><b>${esc(b.bname||'Shinro')}</b><span>${esc(b.other?b.model||'Motorcycle':'Honda ADV160')}</span></span>${b.id===id?'<em>Open now</em>':icon('go')}</button>${b.id?`<button class="t del" data-a="drop" data-id="${esc(b.id)}">Remove</button>`:''}</li>`).join('');
+}
+function widget(d){
+  const o=odo(),l=window.trips.kmLogs(logs).filter(l=>l.km===o)[0],b=d||null;
+  window.shinroWidget?.({name:prof.bname||'Shinro',odo:o?N(o)+' km':'No odometer yet',read:l?'Read '+fd(l.date):'',title:b?b.it.name:'Nothing due yet',at:b?[b.km!=null&&'at '+N(b.km)+' km',(b.by||b.it.dueDate)&&'by '+fd(b.by||b.it.dueDate)].filter(Boolean).join(' or '):'Log your last service',due:b?.by||b?.it.dueDate||'',state:b?b.s:'none'});
+}
+// ---- before a long ride: what falls due on the way, and a list to tick
+const RIDE=[['tires','Tires','Pressure measured cold, no cuts or nails'],['brakes','Brakes','Both levers feel firm'],['lights','Lights and horn','Headlight, brake light, turn signals'],['oil','Engine oil','Level between the marks on the dipstick'],['coolant','Coolant','Level between the two lines on the tank'],['fuel','Fuel','A full tank, or you know where to fill up'],['papers','License, OR and CR','Not expired, and with you'],['rain','Rain gear',''],['tools','Tire repair kit and pump',''],['phone','Charged phone and power bank',''],['tell','Someone knows your route','']];
+const ticks=()=>{try{const t=JSON.parse(localStorage.getItem('shinro-ride'));if(t?.day===today()&&t.bike===window.bikes.open)return t}catch{}return{day:today(),bike:window.bikes.open,on:[],km:''}};
+const keepT=t=>{try{localStorage.setItem('shinro-ride',JSON.stringify(t))}catch{}};
+function ride(){const t=ticks();$('rd-km').value=t.km;$('rd-l').innerHTML=RIDE.map(([k,n,d])=>`<label class="c"><input type="checkbox" data-r="${k}"${t.on.includes(k)?' checked':''}><span>${n}${d?`<small>${d}</small>`:''}</span></label>`).join('');rideDue();$('rd').showModal();$('rd').scrollTop=0}
+function rideDue(){
+  const v=Number($('rd-km').value)||0,o=odo(),t=today(),k=kml(),ds=items.filter(i=>!i.archived).map(due),wk=addD(t,7);
+  const hit=ds.filter(d=>d.s==='over'||(d.km!=null&&o&&v&&d.km<=o+v)||((d.by||d.it.renew&&d.it.dueDate)&&(d.by||d.it.dueDate)<=wk)),no=ds.filter(d=>d.s==='none').map(d=>d.it.name);
+  $('rd-due').innerHTML=(hit.length?`<p><b>Due before you are back</b></p>${hit.map(d=>`<p>${esc(d.it.name)}: ${esc((d.s==='over'?'overdue, ':'')+d.text)}</p>`).join('')}`:v?`<p>Nothing with a known date falls due in ${esc(N(v))} km or the next 7 days.</p>`:'<p>Enter the distance to see what falls due on the way.</p>')+(v&&k?`<p>Fuel: about ${esc(N(v/k,1))} L at your measured ${esc(N(k,1))} km/L.</p>`:'')+(v&&!o?'<p>Update the odometer first, so services by distance can be counted.</p>':'')+(no.length?`<p class="sub">Not counted, because the last date is missing: ${esc(no.join(', '))}.</p>`:'');
+}
+$('rd-km').oninput=()=>{const t=ticks();t.km=$('rd-km').value;keepT(t);rideDue()};
+$('rd-l').onchange=()=>{const t=ticks();t.on=[...$('rd-l').querySelectorAll(':checked')].map(e=>e.dataset.r);keepT(t)};
+$('rd-0').onclick=()=>{for(const e of $('rd-l').querySelectorAll(':checked'))e.checked=false;$('rd-l').onchange()};
+// ---- the history file
+$('hi-ok').onclick=async e=>{
+  const b=e.currentTarget;if(b.disabled)return;b.disabled=true;$('msg').textContent='Making the PDF';
+  try{
+    const cur=set.currency??'₱',cash=n=>cur+Number(n).toLocaleString('en',{minimumFractionDigits:2,maximumFractionDigits:2}),cost=$('hi-cost').checked,ids=$('hi-ids').checked,o=odo(),est=window.trips.kmLogs(logs).filter(l=>l.km===o)[0],W=logs.filter(work).sort(byNew),B1=book();
+    const facts=[['Model',model()+(prof.year?' '+prof.year:'')],['Bought',prof.bought&&fd(prof.bought)+(prof.fresh?', brand new':'')],['Dealer',prof.dealer],['Odometer',o&&N(o)+' km on '+fd(est.date)+(est.est?', estimated from a trip meter':'')],...(ids?[['Owner',prof.owner],['Plate',prof.plate],['Frame number',prof.frame],['Engine number',prof.engine]]:[]),['Service booklet',!prof.other&&B1.lines.filter(x=>x.s==='done').map(x=>x.name).join(', ')]].filter(x=>x[1]);
+    const rows=W.map(l=>({date:fd(l.date),km:l.km!=null?N(l.km)+' km':'',title:ttl(l),more:[l.type==='repair'&&done(l)&&'Also done: '+done(l),l.parts&&'Parts replaced: '+l.parts,l.book?.length&&done(l)&&bookOf(l),l.note&&l.note!==ttl(l)&&l.note,l.files?.length&&l.files.length+(l.files.length===1?' photo or file':' photos or files')+' in the app'].filter(Boolean),shop:[l.provider,l.mech].filter(Boolean).join(', '),cost:l.cost?cash(l.cost):''}));
+    const open=$('hi-open').checked?journal.filter(j=>!j.resolved&&j.status!=='normal').sort(byNew).map(j=>fd(j.date)+(j.km!=null?', '+N(j.km)+' km':'')+': '+j.symptom+'. '+STATUS[j.status]+'.'+(j.obs?' '+j.obs:'')):null;
+    const name=prof.bname||'Shinro',sent=await window.historyPdf({name,facts,rows,open,total:cost?cash(W.reduce((s,l)=>s+(l.cost||0),0)):null,made:fd(today()),note:'Written by the owner in ADV160 Tracker. Not checked by Honda or a dealer.'},(name.normalize('NFD').replace(/[^\w]+/g,'-').replace(/^-+|-+$/g,'').toLowerCase()||'bike')+'-service-history-'+today()+'.pdf');
+    $('msg').textContent=sent?'PDF made with '+W.length+(W.length===1?' entry.':' entries.'):'Not shared, so no PDF was saved.';
+  }catch(x){$('msg').textContent=x?.user||'The PDF could not be made.'}
+  b.disabled=false;
+};
+const F={model:['Make and model','text'],adv:['It is a Honda ADV160','checkbox'],rider:['Show it for every bike, like a driver\'s license','checkbox'],date:['Date','date'],km:['Odometer (km)','number'],litres:['Litres','number'],cost:['Cost','number'],note:['Note (optional)','text'],full:['Filled to full','checkbox'],missed:['I forgot to log a refill before this one','checkbox'],price:['Per litre','number'],cat:['Category',['Parts and accessories','Gear','Parking and tolls','Wash and care','Registration','Insurance','Fines','Other']],name:['Name','text'],bname:['Bike name','text'],owner:['Owner','text'],year:['Model year','number'],bought:['Date bought','date'],dealer:['Bought from (optional)','text'],plate:['Plate number (optional)','text'],fresh:['It was brand new when I bought it','checkbox'],months:['Every how many months','number'],ikm:['Every how many km','number'],dueDate:['Expiry date','date'],currency:['Currency symbol','text'],symptom:['What you noticed','text'],obs:['Details, such as when it happens (optional)','text'],severity:['Severity',['Low','Medium','High']],status:['Status, your own judgment',[['normal','Normal'],['monitoring','Monitoring'],['attention','Attention required'],['critical','Critical, not safe to ride']]],cause:['Possible cause (optional, unverified)','text'],causeOk:['A mechanic confirmed this cause','checkbox'],resolution:['Resolution (optional)','text'],resolved:['Date resolved (leave empty while open)','date'],work:['What was repaired','text'],parts:['Parts replaced (optional)','text'],provider:['Dealer or shop (optional)','text'],mech:['Mechanic (optional)','text'],frame:['Frame number (optional)','text'],engine:['Engine number (optional)','text'],coupon:['Coupon booklet number (optional)','text'],first:['First service at km (optional)','number'],firstMonths:['First service after months from purchase (optional)','number'],src:['Where this interval comes from',Object.entries(SRC)],srcNote:['Source, such as booklet page or dealer name','text'],srcDate:['Date checked (optional)','date'],kmDay:['Usual km per day (used until the log has enough readings)','number']};
+const FORMS={odo:['date','km'],fuel:['date','km','litres','cost','price','full','missed','note'],service:['date','km','items','book','parts','provider','mech','cost','note','files'],expense:['date','cat','cost','km','note','files'],repair:['date','km','work','parts','items','provider','mech','cost','note','files'],journal:['date','km','symptom','obs','severity','status','cause','causeOk','resolution','resolved','files'],item:['name','ikm','months','first','firstMonths','src','srcNote','srcDate','note'],renew:['dueDate','cost'],settings:['currency','kmDay'],bike:['bname','adv','model'],paper:['name','dueDate','rider','note'],profile:['bname','model','owner','year','bought','fresh','dealer','plate','frame','engine','coupon']};
+const T={odo:'Update odometer',fuel:'Add fuel',service:'Log service',repair:'Log repair',journal:'Journal entry',expense:'Add expense',renew:'Renewal',settings:'Settings',bike:'Add a bike',paper:'Add document',profile:'Your bike',item:'Reminder',del:'Delete this entry?',delitem:'Delete this reminder?'};
+// What each form shows first, what waits under a tap, and what that tap says.
+const LAY={
+  odo:[['km'],['date'],'Another date'],
+  fuel:[['km',['litres','cost','price'],'full'],['date','missed','note'],'Date, missed refill, note'],
+  service:[['items','book',['date','km'],'cost'],['parts',['provider','mech'],'note','files'],'Parts, shop, note, photos'],
+  repair:[['work',['date','km'],'cost'],['items','parts',['provider','mech'],'note','files'],'Services done, parts, shop, photos'],
+  profile:[['bname','model','owner','year','bought','fresh','dealer','plate'],['frame','engine','coupon'],'Frame, engine and coupon numbers'],
+  expense:[['cost','cat','date'],['km','note','files'],'Odometer, note, photos'],
+  journal:[['symptom','status',['date','km']],['obs','severity','cause','causeOk','resolution','resolved','files'],'Details, cause, resolution, photos'],
+  item:[['name',['ikm','months'],'src','srcNote'],[['first','firstMonths'],'srcDate','note'],'First service, date checked, note'],
+};
+let dirty=false,warned=false;
+// Which box an error is about, so it can be marked and brought into view.
+const ABOUT=[[/make and model/i,'model'],[/name\.$/i,'bname'],[/odometer|reads/i,'km'],[/litres/i,'litres'],[/enter the cost/i,'cost'],[/resolved/i,'resolved'],[/date checked/i,'srcDate'],[/expiry/i,'dueDate'],[/date/i,'date'],[/repaired/i,'work'],[/noticed/i,'symptom'],[/cause/i,'cause'],[/name\.$/i,'name'],[/distance, a number/i,'ikm'],[/source/i,'srcNote']];
+function mark(t){const k=ABOUT.find(([x,k])=>x.test(t)&&$('f-'+k))?.[1],e=k&&$('f-'+k);if(!e)return;const d=e.closest('details');if(d)d.open=true;e.setAttribute('aria-invalid','true');e.setAttribute('aria-describedby','ferr');e.focus();e.scrollIntoView({block:'center'});e.addEventListener('input',()=>{e.removeAttribute('aria-invalid');$('ferr').textContent=''},{once:true})}
+function open(kind,v={},id=null){
+  cur={kind,id,had:!!v.book?.length,files:[...(v.files||[])]};$('ferr').textContent='';
+  $('ft').textContent=id&&KIND[kind]?'Edit '+KIND[kind].toLowerCase():T[kind];
+  $('fs').textContent=kind.startsWith('del')?'Delete':'Save';
+  const field=k=>{
+    if(k==='items')return'<fieldset class="chips"><legend>'+(kind==='repair'?'Tick any scheduled service done at the same time':'What was done')+'</legend>'+[...items.filter(i=>!i.renew&&(!i.archived||v.items?.includes(i.id))).sort((a,b)=>(a.order??99)-(b.order??99)),...(v.items||[]).filter(i=>!isAge(i)&&!items.some(x=>x.id===i)).map(i=>({id:i,name:(v.names?.[i]||'Removed item')+' (no longer scheduled)'}))].map(i=>`<label class="c"><input type="checkbox" id="i-${esc(i.id)}" data-i="${esc(i.id)}"${v.items?.includes(i.id)?' checked':''}>${esc(i.name)}</label>`).join('')+'</fieldset><button type="button" class="t lk" data-a="parts">What do these look like?</button><fieldset class="chips"><legend>Replaced with a new one</legend>'+AGE.map(([i,n])=>`<label class="c"><input type="checkbox" id="i-${i}" data-i="${i}"${v.items?.includes(i)?' checked':''}>${n}</label>`).join('')+'</fieldset>';
+    if(k==='book'){const b=book(),L=b.lines.filter(x=>v.book?.includes(x.id)||(!id&&x.s==='open')||(!id&&x===b.next));return L.length?'<fieldset class="chips"><legend>In your service booklet, tick if this visit was one of these</legend>'+L.map(x=>`<label class="c"><input type="checkbox" id="b-${x.id}" data-bk="${x.id}"${v.book?.includes(x.id)?' checked':''}>${x.name}</label>`).join('')+'</fieldset>':''}
+    if(k==='files')return'<fieldset><legend>Photos and PDFs (optional)</legend><div id="f-files"></div><div class="shot"><label>Take a photo<input type="file" id="f-cam" accept="image/*" capture="environment"></label><label>Add photo or PDF<input type="file" id="f-add" accept="image/*,application/pdf" multiple></label></div></fieldset>';
+    const[l,t]=F[k],x=v[k]??'';
+    if(Array.isArray(t))return`<label>${l}<select id="f-${k}">${t.map(o=>Array.isArray(o)?o:[o,o]).map(([o,n])=>`<option value="${o}"${o===x?' selected':''}>${n}</option>`).join('')}</select></label>`;
+    if(t==='checkbox')return`<label class="c" style="margin-bottom:12px"><input type="checkbox" id="f-${k}"${(k==='full'?x!==false:x===true)?' checked':''}>${l}</label>`;
+    return`<label>${l}<input id="f-${k}" type="${t}"${t==='number'?' inputmode="decimal" step="any" min="0"':''} value="${esc(x)}"></label>`};
+  const L=LAY[kind]||[FORMS[kind]||[],[]],row=l=>l.map(k=>Array.isArray(k)?`<div class="cols">${row(k)}</div>`:field(k)).join(''),was=id||v.kept;
+  const more=was&&L[1].flat().some(k=>Array.isArray(v[k])?v[k].length:v[k]!=null&&v[k]!==''&&v[k]!==false&&!(k==='severity'&&v[k]==='Low'));
+  $('ff').innerHTML=row(L[0])+(L[1].length?`<details id="f-more"${more?' open':''}><summary>${icon('down')}${L[2]}</summary>${row(L[1])}</details>`:'')+(id&&(kind==='item'||KIND[kind])?`<button type="button" class="t del" data-a="${kind==='item'?'delitem':'del'}" data-id="${esc(id)}">Delete ${kind==='item'?'reminder':'entry'}</button>`:'');
+  $('dlg').className=kind+' sheet';
+  if(kind==='odo'&&!id&&odo()){const o=Math.round(odo()),e=$('f-km');e.placeholder=o;e.closest('label').insertAdjacentHTML('afterend','<p class="sub" style="margin-bottom:8px">Last reading '+N(o)+' km. Type the new one, or add to it.</p><div class="step">'+[10,25,50,100].map(n=>`<button type="button" class="q" data-n="${n}">+${n}</button>`).join('')+'</div>');$('ff').querySelector('.step').onclick=x=>{const n=+x.target.dataset.n;if(n)e.value=(Number(e.value)||o)+n;dirty=true;window.buzz?.('tick')}}
+  if(kind==='del'&&rec(id)?.files?.length)$('ff').innerHTML='<p style="margin-bottom:12px">Its photos and PDFs are deleted too.</p>';
+  if(kind==='profile'&&!prof.other)$('f-model').closest('label').hidden=true;
+  if(kind==='paper')$('f-rider').closest('label').hidden=window.bikes.list().length<2;
+  if(kind==='bike'){const m=$('f-model').closest('label'),n=document.createElement('p');n.className='sub';n.style.marginBottom='12px';m.after(n);
+    const show=()=>{const a=$('f-adv').checked;m.hidden=a;n.textContent=a?'It starts with the same service list as your first ADV160. Its log starts empty.':'It starts with only registration and insurance. Add its services from its own manual, because the ADV160 numbers may be wrong for it.'};$('f-adv').onchange=show;show()}
+  if($('f-files')){
+    drawFiles();
+    for(const i of['f-cam','f-add']){
+      $(i).onclick=()=>window.att.draft({cur:{kind:cur.kind,id:cur.id},v:vals()});
+      $(i).onchange=async e=>{
+        const c=cur,l=[...e.target.files];e.target.value='';if(!l.length)return;
+        $('fs').disabled=true;$('ferr').textContent='Adding';let bad='';
+        for(const f of l){if(c.files.length>=10){bad='An entry can hold 10 files.';break}try{c.files.push(await window.att.add(f))}catch(x){bad=x.user||'That file could not be added.'}}
+        $('fs').disabled=false;if(cur!==c)return;$('ferr').textContent=bad;drawFiles();
+      };
+    }
+  }
+  if(kind==='delitem'&&logs.some(l=>l.items?.includes(id)))$('ff').innerHTML='<p style="margin-bottom:12px">It has services in your log, so it is archived. The log keeps its name, and you can bring it back under Schedule.</p>';
+  if(kind==='fuel'){
+    const c=$('f-litres').closest('.cols'),last=window.fuel(logs).lastPrice,E=['litres','cost','price'];
+    c.insertAdjacentHTML('beforebegin','<p class="sub" style="margin-bottom:12px">Enter any two of litres, cost and price per litre.</p>');
+    c.insertAdjacentHTML('afterend',(last&&!id?`<button type="button" class="q" id="f-same" style="margin:-4px 0 14px">Same price as last time, ${esc(money2(last))}</button>`:'')+'<div id="fv" role="status"></div>');
+    // Shows the missing figure and what the tank gave, before anything is saved.
+    const show=()=>{
+      const v=vals(),q=window.fuelSolve(v);for(const k of E)$('f-'+k).placeholder='';
+      if($('f-same'))$('f-same').hidden=v.price!=null||(v.litres!=null&&v.cost!=null);
+      if(q.error||!q.litres||!q.cost){$('fv').textContent=q.error||'';return}
+      const p=v.price||q.cost/q.litres;if(v.litres==null)$('f-litres').placeholder=N(q.litres,2);if(v.cost==null)$('f-cost').placeholder=N(q.cost,2);if(v.price==null)$('f-price').placeholder=N(p,2);
+      const G=v.km&&v.full?window.fuel([...logs.filter(l=>l.id!==id),{type:'fuel',...v,...q,at:Date.now()}]).tanks.find(t=>t.to===v.km&&t.date===v.date):null;
+      $('fv').innerHTML=esc(N(q.litres,2)+' L for '+money2(q.cost)+', '+money2(p)+' per litre')+(G?`<span>${esc(G.odd?'That works out to '+N(G.kml,1)+' km/L, which is unlikely. Check the odometer and litres.':N(G.km)+' km on this tank, '+N(G.kml,1)+' km/L')}</span>`:'');
+    };
+    $('ff').oninput=show;if($('f-same'))$('f-same').onclick=()=>{$('f-price').value=Math.round(last*100)/100;show();(vals().litres!=null?$('f-price'):$('f-cost')).focus()};show();
+  }else $('ff').oninput=null;
+  if(kind==='item'){
+    const old=items.find(i=>i.id===id),I=['ikm','months','first','firstMonths'];
+    if(old?.renew)for(const k of['ikm','first','firstMonths','src','srcNote','srcDate'])$('f-'+k).closest('label').hidden=true;
+    else{
+      $('f-src').value=v.src||'yours';
+      $('f-src').closest('label').insertAdjacentHTML('beforebegin','<p id="f-cmp" class="sub" role="status" style="margin-bottom:12px"></p>');
+      let flip=false;const num=k=>$('f-'+k).value===''?null:Number($('f-'+k).value);
+      for(const k of I)$('f-'+k).oninput=()=>{
+        const now={km:num('ikm'),months:num('months'),first:num('first'),firstMonths:num('firstMonths')},ch=old&&changed(old,now);
+        $('f-cmp').textContent=ch?'Now: '+every(old)+'. New: '+every(now)+'. Say where the new interval comes from.':'';
+        if(ch&&!flip){flip=true;$('f-src').value='yours';$('f-srcNote').value='';$('f-srcDate').value=''}
+        else if(!ch&&old&&flip){flip=false;$('f-src').value=old.src||'yours';$('f-srcNote').value=old.srcNote||'';$('f-srcDate').value=old.srcDate||''}
+      };
+    }
+  }
+  dirty=false;warned=false;if(!$('dlg').open)$('dlg').showModal();$('dlg').scrollTop=0;
+}
+const urls=[];
+const pic=async(img,f)=>{try{const u=await window.att.url(f);urls.push(u);img.src=u}catch{img.replaceWith(Object.assign(document.createElement('p'),{textContent:f.name+' is not on this phone.'}))}};
+function drawFiles(){
+  $('f-files').innerHTML=cur.files.map((f,i)=>`<div class="fl">${f.mime==='application/pdf'?'<i>PDF</i>':`<img alt="" data-p="${i}">`}<span>${esc(f.name)}, ${size(f.size)}</span><button type="button" class="t" data-rm="${i}">Remove</button></div>`).join('');
+  for(const m of $('f-files').querySelectorAll('img'))pic(m,cur.files[m.dataset.p]);
+  $('f-files').onclick=e=>{const b=e.target.closest('[data-rm]');if(b){cur.files.splice(b.dataset.rm,1);drawFiles()}};
+}
+function view(l){
+  $('v-t').textContent=ttl(l);
+  $('v-in').innerHTML=l.files.map((f,i)=>f.mime==='application/pdf'?`<button type="button" class="q" data-o="${i}">Open ${esc(f.name)}</button>`:`<img alt="${esc(f.name)}" data-p="${i}">`).join('');
+  for(const m of $('v-in').querySelectorAll('img'))pic(m,l.files[m.dataset.p]);
+  $('v-in').onclick=async e=>{const b=e.target.closest('[data-o]');if(b)try{await window.att.open(l.files[b.dataset.o])}catch(x){b.textContent=x.user||'This file could not be opened.'}};
+  $('vw').showModal();
+}
+const changed=(a,b)=>['km','months','first','firstMonths'].some(k=>(a[k]||null)!=(b[k]||null));
+const vals=()=>{const v={};for(const k of FORMS[cur.kind]||[]){if(k==='files'){v.files=[...cur.files];continue}if(k==='items'){v.items=[...document.querySelectorAll('[data-i]:checked')].map(e=>e.dataset.i);continue}if(k==='book'){const l=[...document.querySelectorAll('[data-bk]:checked')].map(e=>e.dataset.bk);if(l.length||cur.had)v.book=l;continue}const e=$('f-'+k);v[k]=e.type==='checkbox'?e.checked:e.type==='number'?(e.value===''?null:Number(e.value)):e.value.trim()}return v};
+function check(k,v){
+  for(const n of ['km','litres','cost','price','ikm','months','kmDay','first','firstMonths'])if(v[n]!=null&&!(v[n]>=0))return'Use a number of zero or more.';
+  if('date'in v){if(!v.date)return'Pick a date.';if(v.date>today())return'That date is in the future.'}
+  if((k==='fuel'||(k==='odo'&&!(x=>x?.lights||x?.looks)(logs.find(l=>l.id===cur.id))))&&!v.km)return'Enter the odometer reading.';
+  if(k==='fuel'){const q=window.fuelSolve(v);if(q.error)return q.error;v.litres=q.litres;v.cost=q.cost;delete v.price;if(!v.litres)return'Enter the litres, or the cost and price per litre.'}
+  if(k==='service'&&!v.items.length&&!v.note&&!v.book?.length)return'Tick what was done, or add a note.';
+  if(k==='repair'&&!v.work)return'Say what was repaired.';
+  if((k==='service'||k==='repair')&&v.km==null&&(v.book?.length||items.some(i=>v.items.includes(i.id)&&i.km)))return'Enter the odometer at that service. A rough number is fine.';
+  if(k==='expense'&&!v.cost)return'Enter the cost.';
+  if(k==='journal'){if(!v.symptom)return'Say what you noticed.';if(v.causeOk&&!v.cause)return'Write the cause the mechanic confirmed.';if(v.resolved&&(v.resolved<v.date||v.resolved>today()))return'The date resolved must be between the entry date and today.'}
+  if(k==='bike'){if(!v.bname)return'Give it a name.';if(!v.adv&&!v.model)return'Write the make and model.'}
+  if(k==='paper'){if(!v.name)return'Give it a name.';if(!v.dueDate)return'Pick the expiry date.'}
+  if(k==='renew'&&!v.dueDate)return'Pick the new expiry date.';
+  if(k==='item'){if(!v.name)return'Give it a name.';if(!v.ikm&&!v.months&&!items.find(i=>i.id===cur.id)?.renew)return'Set a distance, a number of months, or both.';if((v.src==='manual'||v.src==='dealer')&&!v.srcNote&&!items.find(i=>i.id===cur.id)?.renew)return'Write the source, such as the booklet page or the dealer\u2019s name. Without one, choose Owner-defined or Estimated.';if(v.srcDate>today())return'The date checked is in the future.'}
+  if(v.km!=null&&v.date){
+    const o=logs.filter(l=>l.km!=null&&!l.est&&l.id!==cur.id),lo=Math.max(0,...o.filter(l=>l.date<v.date).map(l=>l.km)),hi=Math.min(Infinity,...o.filter(l=>l.date>v.date).map(l=>l.km));
+    if(v.km<lo)return'An earlier entry already reads '+N(lo)+' km. Check the number or the date.';
+    if(v.km>hi)return'A later entry reads only '+N(hi)+' km. Check the number or the date.';
+  }
+}
+async function save(){
+  const{kind:k,id}=cur,was=care();
+  if(k==='del'){const p=coll(id)+id,{id:_,...old}=rec(id);if(p[0]==='j')delete old.type;await db.doc(p).delete();undo=()=>db.doc(p).set(old);return'Entry deleted.'}
+  if(k==='delitem')return logs.some(l=>l.items?.includes(id))?db.doc('items/'+id).update({archived:true}):db.doc('items/'+id).delete();
+  const v=vals(),e=check(k,v);if(e)throw{user:e};
+  if(k==='settings')return db.doc('settings/main').set({...set,currency:v.currency||'₱',kmDay:v.kmDay}).then(()=>'Settings saved.');
+  if(k==='profile'){if(prof.fresh==null&&!v.fresh)delete v.fresh;if(!prof.other)delete v.model;return db.doc('settings/profile').set({...prof,...v}).then(()=>'Bike details saved.')}
+  if(k==='bike'){window.bikes.add({name:v.bname,model:v.model,other:!v.adv});location.hash='#home';setTimeout(()=>scrollTo(0,0),90);return v.bname+' is added and open now.'}
+  if(k==='paper'){const n=await db.collection('items').add({name:v.name,renew:true,km:null,months:null,dueDate:v.dueDate,src:'yours',note:v.note,order:60,...(v.rider?{rider:true}:{})});undo=()=>db.doc('items/'+n.id).delete();return v.name+' saved. The app reminds you a week before it expires.'}
+  if(k==='renew'){
+    const from=items.find(i=>i.id===id).dueDate??null;let paid=null;
+    await db.doc('items/'+id).update({dueDate:v.dueDate});
+    if(v.cost){const n=items.find(i=>i.id===id).name;paid=await db.collection('logs').add({type:'expense',date:today(),cat:/insur/i.test(n)?'Insurance':/regist/i.test(n)?'Registration':'Other',cost:v.cost,note:n,km:null,at:Date.now()})}
+    undo=async()=>{await db.doc('items/'+id).update({dueDate:from});if(paid)await db.doc('logs/'+paid.id).delete()};
+    return praise(k,v,was);
+  }
+  if(k==='item'){
+    const old=items.find(i=>i.id===id),b=old?.renew?{name:v.name,months:v.months,note:v.note}:{name:v.name,km:v.ikm||null,months:v.months||null,first:v.first||null,firstMonths:v.firstMonths||null,src:v.src,srcNote:v.srcNote,srcDate:v.srcDate,note:v.note};
+    await(old?db.doc('items/'+id).update(b):db.collection('items').add({...b,order:50}));return'Reminder saved.'+fresh();
+  }
+  const old=logs.find(l=>l.id===id);
+  if(v.items?.some(isAge))v.names={...old?.names,...Object.fromEntries(v.items.filter(isAge).map(i=>[i,ageName(i)]))};
+  if(k==='journal'){const{id:_,type:__,...o}=journal.find(j=>j.id===id)||{},n=await(id?db.doc('journal/'+id).update(v):db.collection('journal').add({...v,at:Date.now()}));undo=()=>id?db.doc('journal/'+id).set(o):db.doc('journal/'+n.id).delete();return id?'Changes saved.'+fresh():praise(k,v,was)}
+  if(id&&old){const{id:_,...o}=old;undo=()=>db.doc('logs/'+id).set(o)}
+  if(id){await db.doc('logs/'+id).update(old?.est&&v.km!==old.km?{...v,est:false,low:false}:v);return'Changes saved.'+fresh()}
+  const now=Date.now(),tie=k==='odo'&&v.date===today()?window.trips.pairable(logs,now):[];
+  const n=await db.collection('logs').add({type:k,...v,at:now});
+  for(const l of tie)await db.doc('logs/'+l.id).update({km:v.km,paired:true});
+  undo=async()=>{await db.doc('logs/'+n.id).delete();for(const{id:i,...l}of tie)await db.doc('logs/'+i).set(l)};
+  return praise(k,v,was);
+}
+$('f').onsubmit=async e=>{
+  e.preventDefault();if(busy||!db)return;busy=true;undo=null;$('fs').disabled=true;$('ferr').textContent='';
+  try{const t=await save();$('dlg').close();window.buzz?.('ok');if(t)setTimeout(()=>{good=t;$('msg').textContent=t},30)}
+  catch(x){if($('f-more')&&/date|future|mechanic/i.test(x?.user||''))$('f-more').open=true;$('ferr').textContent=x?.user||(x?.code==='quota_exceeded'?'Storage is full. Delete old entries, then try again.':'Not saved. Check your connection and press Save again.');mark(x?.user||'');window.buzz?.('no')}
+  busy=false;$('fs').disabled=false;
+};
+$('undo').onclick=async()=>{const f=undo;undo=null;$('undo').hidden=true;if(f)try{await f();$('msg').textContent='Undone.'}catch{$('msg').textContent='That could not be undone. Edit the entry in the Log.'}};
+// A short check is saved at once, with Undo in the message instead of a form.
+async function doneNow(id){
+  if(busy||!db)return;busy=true;undo=null;const was=care(),v={date:today(),km:odo()||null,items:[id],parts:'',provider:'',cost:null,note:'',files:[]};
+  try{const n=await db.collection('logs').add({type:'service',...v,at:Date.now()});undo=()=>db.doc('logs/'+n.id).delete();const t=praise('service',v,was);window.buzz?.('ok');setTimeout(()=>{good=t;$('msg').textContent=t},30)}
+  catch{$('msg').textContent='Not saved. Free some phone storage, then try again.'}
+  busy=false;
+}
+// The weekly check: the odometer and a few looks. What is fine is logged; what is not goes to the journal in the rider's words.
+const LOOKS=[['tires','Tires','Pressure measured cold, no cuts or nails',['Checked, fine','Not right']],['brakes','Brakes','Both levers feel firm and stop evenly'],['lights','Lights and horn','Headlight, brake light, turn signals, horn'],['leaks','Leaks','No fresh oil or coolant under the bike'],['sound','Sound and feel','No new noise, shake or pull']];
+let wk={};
+function weekly(){
+  if(!db||!got.logs)return;wk={};$('w-err').textContent='';$('w-km').value='';$('w-km').placeholder=odo()?'Last '+N(odo()):'';
+  $('w-l').innerHTML=LOOKS.map(([k,n,d,b=['Fine','Not right']])=>`<li><h3>${n}</h3><p>${d}</p><div class="look3" role="group" aria-label="${n}"><button type="button" data-w="${k}" data-v="ok" aria-pressed="false">${b[0]}</button><button type="button" class="n0" data-w="${k}" data-v="bad" aria-pressed="false">${b[1]}</button></div><input id="w-${k}" type="text" placeholder="What did you notice?" aria-label="${n}: what did you notice?" hidden></li>`).join('');
+  $('wk').warned=false;$('wk').showModal();$('wk').scrollTop=0;
+}
+$('w-l').onclick=e=>{const b=e.target.closest('[data-w]');if(!b)return;const k=b.dataset.w;wk[k]=wk[k]===b.dataset.v?undefined:b.dataset.v;for(const x of b.parentNode.children)x.setAttribute('aria-pressed',wk[k]===x.dataset.v);const i=$('w-'+k);i.hidden=wk[k]!=='bad';if(!i.hidden){i.focus();i.scrollIntoView({block:'center'})}window.buzz?.('tick')};
+$('wk').addEventListener('input',()=>{$('w-err').textContent=''});$('w-x').onclick=()=>$('wk').close();
+$('w-ok').onclick=async()=>{
+  if(busy)return;const looks=Object.fromEntries(Object.entries(wk).filter(x=>x[1])),v=$('w-km').value,km=v===''?null:Number(v),D0=today(),was=care();
+  let bad=km!=null&&!(km>0)?'Use a number above zero.':km==null&&!Object.keys(looks).length?'Enter the odometer or answer one look first.':'';
+  if(!bad&&km!=null){cur={id:null};bad=check('odo',{date:D0,km})||'';cur=null}
+  if(bad){$('w-err').textContent=bad;$('w-err').scrollIntoView({block:'center'});window.buzz?.('no');return}
+  busy=true;undo=null;const made=[],now=Date.now(),tie=km!=null?window.trips.pairable(logs,now):[];
+  try{
+    made.push('logs/'+(await db.collection('logs').add({type:'odo',date:D0,km,looks,at:now})).id);
+    for(const l of tie)await db.doc('logs/'+l.id).update({km,paired:true});
+    if(looks.tires==='ok'&&items.some(i=>i.id==='tires'&&!i.archived))made.push('logs/'+(await db.collection('logs').add({type:'service',date:D0,km:km??(odo()||null),items:['tires'],parts:'',provider:'',cost:null,note:'Weekly check',files:[],at:now+1})).id);
+    for(const[k,n]of LOOKS)if(looks[k]==='bad')made.push('journal/'+(await db.collection('journal').add({date:D0,km:km??(odo()||null),symptom:$('w-'+k).value.trim()||n+': not right',obs:'From the weekly check, '+n.toLowerCase()+'.',severity:'Medium',status:'attention',cause:'',causeOk:false,resolution:'',resolved:'',files:[],at:now+2})).id);
+    undo=async()=>{for(const p of made)await db.doc(p).delete();for(const{id:i,...l}of tie)await db.doc('logs/'+i).set(l)};
+    const c=care(),n=Object.values(looks).filter(x=>x==='bad').length;
+    const t='Weekly check saved.'+(n?' '+n+(n===1?' thing is':' things are')+' in your journal. Have '+(n===1?'it':'them')+' looked at.':'')+(!was.now&&c.now&&c.n>1?' '+c.n+' weeks in a row.':'')+fresh();
+    $('wk').close();window.buzz?.('ok');if(location.hash&&location.hash!=='#home')location.hash='#home';setTimeout(()=>{lamp();good=t;$('msg').textContent=t},40);
+  }catch{$('w-err').textContent='Not saved. Free some phone storage, then try again.'}
+  busy=false;
+};
+$('fx').onclick=()=>$('dlg').close();
+$('ff').addEventListener('input',()=>dirty=true);
+// Leaving by a swipe or the back button warns once when something was typed.
+function leave(d){if(d.id==='wk'&&!d.warned&&($('w-km').value!==''||Object.values(wk).some(Boolean))){d.warned=true;$('w-err').textContent='Not saved yet. Do that again to leave without saving.';return false}if(d.id==='dlg'&&dirty&&!warned&&/^(odo|fuel|service|repair|expense|journal|item|paper|bike)$/.test(cur?.kind)){warned=true;$('ferr').textContent='Not saved yet. Do that again to leave without saving.';return false}d.close();return true}
+window.shinroLeave=leave;
+for(const d of document.querySelectorAll('#dlg,#add,#zn,#vw,#wk,#rd')){
+  d.classList.add('sheet');let y0=null,x0=0,dy=0;
+  d.addEventListener('touchstart',e=>{y0=e.touches.length===1&&d.scrollTop<=0&&!e.target.closest('input[type=range],select,textarea')?e.touches[0].clientY:null;x0=e.touches[0].clientX;dy=0},{passive:true});
+  d.addEventListener('touchmove',e=>{if(y0==null)return;const y=e.touches[0].clientY-y0,x=Math.abs(e.touches[0].clientX-x0);if(!dy&&(y<8||x>y)){if(y<-4||x>12)y0=null;return}dy=Math.max(1,y);if(e.cancelable)e.preventDefault();d.classList.add('drag');d.style.transform=`translateY(${dy}px)`},{passive:false});
+  const end=()=>{if(!dy)return;const go=dy>110;y0=null;dy=0;d.classList.remove('drag');if(go&&leave(d)){d.style.transform='';return}d.classList.add('back');d.style.transform='';setTimeout(()=>d.classList.remove('back'),220)};
+  d.addEventListener('touchend',end);d.addEventListener('touchcancel',end);
+}
+const wipe=()=>{for(const u of urls.splice(0))URL.revokeObjectURL(u)};
+$('dlg').onclose=()=>{cur=null;dirty=false;window.att.draft(null);wipe()};
+$('v-x').onclick=()=>$('vw').close();$('vw').onclose=()=>{$('v-in').innerHTML='';wipe()};
+
+async function cal(id,b){
+  const d=due(items.find(i=>i.id===id));if(!d.date||d.it.calDate===d.date)return;
+  b.disabled=true;b.textContent='Adding';
+  const day=d.date<today()?today():d.date;
+  try{
+    await mcp.callTool('Google Calendar','create_event',{summary:'Shinro: '+d.it.name,startTime:day+'T00:00:00',endTime:addD(day,1)+'T00:00:00',allDay:true,availability:'AVAILABILITY_FREE',description:d.text+(d.guess?'. Date estimated from your usual km per day.':''),overrideReminders:[{method:'popup',minutes:10080},{method:'popup',minutes:900}]});
+  }catch(x){$('msg').textContent='Google Calendar did not confirm the event. Check your calendar before trying again.';draw();return}
+  $('msg').textContent='Added "'+d.it.name+'" to Google Calendar on '+fd(day)+', with alerts a week and a day before.';
+  db.doc('items/'+id).update({calDate:d.date}).catch(()=>{});
+}
+document.addEventListener('click',e=>{
+  const g=e.target.closest('[data-f]');if(g){flt=g.dataset.f;draw();return}
+  const zz=e.target.closest('[data-z]');if(zz)return zone(zz.dataset.z);
+  const x=e.target.closest('[data-x]');if(x)return x.closest('dialog').close();
+  const b=e.target.closest('[data-a]');if(!b||b.disabled)return;
+  for(const i of['add','zn'])if($(i).open)$(i).close();
+  const a=b.dataset.a,id=b.dataset.id,o=Math.round(odo())||null;
+  if(a==='part')return part(id);
+  if(a==='parts')return parts();
+  if($('pt').open)$('pt').close();
+  if(a==='quick')return doneNow(id);
+  if(a==='booked')return open('service',{date:today(),km:o,items:[],book:[id],provider:prof.dealer||''});
+  if(a==='week')return weekly();
+  if(a==='ride')return ride();
+  if(a==='use'){if(id!==window.bikes.open)window.bikes.use(id);location.hash='#home';return}
+  if(a==='drop'){const x=window.bikes.list().find(x=>x.id===id);if(!x||!confirm('Remove '+x.bname+' and everything logged for it?\n\nTo bring it back, use Undo restore or reset under Reminders and backup, before the next restore or reset.'))return;
+    try{window.bikes.drop(id);$('msg').textContent=x.bname+' is removed.'}catch{$('msg').textContent='Not removed, because there is no room for the safety copy. Free some phone storage, then try again.'}return}
+  if(a==='bike')return open('bike',{adv:true});
+  if(a==='paper')return open('paper',{name:items.some(i=>i.renew&&/licen[sc]e/i.test(i.name))?'':"Driver's license",rider:true});
+  if(a==='new')return db.doc('settings/profile').set({...prof,fresh:!!id}).then(()=>{$('msg').textContent=id?'Items with no entry yet are now counted from the day you bought it.':'Fine. Log when each service was last done to start its countdown.'}).catch(()=>{$('msg').textContent='Not saved. Try again.'});
+  if(a==='cal')return cal(id,b);
+  if(a==='view')return view(rec(id));
+  if(a==='edit'){const l=rec(id);return open(l.type,l,id)}
+  if(a==='del'||a==='delitem')return open(a,{},id);
+  if(a==='unarch')return db.doc('items/'+id).update({archived:false}).catch(()=>{$('msg').textContent='Not saved. Try again.'});
+  if(a==='item'){const i=items.find(x=>x.id===id);return open('item',i?{...i,ikm:i.km}:{},id)}
+  if(a==='renew')return open(a,items.find(x=>x.id===id),id);
+  if(a==='profile')return open(a,{bname:'Shinro',...prof});
+  if(a==='settings')return open(a,{currency:'₱',...set});
+  open(a,{date:today(),km:a==='expense'||a==='odo'?null:o,items:id?[id]:[]});
+});
+$('more').onclick=()=>{showAll=!showAll;draw()};
+$('fab').onclick=()=>$('add').showModal();$('k-b').onclick=()=>weekly();
+for(const i of['add','zn','vw','pt','rst','rd'])$(i).addEventListener('click',e=>{if(e.target===$(i))$(i).close()});
+// The message floats over the page, then fades. Its text stays for screen readers and tests.
+let gone=0;const hide=()=>$('toast').classList.add('off');
+new MutationObserver(()=>{const t=$('msg').textContent;clearTimeout(gone);const y=!!t&&t===good;$('toast').classList.toggle('off',!t);$('toast').classList.toggle('yes',y);$('undo').hidden=!y||!undo;if(t)gone=setTimeout(hide,Math.max(y&&undo?7000:4500,t.length*75))}).observe($('msg'),{childList:true,characterData:true,subtree:true});
+$('msg').onclick=hide;
+const SUB=['account','bikes','history','booklet','look','stickers','gear','riding','phone','about'];let deep=0;
+function route(){const from=tab,h=location.hash.slice(1),v=SUB.find(x=>'profile-'+x===h)||['log','costs','schedule','profile'].find(x=>x===h)||'home',nav=SUB.includes(v)?'profile':v;if(from==='profile')deep=SUB.includes(v)?scrollY:0;for(const s of document.querySelectorAll('section'))s.hidden=s.id!=='v-'+v;for(const a of document.querySelectorAll('nav a'))a.hash==='#'+nav?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');document.body.dataset.v=tab=v;$('fab').hidden=nav==='profile';if(v==='log'&&got.logs)draw();else $('logs').innerHTML='';window.onShinroTab?.(intro.hidden?v:'intro');if(!/^(Your log|The conn|Saving)/.test($('msg').textContent))$('msg').textContent='';scrollTo(0,v==='profile'&&SUB.includes(from)?deep:0)}
+addEventListener('hashchange',route);
+let askedReset=null;
+for(const i of['p-cam','p-pick'])$(i).onchange=e=>{
+  const f=e.target.files[0];e.target.value='';if(!f)return;$('add').close();const was=care();
+  if(!db||!got.logs){$('msg').textContent='Your log is still loading. Try again in a moment.';return}
+  window.photoCheck(f,{last:odo(),say:t=>{$('msg').textContent=t},save:async v=>{
+    if(v.dist==null&&v.avg==null&&v.volts==null&&!v.lights.length)return'Nothing to save yet. Enter a number or tick a light.';
+    if((v.avg!=null&&!(v.avg>0&&v.avg<100))||(v.volts!=null&&!(v.volts>=8&&v.volts<=18)))return'Check the average (under 100 km/L) and battery (8 to 18 V).';
+    if(v.dist!=null&&!(v.dist>=0&&v.dist<1e6)||v.total!=null&&!(v.total>0))return'Check the distance. It should be a number above zero.';
+    const now=Date.now(),d={date:today(),km:null};let note='';
+    const total=v.dist==null?null:v.kind==='odo'?v.dist:v.total;
+    if(v.dist!=null&&v.kind!=='odo')d.trip={kind:v.kind,val:v.dist};
+    if(total!=null){d.km=total;cur={id:null};const bad=check('odo',d);cur=null;if(bad)return bad}
+    else if(d.trip){
+      const T='Trip '+v.kind.toUpperCase(),e=window.trips.fromTrip(logs,v.kind,v.dist,now);
+      if(e.how==='none')note=T+' is saved, but there is no total to count from yet. Enter the ODO reading within 10 minutes, or add it next time you photograph '+T+'.';
+      else{
+        if(e.how==='reset'&&askedReset!==v.kind+v.dist){askedReset=v.kind+v.dist;return T+' does not follow its last reading of '+e.was+' km, so it was probably reset. Enter the ODO total above if you know it, or save again to count at least '+N(e.km)+' km.'}
+        d.km=e.km;if(e.est)d.est=true;if(e.how==='reset')d.low=true;
+        note=e.how==='counted'?T+' grew by '+N(e.added,1)+' km, so the total is now about '+N(e.km)+' km.':e.how==='paired'?T+' is tied to your total of '+N(e.km)+' km.':'Counting at least '+N(e.km)+' km. Enter the ODO reading when you can.';
+      }
+    }
+    askedReset=null;
+    try{
+      await db.collection('logs').add({type:'odo',...d,avg:v.avg,volts:v.volts,running:v.running,lights:v.lights,at:now});
+      if(v.kind==='odo'&&total!=null)for(const l of window.trips.pairable(logs,now))await db.doc('logs/'+l.id).update({km:total,paired:true});
+    }catch{return'Not saved. Try again.'}
+    {const c=care();note=(note||'Panel check saved.')+(!was.now&&c.now&&c.n>1?' '+c.n+' weeks in a row.':'')+fresh()}setTimeout(()=>{$('msg').textContent=note},50);
+    if(location.hash&&location.hash!=='#home')location.hash='#home';$('a-h').scrollIntoView();
+  }});
+};
+
+async function start(d){
+  route();draw();
+  const slow=setTimeout(()=>{$('msg').textContent='Your log has not loaded yet. Check your connection; it will appear by itself.'},10000);
+  self.claude?.use?.('mcp').then(m=>{mcp=m;draw()}).catch(()=>{});
+  try{db=await self.claude?.use?.('db')}catch{}
+  if(!db){clearTimeout(slow);$('nx').textContent='Your log is unavailable';$('msg').textContent='Saving is not available in this view. Open this page on claude.ai while signed in.';return}
+  let restored=false;
+  const on=k=>s=>{
+    if(k==='gear')gear=s.exists?s.data():{};
+    else if(k==='bike')look=s.exists?s.data():{};
+    else if(k==='prof')prof=s.exists?s.data():{};
+    else if(k==='set')set=s.exists?s.data():{};
+    else if(k==='journal')journal=s.docs.map(x=>({...x.data(),id:x.id,type:'journal'})).filter(j=>j.date);
+    else{const r=s.docs.map(x=>({...x.data(),id:x.id}));k==='items'?items=r:logs=r.filter(l=>l.date)}
+    if(!s.metadata.fromCache){got[k]=true;if(got.items&&got.logs&&got.set){clearTimeout(slow);if(/^Your log/.test($('msg').textContent))$('msg').textContent=''}}
+    draw();
+    if(!restored&&got.items&&got.logs&&d?.cur){restored=true;open(d.cur.kind,d.v,d.cur.id);if(d.kept)$('ferr').textContent='Your entry was kept. The photo was not, so add it again.'}
+    go1();
+  };
+  const bad=()=>{clearTimeout(slow);$('msg').textContent='The connection to your log was lost. Reopen this page to continue.'};
+  db.collection('items').onSnapshot(on('items'),bad);
+  db.collection('logs').orderBy('date','desc').limit(1000).onSnapshot(on('logs'),bad);
+  db.collection('journal').onSnapshot(on('journal'),bad);
+  db.doc('settings/main').onSnapshot(on('set'),bad);
+  db.doc('settings/profile').onSnapshot(on('prof'),bad);
+  db.doc('settings/gear').onSnapshot(on('gear'),bad);
+  db.doc('settings/bike').onSnapshot(on('bike'),bad);
+}
+// Long-press shortcuts on the phone's app icon land here. An entry being restored goes first.
+// The phone side calls these around a switch between bikes.
+window.shinroDraw=draw;window.shinroSwitched=()=>{undo=null;$('undo').hidden=true;lookKey='';flt='all';showAll=false;if(ownUrl&&!place){URL.revokeObjectURL(ownUrl);ownUrl=null}ownPath=null;for(const i of['stage','look'])$(i).querySelector('img').removeAttribute('src');for(const d of document.querySelectorAll('dialog[open]'))if(d.id!=='dlg')d.close()};
+let want1=window.shinroWant||null;const go1=()=>{if(!want1||!got.items||!got.logs||cur)return;const k=want1;want1=null;if(!intro.hidden)shut();for(const d of document.querySelectorAll('dialog[open]'))d.close();open(k,{date:today(),km:k==='odo'?null:Math.round(odo())||null,items:[]})};
+window.shinroOpen=k=>{if(!['odo','fuel','service'].includes(k))return;want1=k;go1()};
+const hot=self.claude?.hot;
+hot?.snapshot?.(()=>cur?{cur,v:vals()}:{});
+hot?.ready?hot.ready(start):start(hot?.data??window.att.draft()??{});
+addEventListener('focus',draw);
+}
+</script>
+</body>
+</html>

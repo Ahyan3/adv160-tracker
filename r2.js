@@ -1,0 +1,18 @@
+const{run,A,ago}=require('./h.js');const item=(p,n)=>p.locator('#items>li',{hasText:n}).first();
+run(8130,{logs:{o:{type:'odo',date:ago(1),km:660,at:1}}},async p=>{
+ const before=(await p.db()).items;await p.tab('schedule');
+ const all=await p.innerText('#items');A.match(all,/Honda Official\. 2025 US manual, not confirmed for the Philippines/);A.match(all,/Estimated/);A.match(await item(p,'Engine oil').innerText(),/First at 1,000 km, then every 6,400 km or 1 year/);p.ok('labels and sources shown, 6,400 km unchanged');
+ await item(p,'Engine oil').locator('button').click();await p.click('#pt [data-a=item]');await p.fill('#f-note','x');await p.save();const o=(await p.db()).items.oil;A.equal(o.km,6400);A.equal(o.src,'manual');A.equal(o.first,1000);p.ok('editing a note keeps interval and label');
+ await item(p,'Engine oil').locator('button').click();await p.click('#pt [data-a=item]');await p.fill('#f-ikm','6000');A.match(await p.innerText('#f-cmp'),/Now: First at 1,000 km, then every 6,400 km or 1 year\. New: First at 1,000 km, then every 6,000 km/);A.equal(await p.inputValue('#f-src'),'yours');await p.screenshot({path:'/tmp/r2.png'});
+ await p.selectOption('#f-src','manual');A.match(await p.err(),/Write the source/);await p.fill('#f-srcNote','Booklet page 80');await p.save();A.match(await item(p,'Engine oil').innerText(),/6,000 km or 1 year[^]*Honda Official\. Booklet page 80/);p.ok('old and new shown, official needs a source');
+ await item(p,'Engine oil').locator('button').click();await p.click('#pt [data-a=item]');await p.fill('#f-ikm','7000');await p.fill('#f-ikm','6000');A.equal(await p.inputValue('#f-src'),'manual');A.equal(await p.inputValue('#f-srcNote'),'Booklet page 80');await p.click('#fx');p.ok('typing the old number back restores its label');
+ const now=(await p.db()).items;for(const i in before)if(i!=='oil')A.deepEqual(now[i],before[i]);p.ok('no other item changed');
+ await p.tab('home');A.match(await p.innerText('#nx'),/Engine oil\. First service: 340 km left, at 1,000 km/);
+ await p.click('header [data-a=odo]');await p.fill('#f-km','1120');await p.save();A.match(await p.innerText('#due li:first-child'),/Overdue|120 km past 1,000/);p.ok('first service passed: overdue, not forgotten');
+ await p.click('.acts [data-a=service]');await p.fill('#f-km','1120');await p.check('#i-oil');await p.save();A.match(await p.innerText('#due'),/6,000 km left, at 7,120 km/);p.ok('after first service the normal interval applies');
+ await p.tab('schedule');await item(p,'Brake pads').locator('button').click();await p.click('#pt [data-a=item]');await p.fill('#f-first','1000');await p.fill('#f-firstMonths','1');await p.selectOption('#f-src','dealer');await p.fill('#f-srcNote','Motortrade');await p.save();
+ await p.tab('profile');await p.click('[data-a=profile]');await p.fill('#f-bought',ago(20));await p.save();await p.tab('home');const t=await p.locator('#due li',{hasText:'Brake pads'}).innerText();A.match(t,/First service: 120 km past 1,000 km, or by/);p.ok('first service by months from purchase');
+ await p.tab('schedule');A.match(await item(p,'Brake pads').innerText(),/First at 1,000 km or 1 month, then every 6,400 km[^]*Dealer Confirmed\. Motortrade/);
+ await p.click('.acts [data-a=item]');await p.fill('#f-name','Chain');await p.fill('#f-ikm','500');await p.save();A.match(await item(p,'Chain').innerText(),/Every 500 km[^]*Owner-defined/);p.ok('new item is owner-defined');
+ await item(p,'Registration').locator('button').click();await p.click('#pt [data-a=item]');A.equal(await p.isVisible('#f-src'),false);await p.fill('#f-note','LTO');await p.save();A.equal((await p.db()).items.registration.renew,true);p.ok('renewals unaffected');await p.fit();
+},'ROUND 2');

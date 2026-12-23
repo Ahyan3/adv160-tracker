@@ -1,0 +1,223 @@
+// Phone side of the app: on-device storage, reminders, backup, back button.
+import {Capacitor,SystemBars,registerPlugin} from '@capacitor/core';
+import {LocalNotifications as LN} from '@capacitor/local-notifications';
+import {Filesystem,Directory} from '@capacitor/filesystem';
+import {Share} from '@capacitor/share';
+import {App} from '@capacitor/app';
+import seed from './seed.json';
+import {advise,TIPS} from './advice.js';
+import * as bike from './bike.js';
+import {streak,stickers} from './care.js';
+import {icon} from './icons-ui.js';
+import {LOGO} from './logo.js';
+import * as trips from './trip.js';
+import {fuel,solve} from './fuel.js';
+import {GEAR,TABS,ITEMS,SEEN} from './accessories.js';
+import {TOPICS,RCHECKED} from './riding.js';
+import {PARTS,ART,art,thumb} from './parts.js';
+import {booklet,nameOf} from './booklet.js';
+import {plan,track,iso} from './remind.js';
+import {openStore,migrate,K} from './store.js';
+import {zip,data,open as openBackup} from './backup.js';
+import {saveFile,loadFile,dropFile,filesOf,sweep,b64,un64,addFile,urlOf,uriOf} from './files.js';
+import {account} from './account.js';
+import {hash} from './sync.js';
+import * as B from './bikes.js';
+import {forecast} from './forecast.js';
+import {historyPdf} from './pdf.js';
+import './check.js';
+window.trips=trips;window.fuel=fuel;window.fuelSolve=solve;window.GEAR=GEAR;window.LEARN={TABS,ITEMS,SEEN,TOPICS,RCHECKED};window.BOOK={booklet,nameOf};
+window.forecast=forecast;window.shinroAdvise=advise;window.ui={LOGO,icon,...bike,streak,stickers,TIPS,PARTS,ART,art,thumb};
+const Viewer=registerPlugin('Viewer'),DRAFT='shinro-draft';
+const root=document.documentElement;try{const t=localStorage.getItem('shinro-theme');if(t==='light'||t==='dark')root.dataset.theme=t}catch{}
+if(Capacitor.isNativePlatform())window.buzz=kind=>Viewer.buzz({kind}).catch(()=>{});
+window.att={add:addFile,url:urlOf,
+  open:async f=>{
+    let url;try{await loadFile(f.path);url=await uriOf(f.path)}catch{throw{user:f.name+' is not on this phone.'}}
+    try{await Viewer.open({url,mime:f.mime})}catch{try{await Share.share({title:f.name,files:[url]})}catch(e){if(!/cancel/i.test(e?.message||''))throw{user:'No app on this phone can open it.'}}}
+  },
+  // The form is kept while the camera or picker is open, because the phone may close the app then.
+  draft:d=>{try{if(d===undefined){const x=JSON.parse(localStorage.getItem(DRAFT));return x&&{...x,kept:true}}if(d)localStorage.setItem(DRAFT,JSON.stringify(d));else localStorage.removeItem(DRAFT)}catch{return null}}};
+
+const subs=new Set();
+const blank=()=>({items:structuredClone(seed),logs:{},settings:{main:{currency:'₱',kmDay:null}}});
+const store=openStore(localStorage,blank);let acct=null;
+// The bike that is open on this phone. '' is the first one.
+const OPEN='shinro-bike';let P=localStorage.getItem(OPEN)||'';
+const known=()=>{if(P&&!store.state.settings[P+'profile']){P='';localStorage.removeItem(OPEN);window.shinroSwitched?.()}};known();
+const tell=()=>{known();for(const f of subs)f();acct?.changed()};
+const clean=o=>JSON.parse(JSON.stringify(o));
+const metadata={fromCache:false,hasPendingWrites:false};
+const split=p=>p.split('/');
+const put=(c,i,d)=>{store.put(c,i,clean(d));tell()},at=(c,i)=>store.state[c]?.[i],rid=(c,i)=>B.real(store.state,P,c,i);
+const listen=g=>{subs.add(g);g();return()=>subs.delete(g)};
+const doc=p=>{const[c,i]=split(p);return{
+  set:async d=>put(c,rid(c,i),d),
+  update:async d=>{const r=rid(c,i);if(!at(c,r))throw{code:'invalid_argument'};put(c,r,{...at(c,r),...d})},
+  delete:async()=>{store.remove(c,rid(c,i));tell()},
+  onSnapshot:f=>listen(()=>f({id:i,exists:!!at(c,rid(c,i)),data:()=>at(c,rid(c,i)),metadata}))}};
+const collection=c=>{const q={orderBy:()=>q,limit:()=>q,
+  add:async d=>{const id=crypto.randomUUID();put(c,(c==='items'&&d.rider?'':P)+id,d);return{id}},
+  onSnapshot:f=>listen(()=>f({docs:B.view(store.state,P,c).map(([id,d])=>({id,data:()=>d})),metadata}))};return q};
+window.claude={use:async k=>k==='db'?{doc,collection}:null};
+// Switching changes only which records are shown. The screen is drawn once, after all of them have changed.
+const use=id=>{P=id;if(id)localStorage.setItem(OPEN,id);else localStorage.removeItem(OPEN);window.shinroHold=true;try{window.shinroSwitched?.();tell()}finally{window.shinroHold=false}window.shinroDraw?.()};
+window.bikes={get open(){return P},list:()=>B.bikes(store.state),use,
+  raw:id=>({items:B.view(store.state,id,'items').map(([id,d])=>({...d,id})),logs:B.view(store.state,id,'logs').map(([id,d])=>({...d,id})),prof:at('settings',id+'profile')||{},set:at('settings',id+'main')||{}}),
+  add:d=>{const id=B.newPre();store.commit(B.addBike(store.state,id,d,migrate(blank()).items,Date.now()));use(id)}};
+// The home screen widget gets a few finished words, and works out by itself when a date has passed.
+let shownW='';window.shinroWidget=w=>{const t=JSON.stringify(w);if(t===shownW||!Capacitor.isNativePlatform())return;shownW=t;Viewer.widget(w).catch(()=>{})};
+window.historyPdf=async(d,name)=>{
+  const directory=Directory.Cache,path=name;
+  try{try{for(const f of(await Filesystem.readdir({path:'',directory})).files)if(/service-history-.*\.pdf$/.test(f.name))await Filesystem.deleteFile({path:f.name,directory})}catch{}
+    await Filesystem.writeFile({path,directory,data:b64(historyPdf(d))})}catch{throw{user:'The PDF could not be made. Free some phone storage, then try again.'}}
+  try{await Share.share({title:d.name+' service history',files:[(await Filesystem.getUri({path,directory})).uri]});return true}
+  catch(e){if(/cancel/i.test(e?.message||''))return false;throw{user:'The PDF could not be shared.'}}
+};
+
+const $=i=>document.getElementById(i),say=t=>{$('msg').textContent=t};
+const TEST=9999,LONG=9998,clock=d=>d.toLocaleTimeString('en',{hour:'numeric',minute:'2-digit'}),SINCE='shinro-since';
+let next=null,want=null,running=false,timer=0,allowed=false;
+const note=n=>({id:n.id,title:n.title,body:n.body,isExactNotification:false,schedule:{at:n.at,allowWhileIdle:true}});
+async function sync(){
+  if(running||!allowed)return;running=true;
+  try{while(want){const w=want;want=null;
+    const p=(await LN.getPending()).notifications.filter(n=>n.id!==TEST&&n.id!==LONG);if(p.length)await LN.cancel({notifications:p.map(({id})=>({id}))});
+    if(w.length)await LN.schedule({notifications:w.map(note)});
+  }}catch(e){say('Reminders could not be set. Close and reopen the app to try again.')}
+  running=false;
+}
+window.onShinroDraw=(ds,lastRead)=>{
+  let since={};try{since=JSON.parse(localStorage.getItem(SINCE))||{}}catch{}
+  since=track(since,ds);try{localStorage.setItem(SINCE,JSON.stringify(since))}catch{}
+  want=plan(ds,lastRead,new Date(),since);next=want[0]||null;status();clearTimeout(timer);timer=setTimeout(sync,400);
+};
+const status=()=>{const e=$('n-st');if(e)e.textContent=!allowed?'Alerts are off on this phone.':next?'Alerts are on. Next: '+next.at.toLocaleDateString('en',{weekday:'short',day:'numeric',month:'short'})+' around 9 AM, '+next.title+'.':'Alerts are on. Nothing is scheduled yet, because no item has a due date.'};
+// Alerts already on screen are out of date once the app is open.
+const clear=()=>LN.removeAllDeliveredNotifications().catch(()=>{});
+window.shinroPlan=plan;
+const perm=async ask=>{try{allowed=(await(ask?LN.requestPermissions():LN.checkPermissions())).display==='granted'}catch{allowed=false}$('n-on').hidden=allowed;status();return allowed};
+
+addEventListener('DOMContentLoaded',()=>{
+  perm(false).then(sync);clear();
+  $('n-store').textContent=store.note;$('n-store').hidden=!store.note;
+  $('b-on').onclick=async()=>{if(await perm(true)){sync();say('Phone reminders are on. They arrive around 9 AM.')}else say('Notifications are blocked. Turn them on in Android Settings, Apps, ADV160 Tracker, Notifications.')};
+  $('b-app').onclick=()=>Viewer.settings().catch(()=>say('Open Android Settings, Apps, ADV160 Tracker.'));
+  $('b-long').onclick=async()=>{
+    if(!await perm(true))return say('Notifications are blocked. Turn them on in Android Settings, Apps, ADV160 Tracker, Notifications.');
+    const at=new Date(Date.now()+15*60e3);
+    try{await LN.cancel({notifications:[{id:LONG}]});await LN.schedule({notifications:[note({id:LONG,title:'ADV160 Tracker, 15-minute test',body:'It was set for '+clock(at)+'. If that is about now, reminders work with the app closed.',at})]});
+      say('Set for '+clock(at)+'. Close the app and lock the phone now. If nothing comes by '+clock(new Date(+at+15*60e3))+', follow the steps above.')}catch{say('The test reminder could not be set.')}
+  };
+  $('b-test').onclick=async()=>{
+    if(!await perm(true))return say('Notifications are blocked. Turn them on in Android Settings, Apps, ADV160 Tracker, Notifications.');
+    try{await LN.schedule({notifications:[note({id:TEST,title:'ADV160 Tracker test',body:'Reminders work on this phone.',at:new Date(Date.now()+5000)})]});say('Test reminder set. It should arrive within a minute or so.')}catch{say('The test reminder could not be set.')}
+  };
+  const LS=localStorage,COVER='shinro-cover',NEXT='shinro-cover-next',BEFORE='shinro-before',MADE='shinro-backup-at';
+  const js=k=>{try{return JSON.parse(LS.getItem(k))}catch{return null}};
+  const count=s=>[[B.bikes(s).length>1?B.bikes(s).length:0,'bikes'],[Object.keys(s.logs).length,'log entries','log entry'],[Object.keys(s.journal||{}).length,'journal entries','journal entry'],[Object.values(s.items).length,'schedule items','schedule item'],[filesOf(s).length,'attachments','attachment']].filter(x=>x[0]).map(x=>x[0]+' '+(x[0]===1?x[2]:x[1])).join(', ')||'nothing';
+  const when=t=>new Date(t).toLocaleString('en',{day:'numeric',month:'short',year:'numeric',hour:'numeric',minute:'2-digit'});
+  const lastMade=()=>{const t=LS.getItem(MADE);$('b-at').textContent=t?'Last backup: '+when(t)+'.':'No backup made yet.';$('b-undo').hidden=!js(BEFORE)};
+  let working=false;const alone=f=>async(...a)=>{if(working)return;working=true;try{await f(...a)}finally{working=false;lastMade()}};
+  $('b-save').onclick=alone(async()=>{
+    const s=store.state,cover=LS.getItem(COVER),made=new Date(),directory=Directory.Cache,path='adv160-tracker-backup-'+iso(made)+'.zip';
+    say('Making the backup');
+    try{
+      try{for(const f of(await Filesystem.readdir({path:'',directory})).files)if(/^adv160-tracker-backup-/.test(f.name))await Filesystem.deleteFile({path:f.name,directory})}catch{}
+      const seen=new Set(),E=[{name:'data.json',bytes:async()=>new TextEncoder().encode(JSON.stringify(data(s,cover,made.toISOString())))}];
+      if(cover)E.push({name:'cover.jpg',bytes:async()=>un64(cover.split(',')[1])});
+      for(const f of filesOf(s))if(!seen.has(f.path)){seen.add(f.path);E.push({name:'files/'+f.path,bytes:async()=>{try{return await loadFile(f.path)}catch{const r=[...Object.values(s.logs),...Object.values(s.journal)].find(r=>r.files?.includes(f));throw{lost:{name:f.name,date:r?.date}}}}})}
+      // Written in pieces, so a large backup never sits in memory twice.
+      let buf=[],n=0,first=true;const flush=async()=>{if(!n)return;const u=new Uint8Array(n);let o=0;for(const x of buf){u.set(x,o);o+=x.length}buf=[];n=0;const q={path,directory,data:b64(u)};await(first?Filesystem.writeFile(q):Filesystem.appendFile(q));first=false};
+      await zip(E,async u=>{for(let o=0;o<u.length;o+=524288){const x=u.subarray(o,o+524288);buf.push(x);n+=x.length;if(n>=524288)await flush()}});await flush();
+    }catch(e){return say(e?.lost?'The backup stopped, because "'+e.lost.name+'" is no longer on this phone. '+(e.lost.date?'Open the entry from '+e.lost.date+', remove that file':'Remove or replace your bike photo in Profile')+', then try again.':'The backup could not be made. Free some phone storage, then try again.')}
+    try{
+      const{uri}=await Filesystem.getUri({path,directory});
+      await Share.share({title:'ADV160 Tracker backup',files:[uri]});
+      LS.setItem(MADE,made.toISOString());say('Backup made with '+count(s)+'. Keep it somewhere outside this phone.'+(window.shinroFresh?.()||''));
+    }catch(e){say(/cancel/i.test(e?.message||'')?'Backup not shared, so it was not saved anywhere.':'The backup could not be shared.')}
+  });
+  // Swaps in a checked state. The old state stays as an undo copy, and the switch itself is one save.
+  const swap=(next,cover)=>{
+    const id=crypto.randomUUID(),old=JSON.stringify({at:new Date().toISOString(),state:store.state,cover:LS.getItem(COVER),owner:acct?.owner??null,made:LS.getItem(MADE)}),was=LS.getItem(BEFORE);
+    try{
+      LS.removeItem(BEFORE);LS.removeItem(K.last);
+      LS.setItem(BEFORE,old);LS.setItem(NEXT,JSON.stringify({id,cover}));
+      store.commit({...next,restored:id});
+    }catch(e){LS.removeItem(NEXT);LS.removeItem(BEFORE);try{if(was)LS.setItem(BEFORE,was)}catch{}throw e}
+    settle();tell();lastMade();
+  };
+  // Finishes the cover part of a restore, also after the app was closed in the middle of one.
+  const settle=()=>{const n=js(NEXT);if(n&&n.id===store.state.restored){if(n.cover)LS.setItem(COVER,n.cover);else LS.removeItem(COVER)}LS.removeItem(NEXT)};
+  settle();lastMade();
+  if(!store.note)sweep([store.state,js(K.last),js(BEFORE)?.state,{logs:{d:js(DRAFT)?.v}}]);
+  // The cover lives apart from the log, so a large photo can never block saving an entry.
+  // The first bike's cover is as it always was. Another bike has its own, kept with its other photos.
+  const NONE='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200"><path fill="#8b979f" d="M0 0h320v200H0z"/><path fill="none" stroke="#f4f6f7" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" d="M110 118a18 18 0 1 0 .1 0M210 118a18 18 0 1 0 .1 0M128 136h50l20-46h-32l-20 20-26-6M198 90l-7-32h20"/></svg>');
+  let shownC=null,urlC=null;const paint=u=>{$('cover').src=$('hero').src=u};
+  const show=()=>{
+    const f=P&&(at('settings',P+'cover')?.files?.[0]||at('settings',P+'bike')?.files?.[0]),c=P?null:LS.getItem(COVER),k=P+(f?.path||'')+(c?hash(c):'')+(P&&at('settings',P+'profile')?.other);
+    $('p-reset').hidden=P?!at('settings',P+'cover')?.files?.length:!c;if(k===shownC)return;shownC=k;
+    if(urlC){const u=urlC;urlC=null;setTimeout(()=>URL.revokeObjectURL(u),1e3)}
+    paint(P?at('settings',P+'profile')?.other?NONE:'bike.webp':c||'cover.jpg');
+    if(f)urlOf(f).then(u=>{if(shownC!==k)return URL.revokeObjectURL(u);paint(urlC=u)},()=>{});
+  };show();subs.add(show);
+  $('p-reset').onclick=()=>{if(P){store.remove('settings',P+'cover');return tell()}localStorage.removeItem(COVER);show();acct?.changed()};
+  // Removing a bike keeps a safety copy of everything, the same one a reset keeps.
+  window.bikes.drop=id=>{const next=B.dropBike(store.state,id);if(P===id)use('');swap(next,LS.getItem(COVER))};
+  $('p-cover').onchange=async e=>{
+    const f=e.target.files[0];e.target.value='';if(!f)return;
+    if(P){const id=P;try{const a=await addFile(f);put('settings',id+'cover',{files:[a]});say('Cover photo changed.')}catch(x){say(x?.user||'That photo could not be used. Try another one.')}return}
+    try{const b=await createImageBitmap(f,{imageOrientation:'from-image'}),k=Math.min(1,1280/Math.max(b.width,b.height)),c=document.createElement('canvas');
+      c.width=b.width*k;c.height=b.height*k;c.getContext('2d').drawImage(b,0,0,c.width,c.height);localStorage.setItem(COVER,c.toDataURL('image/jpeg',.82));show();acct?.changed();say('Cover photo changed.')}
+    catch{say('That photo could not be used. Try another one.')}
+  };
+  // The account keeps the same records online. The phone's copy stays the one the app works from.
+  const TYPE={jpg:'image/jpeg',png:'image/png',webp:'image/webp',pdf:'application/pdf'},ext=p=>p.split('.').pop();
+  acct=account({store,ls:LS,tell,say,wipe:()=>{swap({...migrate(blank())},null);show()},keep:()=>swap({...store.state},LS.getItem(COVER)),cover:()=>LS.getItem(COVER),setCover:u=>{if(u)LS.setItem(COVER,u);else LS.removeItem(COVER);show()},
+    files:{get:async p=>{try{return new Blob([await loadFile(p)],{type:TYPE[ext(p)]})}catch{return null}},has:async p=>{try{await Filesystem.stat({path:p,directory:Directory.Data});return true}catch{return false}},put:async(p,b)=>{await Filesystem.writeFile({path:p,directory:Directory.Data,data:b64(new Uint8Array(await b.arrayBuffer())),recursive:true})}}});
+  window.shinroLink=u=>acct.link(u);if(window.shinroUrl)acct.link(window.shinroUrl);
+  $('b-load').onclick=()=>$('file').click();
+  $('file').onchange=alone(async e=>{
+    const f=e.target.files[0];e.target.value='';if(!f)return;
+    say('Checking the backup');let b;
+    try{b=await openBackup(f)}catch(x){return say((x.code==='newer'?'That backup was made by a newer version of this app. Update the app first.':x.code==='damaged'?'That backup is damaged'+(x.message&&x.message!=='damaged'?' ('+x.message+' cannot be read)':'')+'.':'That file is not an ADV160 Tracker backup.')+' Nothing was changed.')}
+    if(!confirm('Replace everything in the app?\n\nBackup'+(b.made?' from '+when(b.made):'')+': '+count(b.state)+'.\nIn the app now: '+count(store.state)+'.\n\nYou can undo this until the next restore.'))return say('Nothing was changed.');
+    const made=[];
+    try{
+      const to={};for(const x of filesOf(b.state))if(!to[x.path]){to[x.path]=await saveFile(await b.files.get(x.path)(),x.mime);made.push(to[x.path])}
+      const fix=c=>Object.fromEntries(Object.entries(c).map(([i,x])=>[i,x.files?{...x,files:x.files.map(y=>({...y,path:to[y.path]}))}:x]));
+      swap({...b.state,logs:fix(b.state.logs),journal:fix(b.state.journal),settings:fix(b.state.settings)},b.cover instanceof Uint8Array?'data:image/jpeg;base64,'+b64(b.cover):b.cover);
+      show();say('Backup restored: '+count(store.state)+'.');
+    }catch{for(const p of made)await dropFile(p);say('The backup could not be restored. Nothing was changed. Free some phone storage, then try again.')}
+  });
+  // Reset: the app starts like new. A logged-in account is emptied with it; a logged-out one is left alone.
+  $('b-reset').onclick=()=>{const s=store.state,n=count({...s,items:{}});
+    if(n==='nothing'&&!Object.keys(s.settings.profile||{}).length&&!LS.getItem(COVER)&&hash(migrate(blank()).items)===hash(s.items))return say('There is nothing to reset.');
+    $('rs-n').textContent='This clears '+(n==='nothing'?'':n+', ')+(B.bikes(s).length>1?'all bikes, ':'')+'your bike details, booklet marks, photos, stickers and settings. The schedule goes back to the original one.';
+    $('rs-a').textContent=acct?.on?'You are logged in, so it also clears what is saved online and on your other phones.':acct?.owner?'You are logged out, so what is saved in your account stays online.':'';
+    $('rs-c').checked=false;$('rs-ok').disabled=true;$('rst').showModal()};
+  $('rs-c').onchange=e=>{$('rs-ok').disabled=!e.target.checked};
+  $('rs-ok').onclick=alone(async()=>{
+    try{swap(migrate(blank()),null)}catch{$('rst').close();return say('Nothing was cleared, because there is no room for the safety copy. Free some phone storage, then try again.')}
+    if(acct&&!acct.on)acct.hold(null);
+    for(const k of[DRAFT,MADE,SINCE,'shinro-ride',...Object.keys(LS).filter(k=>k.startsWith('shinro-stickers'))])LS.removeItem(k);
+    show();tell();$('rst').close();location.hash='#home';setTimeout(()=>say('Everything is cleared. To take it back, use Undo restore or reset under Reminders and backup.'),60);
+  });
+  $('b-undo').onclick=alone(async()=>{
+    const b=js(BEFORE),other=b&&(b.owner??null)!==(acct?.owner??null);if(other&&acct?.on)return say('That copy is from before you logged in to this account. Log out first, then undo.');
+    if(!b||!confirm('Go back to the data from before the last restore or reset ('+when(b.at)+')?\n\nIt has '+count(b.state)+'.'))return;
+    try{swap(b.state,b.cover);if(other)acct.hold(b.owner??null);if(b.made)LS.setItem(MADE,b.made);show();say('Your earlier data is back.')}catch{say('That could not be undone. Nothing was changed.')}
+  });
+});
+if(Capacitor.isNativePlatform()){
+  // Dark status icons over the silver bay on Home; light ones over the opening and in dark mode elsewhere.
+  const night=matchMedia('(prefers-color-scheme:dark)');let tab='intro';const dim=()=>root.dataset.theme?root.dataset.theme==='dark':night.matches;
+  const bars=()=>{for(const[bar,dark]of[['StatusBar',tab==='intro'||tab!=='home'&&dim()],['NavigationBar',dim()]])SystemBars.setStyle({style:dark?'DARK':'LIGHT',bar}).catch(()=>{})};
+  window.onShinroTab=v=>{tab=v;bars()};night.addEventListener('change',bars);bars();
+  App.addListener('backButton',()=>{const d=[...document.querySelectorAll('dialog[open]')].at(-1);if(d)window.shinroLeave?window.shinroLeave(d):d.close();else if(/^#profile-/.test(location.hash))location.hash='#profile';else if(location.hash&&location.hash!=='#home')location.hash='#home';else App.exitApp()});
+  // Long-press shortcuts on the app icon: shinro://add/fuel and so on.
+  const go=u=>{if(/^shinro:\/\/auth\//.test(u||'')){if(acct)acct.link(u);else window.shinroUrl=u;return}const k=/^shinro:\/\/add\/(odo|fuel|service)$/.exec(u||'')?.[1];if(k)window.shinroOpen?window.shinroOpen(k):window.shinroWant=k};
+  App.getLaunchUrl().then(x=>go(x?.url)).catch(()=>{});App.addListener('appUrlOpen',x=>go(x.url));
+  App.addListener('resume',()=>acct?.resume());App.addListener('resume',()=>clear()&&perm(false).then(()=>dispatchEvent(new Event('focus'))));
+}

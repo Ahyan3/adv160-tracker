@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">ADV160 Tracker</string>
+    <string name="title_activity_main">ADV160 Tracker</string>
+    <string name="package_name">com.ahyan3.shinro</string>
+    <string name="custom_url_scheme">com.ahyan3.shinro</string>
+    <string name="sc_fuel">Add fuel</string>
+    <string name="sc_odo">Update odometer</string>
+    <string name="sc_service">Log service</string>
+    <string name="w_next">Next service</string>
+    <string name="w_soon">Due soon</string>
+    <string name="w_over">Overdue</string>
+    <string name="w_open">Open the app to start</string>
+    <string name="w_about">Your odometer and the next service</string>
+</resources>

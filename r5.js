@@ -1,0 +1,10 @@
+const{run,A,ago}=require('./h.js');
+run(8133,{logs:{d:{type:'odo',date:ago(20),km:400,avg:35.7,lights:[],at:1},e:{type:'fuel',date:ago(10),km:500,litres:5,cost:300,full:true,note:'',at:2}}},async p=>{
+ const add=async(o,full=true,missed=false)=>{await p.tab('home');await p.click('.acts [data-a=fuel]');A.equal(await p.isChecked('#f-missed'),false);for(const k in o)await p.fill('#f-'+k,String(o[k]));await p.setChecked('#f-full',full);await p.setChecked('#f-missed',missed);await p.save()};
+ await add({date:ago(6),km:600,cost:120,price:60},false);await add({date:ago(4),km:800,litres:4,price:60});
+ let r=Object.values((await p.db()).logs);A(r.some(l=>l.litres===2&&l.cost===120&&l.full===false&&!('price'in l)));A(r.some(l=>l.litres===4&&l.cost===240));p.ok('two of three numbers are enough');
+ A.equal(await p.innerText('#s1'),'50');await p.tab('costs');const t=await p.innerText('#fu');A.match(t,/50 km\/L\s*Measured, average/);A.match(t,/35\.7 km\/L\s*Dashboard/);A.match(t,/₱1\.20\s*fuel per km/);A.match(t,/₱60\.00\s*last price/);A.match(await p.innerText('#tanks'),/300 km on 6 L, 2 refills, ₱1\.20 per km/);p.ok('measured and dashboard shown apart');
+ await add({date:ago(2),km:1800,litres:4,cost:240});await p.tab('costs');A.match(await p.innerText('#tanks'),/250 km\/L[^]*Unlikely/);A.match(await p.innerText('#fu'),/50 km\/L\s*Measured, average/);p.ok('forgotten refill does not inflate the average');await p.screenshot({path:'/tmp/r5.png',fullPage:true});
+ await p.tab('log');await p.locator('#logs>li',{hasText:'1,800 km'}).locator('[data-a=edit]').click();A.equal(await p.isChecked('#f-full'),true);await p.check('#f-missed');await p.save();await p.tab('costs');A.doesNotMatch(await p.innerText('#tanks'),/Unlikely/);p.ok('marking it missed removes the bad tank');
+ await p.tab('home');await p.click('.acts [data-a=fuel]');await p.fill('#f-km','1900');await p.fill('#f-litres','4');await p.fill('#f-cost','100');await p.fill('#f-price','60');A.match(await p.err(),/do not match/);await p.click('#fx');p.ok('mismatch refused');await p.fit();
+},'ROUND 5');
