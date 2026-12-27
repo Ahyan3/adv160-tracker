@@ -58,6 +58,47 @@ public class ViewerPlugin extends Plugin {
         }
     }
 
+    /** What stands in the way of alerts on this phone, and how the last 15-minute test went. */
+    @PluginMethod
+    public void alerts(PluginCall call) {
+        call.resolve(AlarmCheck.report(getContext()));
+    }
+
+    @PluginMethod
+    public void watch(PluginCall call) {
+        AlarmCheck.watch(getContext(), call.getLong("at", 0L), call.getInt("id", 0));
+        call.resolve();
+    }
+
+    /** Asks Android to stop holding this app back to save battery. The phone shows its own question. */
+    @PluginMethod
+    public void free(PluginCall call) {
+        if (start(new Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS, Uri.parse("package:" + getContext().getPackageName())))
+            || start(new Intent(Settings.ACTION_IGNORE_BATTERY_OPTIMIZATION_SETTINGS))) call.resolve();
+        else call.reject("No settings");
+    }
+
+    /** Opens the App launch list on an Honor or Huawei phone. The page has had several names, so each is tried. */
+    @PluginMethod
+    public void launch(PluginCall call) {
+        for (String p : new String[] { "com.hihonor.systemmanager", "com.huawei.systemmanager" })
+            for (String a : new String[] { ".startupmgr.ui.StartupNormalAppListActivity", ".appcontrol.activity.StartupAppControlActivity" })
+                if (start(new Intent().setClassName(p, "com.huawei.systemmanager" + a)) || start(new Intent().setClassName(p, "com.hihonor.systemmanager" + a))) {
+                    call.resolve();
+                    return;
+                }
+        call.reject("Not found");
+    }
+
+    private boolean start(Intent i) {
+        try {
+            getActivity().startActivity(i);
+            return true;
+        } catch (RuntimeException e) {
+            return false;
+        }
+    }
+
     @PluginMethod
     public void open(PluginCall call) {
         try {
