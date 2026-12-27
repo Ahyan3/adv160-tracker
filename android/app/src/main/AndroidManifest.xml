@@ -41,6 +41,11 @@
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_next" />
         </receiver>
 
+        <!-- Sets the reminders again after an app update, as the plugin already does after a restart. -->
+        <receiver android:name="com.capacitorjs.plugins.localnotifications.LocalNotificationRestoreReceiver" android:directBootAware="true" android:exported="false">
+            <intent-filter><action android:name="android.intent.action.MY_PACKAGE_REPLACED" /></intent-filter>
+        </receiver>
+
         <provider
             android:name="androidx.core.content.FileProvider"
             android:authorities="${applicationId}.fileprovider"

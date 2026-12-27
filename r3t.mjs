@@ -19,4 +19,4 @@ ok('logging the service clears it',Object.keys(track({oil:{s:'over',day:'2026-12
 ok('clock moved back resets the start day',track({oil:{s:'over',day:'2027-06-01'}},over,D(2026,11,22)).oil.day==='2026-12-22');
 ok('leap day and month end',f(plan([{...it('l','L'),s:'ok',date:'2028-03-01'}],null,D(2028,1,1)))[1].startsWith('Feb 29 2028 09:00'));
 ok('capped at 60',plan(Array.from({length:80},(_,i)=>({...it('q'+i,'Q'+i),s:'ok',date:'2027-'+String(i%12+1).padStart(2,'0')+'-'+String(i%28+1).padStart(2,'0')})),null,D(2026,11,1)).length<=60);
-console.log('remind ok');
+ok('an unopened app is still heard from for half a year',plan([{...it('oil','Oil'),s:'ok',guess:true,date:'2027-01-05'}],'2026-12-22',D(2026,11,22,10)).some(x=>x.at>D(2027,4,30)));console.log('remind ok');

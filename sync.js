@@ -16,12 +16,12 @@ export function sound(coll,id,d){
 }
 // read(): every record now, as {'logs/id': data}. apply({'logs/id': data or null}): changes the phone in one save.
 export function createSync({ls,read,apply,api,files,now=()=>Date.now()}){
-  const load=()=>{try{const m=JSON.parse(ls.getItem(META));if(m?.user&&m.base&&m.pend)return m}catch{}return null};
+  const load=()=>{try{const m=JSON.parse(ls.getItem(META));if(m?.user&&m.base&&m.pend){if(m.odd)m.cursor=0;return m}}catch{}return null};
   let M=load();const save=()=>{if(M)ls.setItem(META,JSON.stringify(M))};
   const own=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
   // Finds what changed on this phone since it last matched the account.
   function note(){
-    if(!M||M.first)return 0;const all=read(),t=now(),seen=new Set(Object.keys(all));let ch=false;
+    if(!M||M.first)return 0;const all=read(),t=Math.max(now(),(M.top||0)+1),seen=new Set(Object.keys(all));let ch=false;
     for(const k of new Set([...seen,...Object.keys(M.base)])){
       const h=seen.has(k)?hash(all[k]):null,b=own(M.base,k)?M.base[k]:null;
       if(h===b){if(M.pend[k]){delete M.pend[k];ch=true}}
@@ -30,19 +30,20 @@ export function createSync({ls,read,apply,api,files,now=()=>Date.now()}){
     if(ch)save();return Object.keys(M.pend).length;
   }
   async function pull(){
-    let got=0,odd=0;
+    let got=0,odd=0;if(!M.cursor)delete M.odd;
     for(;;){
       const user=M.user,rows=await api.pull(M.cursor);if(!M||M.user!==user)throw Error('changed');
       note(); // an edit made while waiting counts as newer than what arrived
       const out={},all=read();
       for(const r of rows){
         const k=r.coll+'/'+r.id,p=M.pend[k],del=r.deleted;M.cursor=Math.max(M.cursor,r.rev);
-        if(!del&&!sound(r.coll,r.id,r.data)){odd++;continue}
+        M.top=Math.max(M.top||0,r.changed); // a phone whose clock is behind must still win with a later edit
+        if(!del&&!sound(r.coll,r.id,r.data)){odd++;M.odd=true;continue} // read again at the next start, in case an update understands it
         if(p&&p.t>r.changed)continue;
         const h=del?null:hash(r.data);if((own(all,k)?hash(all[k]):null)!==h){out[k]=del?null:r.data;got++}
         if(h===null)delete M.base[k];else M.base[k]=h;delete M.pend[k];
       }
-      if(Object.keys(out).length)apply(out);
+      if(Object.keys(out).length)try{apply(out)}catch(e){M=load();throw e} // not saved here, so it is fetched again
       save();if(rows.length<api.page)break;
     }
     if(M.first){delete M.first;save();note()}
@@ -51,15 +52,15 @@ export function createSync({ls,read,apply,api,files,now=()=>Date.now()}){
   async function push(){
     let sent=0;const lost=[];
     for(;;){
-      note();const all=read(),keys=Object.keys(M.pend).slice(0,50);if(!keys.length)break;
+      if(!M)throw Error('changed');const user=M.user;note();const all=read(),keys=Object.keys(M.pend).slice(0,50);if(!keys.length)break;
       const rows=[];
       for(const k of keys){
         const[coll,id]=cut(k),d=own(all,k)?all[k]:null,h=d?hash(d):null;
         // Files go first, so no other phone meets a record whose photo is not there yet.
-        if(d)for(const p of paths(d))if(!M.up[p]){const f=await files.get(p);if(f){await api.upload(p,f);M.up[p]=1;save()}else lost.push(p)}
+        if(d)for(const p of paths(d))if(!M.up[p]){const f=await files.get(p);if(M?.user!==user)throw Error('changed');if(f){await api.upload(p,f);if(M?.user!==user)throw Error('changed');M.up[p]=1;save()}else lost.push(p)}
         rows.push({k,h,row:{coll,id,data:d||{},deleted:!d,changed:M.pend[k]?.t??now()}});
       }
-      const user=M.user;await api.push(rows.map(r=>r.row));if(!M||M.user!==user)throw Error('changed');
+      if(M?.user!==user)throw Error('changed');await api.push(rows.map(r=>r.row));if(!M||M.user!==user)throw Error('changed');
       for(const{k,h}of rows){if(h===null)delete M.base[k];else M.base[k]=h;if(M.pend[k]?.h===h)delete M.pend[k]}
       sent+=rows.length;save();
     }
@@ -67,7 +68,7 @@ export function createSync({ls,read,apply,api,files,now=()=>Date.now()}){
   }
   // Brings in photos this phone does not have, and drops online copies that nothing uses any more.
   async function carry(){
-    const all=read(),want=new Set(Object.values(all).flatMap(paths));let miss=0;
+    if(!M)throw Error('changed');const all=read(),want=new Set(Object.values(all).flatMap(paths));let miss=0;
     for(const p of want){if(!PATH.test(p))continue;if(await files.has(p)){continue}
       const f=await api.download(p);if(f){await files.put(p,f);M.up[p]=1;save()}else miss++}
     if(!Object.keys(M.pend).length){const old=Object.keys(M.up).filter(p=>!want.has(p));if(old.length){await api.erase(old);for(const p of old)delete M.up[p];save()}}
@@ -78,6 +79,8 @@ export function createSync({ls,read,apply,api,files,now=()=>Date.now()}){
     get user(){return M?.user??null},get waiting(){return note()},get at(){return M?.at??null},get first(){return!!M?.first},
     // The first link keeps what is on both sides. For a record that exists in both, the account's copy is used.
     link(user){if(M?.user!==user){M={user,cursor:0,base:{},pend:{},up:{},first:true,at:null};save()}},
+    // The log on this phone was lost and rebuilt, so what is missing here was not deleted. Both sides are joined again.
+    relink(){if(M){M={user:M.user,cursor:0,base:{},pend:{},up:M.up||{},first:true,at:null};save()}},
     unlink(){M=null;ls.removeItem(META)},
     run(){ // one at a time; a call during a run asks for one more
       if(busy){again=true;return busy}

@@ -1,7 +1,7 @@
 // Versioned on-device storage. Works on any localStorage-like object, so it can be tested.
 // Keys: v1 = data as 1.0 and 1.1 left it, never changed after the upgrade. v2 = live data.
 // last = copy taken at each good start. damaged = unreadable data, kept for rescue.
-export const V=2,K={v1:'shinro-v1',v2:'shinro-v2',last:'shinro-last',damaged:'shinro-damaged'};
+export const V=2,K={v1:'shinro-v1',v2:'shinro-v2',last:'shinro-last',damaged:'shinro-damaged',stamp:'shinro-stamp'};
 import {pre} from './bikes.js';
 const obj=o=>!!o&&typeof o==='object'&&!Array.isArray(o),COLS=['items','logs','settings'];
 const US='2025 US manual, not confirmed for the Philippines';
@@ -32,7 +32,7 @@ export function openStore(ls,blank){
   const get=k=>{try{return ls.getItem(k)}catch{return null}};
   const parse=r=>{try{const s=JSON.parse(r);return shaped(s)?s:null}catch{return null}};
   const start=()=>migrate(blank());
-  let key=K.v2,S,note='',locked=false;
+  let key=K.v2,S,note='',locked=false,lost=false,saved=0;const subs=[];
   const keep=raw=>{try{ls.setItem(K.damaged,raw)}catch{locked=true}};
   const write=(k,s)=>{
     const t=JSON.stringify(s);
@@ -51,19 +51,21 @@ export function openStore(ls,blank){
     if(s&&(s.v??1)>V){S=s;locked=true;note='Your log was saved by a newer version of this app. You can look, but not change it. Install the newer version.'}
     else if(s)S=s.v===V?s:migrate(s);
     else{
-      keep(r2);const l=parse(get(K.last));
+      lost=true;keep(r2);const l=parse(get(K.last));
       if(l&&(l.v??1)<=V){S=migrate(l);note='Your latest log could not be read. The app opened the copy from the last time it started, so check your newest entries.'}
       else if(r1!==null&&upgrade(r1))note=note||'Your latest log could not be read. The app opened the copy from before the 1.2 update, so newer entries are missing.';
       else{S=start();note='Your log could not be read, so the list is empty. Restore a backup under Profile, Reminders and backup. The unreadable data is still kept on this phone.'}
     }
   }else if(r1!==null){
-    if(!upgrade(r1)){keep(r1);S=start();note='Your log could not be read, so the list is empty. Restore a backup under Profile, Reminders and backup. The unreadable data is still kept on this phone.'}
-  }else S=start();
+    if(!upgrade(r1)){lost=true;keep(r1);S=start();note='Your log could not be read, so the list is empty. Restore a backup under Profile, Reminders and backup. The unreadable data is still kept on this phone.'}
+  }else{S=start();lost=true}
   if(!note&&key===K.v2)try{ls.setItem(K.last,JSON.stringify(S))}catch{}
   return{
     get state(){return S},get note(){return note},get key(){return key},
+    // lost: the log here is a stand-in for one that was missing or unreadable, so nothing missing from it was deleted by the rider.
+    get lost(){return lost},get locked(){return locked},get saved(){return saved},get stamp(){return+get(K.stamp)||0},onSave:f=>subs.push(f),said(t){note=t},
     // Saves first, then switches, so a failed save leaves the old data in place.
-    commit(next){if(locked)throw Error('locked');write(key,next);S=next},
+    commit(next){if(locked)throw Error('locked');write(key,next);S=next;saved++;const t=Math.max(Date.now(),(+get(K.stamp)||0)+1);try{ls.setItem(K.stamp,String(t))}catch{}for(const f of subs)f(t)},
     put(c,i,d){this.commit({...S,[c]:{...S[c],[i]:c==='logs'?withNames(d,S.items,pre(i)):d}})},
     remove(c,i){const n={...S[c]};delete n[i];this.commit({...S,[c]:n})},
   };

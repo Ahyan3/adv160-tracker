@@ -11,8 +11,8 @@ Maintenance log and reminders for a Honda ADV160 (PHP, Asia/Manila). An Android 
 
 ## Features
 
-- Home: what is due next, the bike with tappable parts, and advice based on the log.
-- Photo of the panel: reads ODO, Trip A or Trip B on the phone (tesseract.js), and you confirm before it saves.
+- Home: what is due next, a moving bike you can turn and zoom with tappable parts, and advice based on the log.
+- Photo of the panel: finds the panel and fills in ODO, Trip A or Trip B, the average, the fuel bars and lit warning lights, all on the phone (tesseract.js). You compare with the photo and save.
 - Log: services, fuel, expenses, problems, rides, with photos and files.
 - Costs and fuel use, with a six-month estimate from prices you paid.
 - Schedule: intervals by km and months, each labeled as from the manual, an estimate, or yours. Renewals too.
@@ -23,7 +23,8 @@ Maintenance log and reminders for a Honda ADV160 (PHP, Asia/Manila). An Android 
 ## Where things are
 
 - `src-app.html`: screens and styles. `native.js`: entry point that joins the modules and the phone features.
-- `store.js` storage and upgrades, `backup.js` backup file, `sync.js` and `account.js` online copy, `remind.js` alerts, `care.js`, `fuel.js`, `trip.js`, `forecast.js`, `booklet.js`, `bikes.js`, `pdf.js`.
+- `store.js` storage and upgrades, `mirror.js` second copy of the log as a file, `backup.js` backup file, `sync.js` and `account.js` online copy, `remind.js` alerts, `care.js`, `fuel.js`, `trip.js`, `forecast.js`, `booklet.js`, `bikes.js`, `pdf.js`.
+- `ride.js`: the turning bike (WebGL). `mk3d.py` makes its `shape.png` and `wheel.webp` from `bike.webp`.
 - `check.js`, `ocr.js`, `ocr/`: panel reading.
 - `accessories.js`, `riding.js`, `parts.js`, `advice.js`: the text and drawings.
 - `seed.json`: the starting schedule. `cloud/`: database tables, policies and storage rules.
@@ -35,7 +36,7 @@ Maintenance log and reminders for a Honda ADV160 (PHP, Asia/Manila). An Android 
 
 ## Tests
 
-`npm test` after a build. The unit checks (`*t.mjs`, `*test.mjs`) run in Node, with PGlite for the database rules. The screen checks (`r2.js` to `r19.js`, `test.js`) need Playwright with Chromium, which is not in `package.json`.
+`npm test` after a build. The unit checks (`*t.mjs`, `*test.mjs`) run in Node, with PGlite for the database rules. The screen checks (`r2.js` to `r21.js`, `test.js`) need Playwright with Chromium, which is not in `package.json`.
 
 ## Rules
 
