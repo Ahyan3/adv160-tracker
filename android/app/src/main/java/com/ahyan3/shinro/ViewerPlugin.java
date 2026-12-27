@@ -9,6 +9,7 @@ import android.provider.Settings;
 import android.view.HapticFeedbackConstants;
 import android.view.View;
 import androidx.core.content.FileProvider;
+import com.getcapacitor.JSArray;
 import com.getcapacitor.Plugin;
 import com.getcapacitor.PluginCall;
 import com.getcapacitor.PluginMethod;
@@ -66,7 +67,20 @@ public class ViewerPlugin extends Plugin {
 
     @PluginMethod
     public void watch(PluginCall call) {
-        AlarmCheck.watch(getContext(), call.getLong("at", 0L), call.getInt("id", 0));
+        AlarmCheck.watch(getContext(), call.getData());
+        call.resolve();
+    }
+
+    /** The coming reminders, so the app can show one itself if the first way fails. */
+    @PluginMethod
+    public void queue(PluginCall call) {
+        AlarmCheck.queue(getContext(), call.getArray("list", new JSArray()));
+        call.resolve();
+    }
+
+    @PluginMethod
+    public void seen(PluginCall call) {
+        AlarmCheck.seen(getContext());
         call.resolve();
     }
 

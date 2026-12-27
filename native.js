@@ -98,6 +98,7 @@ async function sync(){
   try{while(want){const w=want;want=null;
     // New ones first (the same day replaces itself), then the leftovers go. Closed halfway, there are still alerts.
     const on=new Set(w.map(n=>n.id));if(w.length)await LN.schedule({notifications:w.map(note)});
+    await Viewer.queue({list:w.map(n=>({id:n.id,title:n.title,body:n.body,at:+n.at}))}).catch(()=>{});
     const p=(await LN.getPending()).notifications.filter(n=>n.id!==TEST&&n.id!==LONG&&!on.has(n.id));if(p.length)await LN.cancel({notifications:p.map(({id})=>({id}))});
   }}catch(e){say('Reminders could not be set. Close and reopen the app to try again.')}
   running=false;
@@ -117,7 +118,9 @@ async function health(){
     +(r.honor?'<div>'+icon('go')+'<span>App launch on Honor: all three switches must be on. The app cannot see this setting.</span><button class="q" type="button" data-fix="launch">Open</button></div>':'');
   if(t)e.querySelector('b').textContent=t.text;if(t&&!t.ok&&!t.wait)$('hon').open=true;
 }
-const clear=()=>LN.removeAllDeliveredNotifications().catch(()=>{});
+// A test alert stays: opening the app to look for it must not remove it.
+const clear=async()=>{Viewer.seen().catch(()=>{});try{const l=(await LN.getDeliveredNotifications()).notifications,old=l.filter(n=>n.id!==TEST&&n.id!==LONG);
+  if(old.length===l.length)await LN.removeAllDeliveredNotifications();else if(old.length)await LN.removeDeliveredNotifications({notifications:old})}catch{}};
 window.shinroPlan=plan;
 const perm=async ask=>{try{allowed=(await(ask?LN.requestPermissions():LN.checkPermissions())).display==='granted'}catch{allowed=false}$('n-on').hidden=allowed;status();return allowed};
 
@@ -131,9 +134,9 @@ addEventListener('DOMContentLoaded',()=>{
   $('b-app').onclick=()=>Viewer.settings().catch(()=>say('Open Android Settings, Apps, ADV160 Tracker.'));
   $('b-long').onclick=async()=>{
     if(!await perm(true))return say('Notifications are blocked. Turn them on in Android Settings, Apps, ADV160 Tracker, Notifications.');
-    const at=new Date(Date.now()+15*60e3);
-    try{await LN.cancel({notifications:[{id:LONG}]});await LN.schedule({notifications:[note({id:LONG,title:'ADV160 Tracker, 15-minute test',body:'It was set for '+clock(at)+'. If that is about now, reminders work with the app closed.',at})]});
-      await Viewer.watch({at:+at,id:LONG}).catch(()=>{});health();say('Set for '+clock(at)+'. Close the app and lock the phone now. If nothing has come by '+clock(new Date(+at+5*60e3))+', open this page again: it tells you what happened.')}catch{say('The test reminder could not be set.')}
+    const at=new Date(Date.now()+15*60e3),t={id:LONG,title:'ADV160 Tracker, 15-minute test',body:'It was set for '+clock(at)+'. If that is about now, reminders work with the app closed.'};
+    try{await LN.cancel({notifications:[{id:LONG}]});await LN.schedule({notifications:[note({...t,at})]});
+      await Viewer.watch({...t,at:+at}).catch(()=>{});health();say('Set for '+clock(at)+'. Close the app and lock the phone now. If nothing has come by '+clock(new Date(+at+5*60e3))+', open this page again: it tells you what happened.')}catch{say('The test reminder could not be set.')}
   };
   $('b-test').onclick=async()=>{
     if(!await perm(true))return say('Notifications are blocked. Turn them on in Android Settings, Apps, ADV160 Tracker, Notifications.');
@@ -250,5 +253,5 @@ if(Capacitor.isNativePlatform()){
   // Long-press shortcuts on the app icon: shinro://add/fuel and so on.
   const go=u=>{if(/^shinro:\/\/auth\//.test(u||'')){if(acct)acct.link(u);else window.shinroUrl=u;return}const k=/^shinro:\/\/add\/(odo|fuel|service)$/.exec(u||'')?.[1];if(k)window.shinroOpen?window.shinroOpen(k):window.shinroWant=k};
   App.getLaunchUrl().then(x=>go(x?.url)).catch(()=>{});App.addListener('appUrlOpen',x=>go(x.url));
-  App.addListener('resume',()=>acct?.resume());App.addListener('resume',()=>clear()&&health().then(()=>perm(false)).then(()=>dispatchEvent(new Event('focus'))));
+  App.addListener('resume',()=>acct?.resume());App.addListener('resume',()=>{clear();health().then(()=>perm(false)).then(()=>dispatchEvent(new Event('focus')))});
 }

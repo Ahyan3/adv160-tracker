@@ -3,9 +3,9 @@
 const MIN=60e3;
 export function result(r,now,clock){
   if(!r?.at)return null;const late=r.fired?Math.round((r.fired-5000-r.at)/MIN):0;
-  if(r.fired)return r.shown?{ok:late<3,text:late<3?'The last test worked: it was set for '+clock(r.at)+' and arrived on time.':'The last test arrived '+late+' minutes late, at '+clock(r.fired)+'.'}
-    :{ok:false,text:'The phone woke the app at '+clock(r.fired)+', but the alert was not on screen a moment later. Check that notifications for this app are allowed to show and make sound.'};
-  if(now<r.at+MIN)return{wait:true,text:'Test set for '+clock(r.at)+'. Keep the app closed until then.'};
+  if(r.fired)return r.shown?{ok:late<3,text:late<3?'The last test worked: it was set for '+clock(r.at)+' and arrived on time.'+(r.again?' The first alert did not show, so the app showed it again itself.':''):'The last test arrived '+late+' minutes late, at '+clock(r.fired)+'.'}
+    :{ok:false,text:'The phone woke the app at '+clock(r.fired)+', and it showed the alert twice, but the phone did not keep it on screen. In Settings, open Notifications, then ADV160 Tracker, and allow every switch there.'};
+  if(now<r.at+MIN)return{wait:true,text:'Test set for '+clock(r.at)+'. Close the app and lock the phone until then.'};
   if(!r.waiting)return{ok:false,stopped:true,text:'The last test, set for '+clock(r.at)+', did not arrive. The phone fully stopped the app and removed its alarm.'};
   return{ok:false,text:'The last test, set for '+clock(r.at)+', has not arrived. The alarm is still set, but the phone is holding it back.'};
 }
