@@ -18,6 +18,7 @@ import {TOPICS,RCHECKED} from './riding.js';
 import {PARTS,ART,art,thumb} from './parts.js';
 import {booklet,nameOf} from './booklet.js';
 import {plan,track,iso} from './remind.js';
+import {result,checks} from './alerts.js';
 import {openStore,migrate,K} from './store.js';
 import {zip,data,open as openBackup} from './backup.js';
 import {saveFile,loadFile,dropFile,filesOf,sweep,b64,un64,addFile,urlOf,uriOf} from './files.js';
@@ -90,13 +91,14 @@ window.historyPdf=async(d,name)=>{
 
 const $=i=>document.getElementById(i),say=t=>{$('msg').textContent=t};
 const TEST=9999,LONG=9998,clock=d=>d.toLocaleTimeString('en',{hour:'numeric',minute:'2-digit'}),SINCE='shinro-since';
-let next=null,want=null,running=false,timer=0,allowed=false;
-const note=n=>({id:n.id,title:n.title,body:n.body,isExactNotification:false,schedule:{at:n.at,allowWhileIdle:true}});
+let next=null,want=null,running=false,timer=0,allowed=false,exact=false;
+const note=n=>({id:n.id,title:n.title,body:n.body,isExactNotification:exact,schedule:{at:n.at,allowWhileIdle:true}});
 async function sync(){
   if(running||!allowed)return;running=true;
   try{while(want){const w=want;want=null;
     // New ones first (the same day replaces itself), then the leftovers go. Closed halfway, there are still alerts.
     const on=new Set(w.map(n=>n.id));if(w.length)await LN.schedule({notifications:w.map(note)});
+    await Viewer.queue({list:w.map(n=>({id:n.id,title:n.title,body:n.body,at:+n.at}))}).catch(()=>{});
     const p=(await LN.getPending()).notifications.filter(n=>n.id!==TEST&&n.id!==LONG&&!on.has(n.id));if(p.length)await LN.cancel({notifications:p.map(({id})=>({id}))});
   }}catch(e){say('Reminders could not be set. Close and reopen the app to try again.')}
   running=false;
@@ -108,20 +110,33 @@ window.onShinroDraw=(ds,lastRead)=>{
 };
 const status=()=>{const e=$('n-st');if(e)e.textContent=!allowed?'Alerts are off on this phone.':next?'Alerts are on. Next: '+next.at.toLocaleDateString('en',{weekday:'short',day:'numeric',month:'short'})+' around 9 AM, '+next.title+'.':'Alerts are on. Nothing is scheduled yet, because no item has a due date.'};
 // Alerts already on screen are out of date once the app is open.
-const clear=()=>LN.removeAllDeliveredNotifications().catch(()=>{});
+// What the phone reports about alerts, with a button for each thing the rider can fix.
+async function health(){
+  let r;try{r=await Viewer.alerts()}catch{return}
+  exact=!!r.exact;const e=$('n-ck');if(!e)return;const t=result(r,Date.now(),x=>clock(new Date(x)));
+  e.innerHTML=(t?'<p class="'+(t.wait?'':t.ok?'ok':'no')+'"><b></b></p>':'')+checks(r).map(([ok,w,b,a])=>'<div class="'+(ok?'ok':'no')+'">'+icon(ok?'yes':'no')+'<span>'+w+'</span>'+(ok||!b?'':'<button class="q" type="button" data-fix="'+a+'">'+b+'</button>')+'</div>').join('')
+    +(r.honor?'<div>'+icon('go')+'<span>App launch on Honor: all three switches must be on. The app cannot see this setting.</span><button class="q" type="button" data-fix="launch">Open</button></div>':'');
+  if(t)e.querySelector('b').textContent=t.text;if(t&&!t.ok&&!t.wait)$('hon').open=true;
+}
+// A test alert stays: opening the app to look for it must not remove it.
+const clear=async()=>{Viewer.seen().catch(()=>{});try{const l=(await LN.getDeliveredNotifications()).notifications,old=l.filter(n=>n.id!==TEST&&n.id!==LONG);
+  if(old.length===l.length)await LN.removeAllDeliveredNotifications();else if(old.length)await LN.removeDeliveredNotifications({notifications:old})}catch{}};
 window.shinroPlan=plan;
 const perm=async ask=>{try{allowed=(await(ask?LN.requestPermissions():LN.checkPermissions())).display==='granted'}catch{allowed=false}$('n-on').hidden=allowed;status();return allowed};
 
 addEventListener('DOMContentLoaded',()=>{
-  perm(false).then(sync);clear();
+  health().then(()=>perm(false)).then(sync);clear();
+  $('n-ck').onclick=async e=>{const a=e.target.closest('[data-fix]')?.dataset.fix;if(!a)return;
+    if(a==='app')return $('b-app').click();
+    try{await Viewer[a]()}catch{say(a==='launch'?'This phone did not let the app open that page. In Settings, search for App launch.':'Search your phone settings for Battery optimization, then allow this app.');if(a==='launch')$('hon').open=true}};
   $('n-store').textContent=store.note;$('n-store').hidden=!store.note;
   $('b-on').onclick=async()=>{if(await perm(true)){sync();say('Phone reminders are on. They arrive around 9 AM.')}else say('Notifications are blocked. Turn them on in Android Settings, Apps, ADV160 Tracker, Notifications.')};
   $('b-app').onclick=()=>Viewer.settings().catch(()=>say('Open Android Settings, Apps, ADV160 Tracker.'));
   $('b-long').onclick=async()=>{
     if(!await perm(true))return say('Notifications are blocked. Turn them on in Android Settings, Apps, ADV160 Tracker, Notifications.');
-    const at=new Date(Date.now()+15*60e3);
-    try{await LN.cancel({notifications:[{id:LONG}]});await LN.schedule({notifications:[note({id:LONG,title:'ADV160 Tracker, 15-minute test',body:'It was set for '+clock(at)+'. If that is about now, reminders work with the app closed.',at})]});
-      say('Set for '+clock(at)+'. Close the app and lock the phone now. If nothing comes by '+clock(new Date(+at+15*60e3))+', follow the steps above.')}catch{say('The test reminder could not be set.')}
+    const at=new Date(Date.now()+15*60e3),t={id:LONG,title:'ADV160 Tracker, 15-minute test',body:'It was set for '+clock(at)+'. If that is about now, reminders work with the app closed.'};
+    try{await LN.cancel({notifications:[{id:LONG}]});await LN.schedule({notifications:[note({...t,at})]});
+      await Viewer.watch({...t,at:+at}).catch(()=>{});health();say('Set for '+clock(at)+'. Close the app and lock the phone now. If nothing has come by '+clock(new Date(+at+5*60e3))+', open this page again: it tells you what happened.')}catch{say('The test reminder could not be set.')}
   };
   $('b-test').onclick=async()=>{
     if(!await perm(true))return say('Notifications are blocked. Turn them on in Android Settings, Apps, ADV160 Tracker, Notifications.');
@@ -238,5 +253,5 @@ if(Capacitor.isNativePlatform()){
   // Long-press shortcuts on the app icon: shinro://add/fuel and so on.
   const go=u=>{if(/^shinro:\/\/auth\//.test(u||'')){if(acct)acct.link(u);else window.shinroUrl=u;return}const k=/^shinro:\/\/add\/(odo|fuel|service)$/.exec(u||'')?.[1];if(k)window.shinroOpen?window.shinroOpen(k):window.shinroWant=k};
   App.getLaunchUrl().then(x=>go(x?.url)).catch(()=>{});App.addListener('appUrlOpen',x=>go(x.url));
-  App.addListener('resume',()=>acct?.resume());App.addListener('resume',()=>clear()&&perm(false).then(()=>dispatchEvent(new Event('focus'))));
+  App.addListener('resume',()=>acct?.resume());App.addListener('resume',()=>{clear();health().then(()=>perm(false)).then(()=>dispatchEvent(new Event('focus')))});
 }
