@@ -1,4 +1,5 @@
 // Phone side of the app: on-device storage, reminders, backup, back button.
+import {updates} from './update.js';
 import * as FLAT from './flat.js';
 import {Capacitor,SystemBars,registerPlugin} from '@capacitor/core';
 import {LocalNotifications as LN} from '@capacitor/local-notifications';
@@ -196,7 +197,10 @@ addEventListener('DOMContentLoaded',()=>{
     if(urlC){const u=urlC;urlC=null;setTimeout(()=>URL.revokeObjectURL(u),1e3)}
     paint(P?at('settings',P+'profile')?.other?NONE:'bike.webp':c||'cover.jpg');
     if(f)urlOf(f).then(u=>{if(shownC!==k)return URL.revokeObjectURL(u);paint(urlC=u)},()=>{});
-  };show();subs.add(show);
+  };
+  // The build made for the owner has their photo in it and marks it. It is kept on the phone, because later versions come without it.
+  if(document.querySelector('meta[name=own-cover]')&&!LS.getItem('shinro-cover-kept'))fetch('cover.jpg').then(r=>r.blob()).then(b=>new Promise((f,j)=>{const r=new FileReader;r.onload=()=>f(r.result);r.onerror=j;r.readAsDataURL(b)})).then(u=>{if(!LS.getItem(COVER))LS.setItem(COVER,u);LS.setItem('shinro-cover-kept','1');show()}).catch(()=>{});
+  show();subs.add(show);
   $('p-reset').onclick=()=>{if(P){store.remove('settings',P+'cover');return tell()}localStorage.removeItem(COVER);show();acct?.changed()};
   // Removing a bike keeps a safety copy of everything, the same one a reset keeps.
   window.bikes.drop=id=>{const next=B.dropBike(store.state,id);if(P===id)use('');swap(next,LS.getItem(COVER))};
@@ -212,6 +216,8 @@ addEventListener('DOMContentLoaded',()=>{
   acct=account({store,ls:LS,tell,say,wipe:()=>{swap({...migrate(blank())},null);show()},keep:()=>swap({...store.state},LS.getItem(COVER)),cover:()=>LS.getItem(COVER),setCover:u=>{if(u)LS.setItem(COVER,u);else LS.removeItem(COVER);show()},
     files:{get:async p=>{try{return new Blob([await loadFile(p)],{type:TYPE[ext(p)]})}catch{return null}},has:async p=>{try{await Filesystem.stat({path:p,directory:Directory.Data});return true}catch{return false}},put:async(p,b)=>{await Filesystem.writeFile({path:p,directory:Directory.Data,data:b64(new Uint8Array(await b.arrayBuffer())),recursive:true})}}});
   window.shinroLink=u=>acct.link(u);if(window.shinroUrl)acct.link(window.shinroUrl);
+  {const U=window.testUpdater||(Capacitor.isNativePlatform()&&registerPlugin('Updater'));
+    if(U)updates({ls:LS,on:f=>{if(Capacitor.isNativePlatform())App.addListener('resume',f)},app:{version:()=>U.version(),install:()=>U.install(),get:async(o,f)=>{const h=await U.addListener('progress',e=>f(e.n));try{await U.get(o)}finally{h.remove()}}}}).catch(()=>{})}
   $('b-load').onclick=()=>$('file').click();
   $('file').onchange=alone(async e=>{
     const f=e.target.files[0];e.target.value='';if(!f)return;

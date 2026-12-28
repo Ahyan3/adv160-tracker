@@ -5,7 +5,7 @@ Maintenance log and reminders for a Honda ADV160 (PHP, Asia/Manila). An Android 
 ## Setup
 
 1. `npm install`, plus Python 3 for the build script.
-2. Optional: put your own photo in `cover.jpg`. Without it the build uses `cover.sample.jpg`.
+2. Optional: put your own photo in `cover.jpg` and build with `OWN_COVER=1`. That build keeps the photo on the phone. Every other build uses `cover.sample.jpg`, so never publish one made with `OWN_COVER`.
 3. `npm run build` writes the app to `www/`.
 4. For accounts, apply `cloud/schema.sql`, then `cloud/files.sql`, to a Supabase project and put its URL and publishable key in `cloud.json`. In Auth > URL Configuration, set Site URL to `shinro://auth/confirm` and add `shinro://auth/confirm` and `shinro://auth/reset` to Redirect URLs.
 
@@ -15,6 +15,7 @@ Maintenance log and reminders for a Honda ADV160 (PHP, Asia/Manila). An Android 
 - Photo of the panel: finds the panel and fills in ODO, Trip A or Trip B, the average, the fuel bars and lit warning lights, all on the phone (tesseract.js). You compare with the photo and save.
 - Wrong odometer: a reading that does not fit offers to remove the wrong one, with Undo.
 - Flat tire: steps for the roadside, a log with follow-up on Home, and sealant advice with its limits.
+- Updates: finds the newest GitHub release, checks its SHA-256 and hands it to Android, which checks the signature and asks before installing.
 - Log: services, fuel, expenses, problems, rides, with photos and files.
 - Costs and fuel use, with a six-month estimate from prices you paid.
 - Schedule: intervals by km and months, each labeled as from the manual, an estimate, or yours. Renewals too.
@@ -29,6 +30,7 @@ Maintenance log and reminders for a Honda ADV160 (PHP, Asia/Manila). An Android 
 - `ride.js`: the turning bike (WebGL). `mk3d.py` makes its `shape.png` and `wheel.webp` from `bike.webp`.
 - `check.js`, `ocr.js`, `ocr/`: panel reading.
 - `accessories.js`, `riding.js`, `parts.js`, `advice.js`: the text and drawings.
+- `update.js` and `UpdaterPlugin.java`: updates from GitHub releases. `taken.js`: the day a photo was taken.
 - `seed.json`: the starting schedule. `cloud/`: database tables, policies and storage rules.
 - `android/`: the Capacitor project, with the widget and file viewer in `android/app/src/main/java/`.
 
@@ -36,9 +38,11 @@ Maintenance log and reminders for a Honda ADV160 (PHP, Asia/Manila). An Android 
 
 `./release.sh <versionCode> <versionName>` builds and signs the APK. It needs JDK 21, the Android SDK, `SHINRO_KEYSTORE` and `SHINRO_KEY_PASS`. Raise the version code each time and use the same key, which is kept outside this repo; a different key means uninstalling first.
 
+To offer it inside the app, publish a release with the tag `v<versionName>` and the APK attached. Lines that start with `-` in the notes are shown as what is new.
+
 ## Tests
 
-`npm test` after a build. The unit checks (`*t.mjs`, `*test.mjs`) run in Node, with PGlite for the database rules. The screen checks (`r2.js` to `r26.js`, `test.js`) need Playwright with Chromium, which is not in `package.json`.
+`npm test` after a build. The unit checks (`*t.mjs`, `*test.mjs`) run in Node, with PGlite for the database rules. The screen checks (`r2.js` to `r27.js`, `test.js`) need Playwright with Chromium, which is not in `package.json`.
 
 ## Rules
 

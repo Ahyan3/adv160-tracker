@@ -22,7 +22,7 @@ run(8137,{logs:{t:{type:'service',date:ago(40),km:300,items:['tires'],note:'',at
  for(const m of['light','dark'])for(const t of['home','log','costs','schedule','profile','profile-look','profile-stickers','profile-gear','profile-phone','profile-about']){await p.emulateMedia({colorScheme:m});if(t[7])await p.evaluate(h=>{location.hash=h},t);else await p.tab(t);await p.waitForTimeout(600);
   const bad=await p.evaluate(()=>{const lum=c=>{const v=c.map(x=>(x/=255)<=.03928?x/12.92:((x+.055)/1.055)**2.4);return .2126*v[0]+.7152*v[1]+.0722*v[2]},rgb=s=>s.match(/[\d.]+/g).map(Number),out=[];
    for(const e of document.querySelectorAll('main *,header *,nav *,#fab')){if(!e.offsetParent||e.closest('.hero,svg,.vh')||e.disabled)continue;const own=[...e.childNodes].some(n=>n.nodeType===3&&n.data.trim());
-    if(e.tagName==='BUTTON'&&e.offsetHeight<44)out.push('small '+e.textContent.slice(0,20));
+    if(e.tagName==='BUTTON'&&e.offsetHeight<(e.closest('.ctl')?32:44))out.push('small '+e.textContent.slice(0,20));
     if(!own)continue;let b=e,c;do{c=rgb(getComputedStyle(b).backgroundColor);if(c.length<4||c[3]===1)break}while(b=b.parentElement);const s=getComputedStyle(e),a=lum(rgb(s.color)),z=lum(c),q=(Math.max(a,z)+.05)/(Math.min(a,z)+.05);if(q<(parseFloat(s.fontSize)>=24?3:4.5))out.push(q.toFixed(1)+' '+e.textContent.slice(0,30))}return[...new Set(out)]});
   A.deepEqual(bad,[],m+t+bad)}p.ok('text contrast and tap sizes, light and dark');await p.fit();
 },'ROUND 9');

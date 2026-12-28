@@ -22,4 +22,4 @@ export function fromTrip(logs,kind,val,now){
   return{km:Math.max(km,last),est:true,how:'counted',added:r1(val-base.trip.val)};
 }
 // Trip readings without an exact total, saved just before one, get tied to that total.
-export const pairable=(logs,now)=>logs.filter(l=>l.trip&&(l.km==null||l.est)&&l.at&&now-l.at>=0&&now-l.at<NEAR);
+export const pairable=(logs,now)=>logs.filter(l=>l.trip&&!l.old&&(l.km==null||l.est)&&l.at&&now-l.at>=0&&now-l.at<NEAR);
