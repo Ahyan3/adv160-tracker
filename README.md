@@ -38,7 +38,7 @@ Maintenance log and reminders for a Honda ADV160 (PHP, Asia/Manila). An Android 
 
 ## Tests
 
-`npm test` after a build. The unit checks (`*t.mjs`, `*test.mjs`) run in Node, with PGlite for the database rules. The screen checks (`r2.js` to `r25.js`, `test.js`) need Playwright with Chromium, which is not in `package.json`.
+`npm test` after a build. The unit checks (`*t.mjs`, `*test.mjs`) run in Node, with PGlite for the database rules. The screen checks (`r2.js` to `r26.js`, `test.js`) need Playwright with Chromium, which is not in `package.json`.
 
 ## Rules
 
