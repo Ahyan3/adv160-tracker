@@ -1,0 +1,45 @@
+# Publishes release/ADV160-Tracker.apk when a new version is merged into main.
+# On a pull request it only checks the file.
+name: Release
+on:
+  push:
+    branches: [main]
+    paths: ['release/**']
+  pull_request:
+    paths: ['release/**', '.github/workflows/release.yml']
+permissions:
+  contents: read
+concurrency:
+  group: release-${{ github.ref }}
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.check.outputs.version }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - id: check
+        run: |
+          V=$(release/check.sh)
+          echo "version=$V" >> "$GITHUB_OUTPUT"
+          echo "Version $V is ready."
+  publish:
+    needs: check
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      VERSION: ${{ needs.check.outputs.version }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - run: |
+          if gh release view "v$VERSION" >/dev/null 2>&1; then echo "v$VERSION is already published."; exit 0; fi
+          cp release/ADV160-Tracker.apk "ADV160-Tracker-$VERSION.apk"
+          gh release create "v$VERSION" "ADV160-Tracker-$VERSION.apk" --target "$GITHUB_SHA" --title "ADV160 Tracker $VERSION" --notes-file release/notes.md --latest

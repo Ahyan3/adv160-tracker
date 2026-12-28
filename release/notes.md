@@ -1,0 +1,7 @@
+- The app can now tell you about a new version and update itself
+- Older panel photos are saved on the day they were taken, and you see what happens to the odometer before you save
+- The panel photo is kept in the Log, so you can open it again
+- The panel reading steps are easier to notice
+- Smaller hint and buttons under the bike
+- "Engine was running" starts unticked
+- Service fee, and the odometer follows the panel photo

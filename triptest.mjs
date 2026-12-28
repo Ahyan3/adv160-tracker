@@ -1,9 +1,13 @@
 import {fromTrip,kmLogs,pairable} from './trip.js';import assert from 'assert';
 const T=1e12,odo=(d,at,km,x={})=>({type:'odo',date:d,at:T+at,km,...x});
 const A=odo('2026-01-01',0,5000,{trip:{kind:'a',val:100}});
-assert.deepEqual(fromTrip([],'a',50,T),{how:'none'});
-assert.equal(fromTrip([odo('2026-01-01',0,5000)],'a',50,T+9e9).how,'none');
-assert.equal(fromTrip([A],'b',50,T+9e9).how,'none');
+assert.deepEqual(fromTrip([],'a',50,T),{km:50,est:true,how:'start',last:0});
+assert.equal(fromTrip([odo('2026-01-01',0,5000)],'a',50,T+9e9).km,5000);
+// the first photo of a trip that is above the known total moves the total; so does one just after a total was typed
+assert.equal(fromTrip([odo('2026-01-01',0,788.1)],'a',812.4,T+9e9).km,812.4);assert.equal(fromTrip([odo('2026-01-01',0,788.1)],'a',812.4,T+3e5).km,812.4);
+// an earlier photo without a total still counts the ride since then
+{const P={type:'odo',date:'2026-01-02',at:T+1e8,km:null,trip:{kind:'a',val:780}},L=[odo('2026-01-01',0,794),P];assert.equal(fromTrip(L,'a',800,T+9e9).km,814);assert.equal(fromTrip([P,odo('2026-01-03',2e8,794)],'a',800,T+9e9).km,800)}
+assert.equal(fromTrip([A],'b',50,T+9e9).how,'start');
 let r=fromTrip([A],'a',395.2,T+9e9);assert.equal(r.km,5295.2);assert(r.est);
 r=fromTrip([A],'a',20,T+9e9);assert.equal(r.how,'reset');assert.equal(r.km,5020);
 // a later total is above what the trip implies: it was reset and rode past
