@@ -38,7 +38,7 @@ Maintenance log and reminders for a Honda ADV160 (PHP, Asia/Manila). An Android 
 
 `./release.sh <versionCode> <versionName>` builds and signs the APK. It needs JDK 21, the Android SDK, `SHINRO_KEYSTORE` and `SHINRO_KEY_PASS`. Raise the version code each time and use the same key, which is kept outside this repo; a different key means uninstalling first.
 
-To offer it inside the app, publish a release with the tag `v<versionName>` and the APK attached. Lines that start with `-` in the notes are shown as what is new.
+To offer it inside the app, copy the APK to `release/ADV160-Tracker.apk`, list what is new in `release/notes.md` (lines that start with `-`), and merge to `main`. `.github/workflows/release.yml` runs `release/check.sh` and publishes the release. The check refuses another signing key, a debug build, or a build made with `OWN_COVER`.
 
 ## Tests
 

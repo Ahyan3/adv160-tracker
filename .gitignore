@@ -23,3 +23,6 @@ password*
 .DS_Store
 *.log
 mk3d-preview.png
+
+# the one app file that is published from this repo
+!/release/ADV160-Tracker.apk
