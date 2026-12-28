@@ -21,7 +21,7 @@ export const LIGHTS={
   oil:['Oil change indicator',TIPS.oil[0],TIPS.oil[1]],
   fuel:['First fuel segment flashing','Refuel soon. About 1.3 L was left when it started flashing.','Do not run the tank dry.'],
 };
-export function advise(ds,logs,kml,journal=[]){
+export function advise(ds,logs,kml,journal=[],flats=[]){
   const good=[],bad=[],add=(rank,now,a,why,b)=>{if(!good.some(x=>x.text===a))good.push({rank,now,text:a,why});if(b&&!bad.some(x=>x.text===b))bad.push({rank,text:b})};
   const byNew=(a,b)=>b.date.localeCompare(a.date)||(b.at||0)-(a.at||0);
   const chk=logs.filter(l=>Array.isArray(l.lights)).sort(byNew)[0];
@@ -40,6 +40,7 @@ export function advise(ds,logs,kml,journal=[]){
     const c=j.status==='critical';
     add(c?-9.5:-3,true,'Have a mechanic check: '+j.symptom,(c?'You marked this Critical':'You marked this Attention required')+' in your journal on '+j.date,c?'Do not ride until this is checked: '+j.symptom:null);
   }
+  for(const f of flats)add(f.now?-6:90,f.now,f.text,f.why+f.date,f.bad);
   for(const d of ds){
     if(d.s!=='over'&&d.s!=='soon')continue;
     const t=TIPS[d.it.id]||[d.it.name+'.',null];

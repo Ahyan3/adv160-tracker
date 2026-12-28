@@ -89,6 +89,10 @@ header :focus-visible{outline-color:var(--paint)}
 main{padding-block:20px 150px}
 main section{animation:fade .16s ease-out}@keyframes fade{from{opacity:0}}
 #k-b{margin-top:14px;width:100%}
+.flatb{display:grid;grid-template-columns:28px minmax(0,1fr) 20px;gap:12px;align-items:center;width:100%;min-height:64px;margin-top:8px;padding:8px 16px;background:var(--soft);color:var(--ink);text-align:left}.flatb>svg:first-child{width:28px;height:28px}.flatb span{display:grid;font-weight:400;font-size:15px;color:var(--mute)}.flatb b{font-size:18px;color:var(--ink)}
+.flo{list-style:none;counter-reset:n;margin:4px 0 0;padding:0}.flo>li{counter-increment:n;display:block;position:relative;padding:14px 0 14px 44px}.flo>li:first-child{border-top:0}.flo>li::before{content:counter(n);position:absolute;left:0;top:13px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--paint);color:var(--paintink);font-weight:700}.flo ul li{display:block;font-size:16px;padding:10px 0}
+.flc{display:grid;gap:8px;margin-top:10px}.flc button{background:var(--soft);color:var(--ink);min-height:48px;text-align:left}.flc [aria-pressed=true]{background:var(--ink);color:var(--card)}
+.flg,#fl-ok{width:100%;margin:12px 0}#fl .sub{margin-top:10px}#fl-e{color:var(--red);font-weight:600}.kinds.one .c{display:flex}#fl-log{margin-top:14px}
 #w-l li{display:block;padding:12px 0}#w-l h3{font-size:18px}#w-l p{font-size:15px;color:var(--mute)}
 .look3{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.look3 button{background:var(--soft);color:var(--ink);min-height:46px}.look3 [aria-pressed=true]{background:var(--ok);color:var(--card)}.look3 .n0[aria-pressed=true]{background:var(--red)}
 #w-l input{display:block;width:100%;min-height:50px;margin-top:8px;padding:8px 14px;border:1.5px solid var(--mute);border-radius:12px;background:var(--card)}
@@ -225,6 +229,7 @@ label.c input{width:24px;min-height:24px;height:24px;margin:0;accent-color:var(-
 fieldset{border:0;padding:0;margin:0 0 14px}legend{font-weight:500;padding:0}
 .chips{display:flex;flex-wrap:wrap;gap:8px}.chips legend{margin-bottom:8px}
 .chips label.c{position:relative;border:1.5px solid var(--mute);border-radius:12px;padding:4px 14px}.chips label.c input{position:absolute;inset:0;width:100%;height:100%;opacity:0}.chips label.c:has(:focus-visible){outline:3px solid var(--acc);outline-offset:2px}.chips label.c:has(:checked){background:var(--paint);border-color:var(--paint);color:var(--paintink)}
+.fix{display:grid;gap:8px;margin-top:10px}.fix[hidden]{display:none}.fix button{display:grid;gap:2px;text-align:left;padding:10px 16px;height:auto}.fix span{font-weight:400}
 .step{display:flex;gap:8px;margin:-4px 0 14px}.step button{flex:1;padding-inline:4px}
 details{border-top:1px solid var(--line);margin-bottom:8px}summary{min-height:52px;display:flex;align-items:center;font-weight:600;color:var(--acc);cursor:pointer;list-style:none;gap:8px}summary::-webkit-details-marker{display:none}summary svg{transition:transform .2s}details[open] summary svg{transform:rotate(180deg)}
 .end{display:flex;gap:8px;margin-top:8px;position:sticky;bottom:-20px;background:var(--card);padding:10px 0 20px;margin-bottom:-20px}.end button{flex:1}.end button:last-child{flex:2}#dlg:not(.del):not(.delitem) #fs,#c-ok{background:var(--paint);color:var(--paintink)}
@@ -244,7 +249,7 @@ details{border-top:1px solid var(--line);margin-bottom:8px}summary{min-height:52
 #c-tg{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}#c-tg button{padding-inline:12px}#c-tg [aria-pressed=false]{background:var(--soft);color:var(--ink)}
 #c-say{min-height:3em;margin:10px 0}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:end}#c-say{white-space:pre-line;font-weight:600}#c-hand{margin:12px 0}.three{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:8px;align-items:end}.three input{padding-inline:10px}
-#c-tl{display:none}#c-form:has(#k-a:checked,#k-b:checked) #c-tl{display:block}.kinds{display:flex;gap:18px;flex-wrap:wrap}label.c input[type=radio]{width:24px}
+#c-tl{display:none}#c-form:has(#k-a:checked,#k-bb:checked) #c-tl{display:block}.kinds{display:flex;gap:18px;flex-wrap:wrap}label.c input[type=radio]{width:24px}
 
 /* opening: lamps first, then the scooter behind them, then the name. Tap to skip. */
 #intro{position:fixed;inset:0 0 -34px;z-index:50;background:#20262b;clip-path:polygon(0 0,100% 0,100% calc(100% - 30px),calc(100% - 34px) 100%,34px 100%,0 calc(100% - 30px));animation:bail 0s 7s forwards}
@@ -329,24 +334,28 @@ details{border-top:1px solid var(--line);margin-bottom:8px}summary{min-height:52
 <dialog id="add" aria-labelledby="add-t"><h2 id="add-t" tabindex="-1" autofocus>Add to the log</h2>
 <div class="shot"><label><svg class="i" data-i-c="camera"></svg>Panel photo<input type="file" id="p-cam" accept="image/*" capture="environment"></label><label><svg class="i" data-i-c="image"></svg>Choose a photo<input type="file" id="p-pick" accept="image/*"></label></div>
 <p class="sub" style="margin-bottom:14px">The app reads ODO, Trip A or Trip B from a close-up. The photo stays on your phone and is not saved in the app.</p>
-<div class="tiles"><button data-a="odo"><svg class="i" data-i-c="odo"></svg>Odometer</button><button data-a="fuel"><svg class="i" data-i-c="fuel"></svg>Fuel</button><button data-a="service"><svg class="i" data-i-c="service"></svg>Service</button><button data-a="repair"><svg class="i" data-i-c="repair"></svg>Repair</button><button data-a="expense"><svg class="i" data-i-c="expense"></svg>Expense</button><button data-a="journal"><svg class="i" data-i-c="journal"></svg>Journal</button></div><div class="end"><button type="button" class="q" data-x>Close</button></div></dialog>
-<dialog id="wk" aria-labelledby="w-t"><h2 id="w-t" tabindex="-1" autofocus>Weekly check</h2><p class="sub" style="margin-bottom:12px">A quick look before you ride. Skip anything you did not look at. It is not an inspection.</p><label>Odometer (km)<input id="w-km" type="number" inputmode="decimal" step="any" min="0"></label><ul id="w-l"></ul><p id="w-err" role="alert"></p><div class="end"><button type="button" class="q" id="w-x">Cancel</button><button type="button" id="w-ok">Save check</button></div></dialog>
+<div class="tiles"><button data-a="odo"><svg class="i" data-i-c="odo"></svg>Odometer</button><button data-a="fuel"><svg class="i" data-i-c="fuel"></svg>Fuel</button><button data-a="service"><svg class="i" data-i-c="service"></svg>Service</button><button data-a="repair"><svg class="i" data-i-c="repair"></svg>Repair</button><button data-a="expense"><svg class="i" data-i-c="expense"></svg>Expense</button><button data-a="journal"><svg class="i" data-i-c="journal"></svg>Journal</button></div><button class="flatb" data-a="flat"><svg class="i" data-i-c="tires"></svg><span><b>Flat tire</b><span>What to do now, and log it</span></span><svg class="i" data-i-c="go"></svg></button><div class="end"><button type="button" class="q" data-x>Close</button></div></dialog>
+<dialog id="fl" aria-labelledby="fl-t"><h2 id="fl-t" tabindex="-1" autofocus>Flat tire</h2><div class="chi" id="fl-n"></div>
+<div id="fl-now"></div>
+<form id="fl-log" novalidate hidden><fieldset class="kinds"><legend>Which tire</legend><label class="c"><input type="radio" name="fl-w" value="front">Front</label><label class="c"><input type="radio" name="fl-w" value="rear">Rear</label></fieldset><fieldset class="kinds one"><legend>How it was fixed</legend><div id="fl-x"></div></fieldset><div class="two"><label>Date<input id="fl-d" type="date"></label><label>Cost<input id="fl-c" type="number" inputmode="decimal" step="any" min="0"></label></div><label>What was in the tire<input id="fl-o" type="text" placeholder="Such as a nail or wire"></label><label>Shop<input id="fl-s" type="text"></label><p id="fl-e" role="alert"></p><button id="fl-ok">Save this flat</button></form>
+<div id="fl-pre" hidden></div><div class="end"><button type="button" class="q" data-x>Close</button></div></dialog>
+<dialog id="wk" aria-labelledby="w-t"><h2 id="w-t" tabindex="-1" autofocus>Weekly check</h2><p class="sub" style="margin-bottom:12px">A quick look before you ride. Skip anything you did not look at. It is not an inspection.</p><label>Odometer (km)<input id="w-km" type="number" inputmode="decimal" step="any" min="0"></label><ul id="w-l"></ul><p id="w-err" role="alert"></p><div id="w-fix" class="fix" hidden></div><div class="end"><button type="button" class="q" id="w-x">Cancel</button><button type="button" id="w-ok">Save check</button></div></dialog>
 <dialog id="zn" aria-labelledby="z-t"><h2 id="z-t" tabindex="-1" autofocus></h2><ul id="z-in"></ul><div class="end"><button type="button" class="q" data-x>Close</button></div></dialog>
 <dialog id="place"><h2 id="pl-t" tabindex="-1" autofocus>Put each dot on its part</h2><p class="sub" style="margin-bottom:12px">Drag the dots. With a keyboard, use the arrow keys.</p><div class="stage own" id="pl-s"></div><div class="acts" style="margin:12px 0 0"><button type="button" class="q" id="pl-f">Swap left and right</button></div><div class="end"><button type="button" class="q" id="pl-x">Cancel</button><button type="button" class="go" id="pl-ok">Save</button></div></dialog>
 <dialog id="chk"><form id="c-form" novalidate><h2>Check from a photo</h2><div id="c-busy" hidden><i></i><span id="c-step"></span></div><p id="c-say" role="status"></p><div id="c-alt" class="acts" style="margin:0 0 10px" hidden></div>
 <div class="scan" id="c-scan"><div id="c-stage"><canvas id="c-img"></canvas><div id="c-box"><i id="c-grip"></i></div></div></div>
 <div class="two" style="margin-top:12px"><label>Distance (km)<input id="c-km" type="number" inputmode="decimal" step="any" min="0"></label><label>Avg km/L<input id="c-avg" type="number" inputmode="decimal" step="any" min="0"></label><label>Fuel bars (0 to 8)<input id="c-bars" type="number" inputmode="numeric" step="1" min="0" max="8"></label><label>Battery V<input id="c-volts" type="number" inputmode="decimal" step="any" min="0"></label></div>
 <details class="mix" id="c-hand"><summary>Read one number by hand</summary><div id="c-tg"></div><div class="acts" style="margin:0"><button type="button" id="c-read">Read box</button><button type="button" class="q" id="c-zoom">Zoom in</button></div></details>
-<fieldset class="kinds"><legend>That distance is</legend><label class="c"><input type="radio" name="c-kind" id="k-odo" value="odo">ODO</label><label class="c"><input type="radio" name="c-kind" id="k-a" value="a">Trip A</label><label class="c"><input type="radio" name="c-kind" id="k-b" value="b">Trip B</label></fieldset>
+<fieldset class="kinds"><legend>That distance is</legend><label class="c"><input type="radio" name="c-kind" id="k-odo" value="odo">ODO</label><label class="c"><input type="radio" name="c-kind" id="k-a" value="a">Trip A</label><label class="c"><input type="radio" name="c-kind" id="k-bb" value="b">Trip B</label></fieldset>
 <label id="c-tl">Total on the ODO screen, if you know it<input id="c-total" type="number" inputmode="decimal" step="any" min="0"></label>
 <label class="c"><input type="checkbox" id="c-run" checked>Engine was running</label>
 <fieldset style="margin-top:12px"><legend>Tick any light that is on</legend><p class="sub">ABS and T light up at a standstill and go out once you ride. That is normal.</p><div id="c-lights"></div></fieldset>
-<p id="c-err" role="alert"></p><div class="end"><button type="button" class="q" id="c-x">Cancel</button><button id="c-ok">Save and see advice</button></div></form></dialog>
+<p id="c-err" role="alert"></p><div id="c-fix" class="fix" hidden></div><div class="end"><button type="button" class="q" id="c-x">Cancel</button><button id="c-ok">Save and see advice</button></div></form></dialog>
 <dialog id="pt" aria-labelledby="pt-t"><h2 id="pt-t" tabindex="-1" autofocus></h2><div id="pt-in"></div><div class="end"><button type="button" class="q" data-x>Close</button></div></dialog>
 <dialog id="rst" aria-labelledby="rs-t"><h2 id="rs-t" tabindex="-1" autofocus>Reset all data?</h2><p id="rs-n" style="margin:10px 0"></p><p id="rs-a" style="margin-bottom:10px"></p><p class="sub">One safety copy stays on this phone. To bring everything back, tap Undo restore or reset under Reminders and backup. The next reset or restore replaces that copy, and uninstalling removes it.</p><label class="c" style="margin:14px 0"><input type="checkbox" id="rs-c">Yes, clear everything</label><div class="end"><button type="button" class="q" data-x>Cancel</button><button type="button" id="rs-ok" class="red" disabled>Reset</button></div></dialog>
 <dialog id="rd" aria-labelledby="rd-t"><h2 id="rd-t" tabindex="-1" autofocus>Before a long ride</h2><p class="sub" style="margin-bottom:12px">A memory aid, not an inspection. Your ticks stay until tomorrow.</p><label>How far, there and back (km)<input id="rd-km" type="number" inputmode="decimal" step="any" min="0"></label><div id="rd-due" role="status"></div><div id="rd-l"></div><div class="end"><button type="button" class="q" id="rd-0">Clear ticks</button><button type="button" data-x>Close</button></div></dialog>
 <dialog id="vw"><h2 id="v-t"></h2><div id="v-in" style="margin-top:12px"></div><div class="end"><button type="button" class="q" id="v-x">Close</button></div></dialog>
-<dialog id="dlg"><form id="f" novalidate><h2 id="ft"></h2><div id="ff"></div><p id="ferr" role="alert"></p><div class="end"><button type="button" class="q" id="fx">Cancel</button><button id="fs">Save</button></div></form></dialog>
+<dialog id="dlg"><form id="f" novalidate><h2 id="ft"></h2><div id="ff"></div><p id="ferr" role="alert"></p><div id="f-fix" class="fix" hidden></div><div class="end"><button type="button" class="q" id="fx">Cancel</button><button id="fs">Save</button></div></form></dialog>
 <script type="module">
 {
 const $=i=>document.getElementById(i),{icon,ZONES,STATE,zones,SVG,PINS,HIDDEN,COLORS,isColor,hex,hsl,repaint,streak,stickers,TIPS,PARTS,ART,art,thumb}=window.ui,esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -580,6 +589,7 @@ function zone(id){
   $('z-t').textContent=z.name;
   $('z-in').innerHTML=z.list.map(d=>`<li class="${d.s}"><div>${pn(d)}</div>${doneBtn(d)}${bar1(d)}${quick(d.it)?`<div class="row"><button class="t" data-a="service" data-id="${esc(d.it.id)}">Done on another day</button></div>`:''}<p class="src tip ${esc(d.it.src||'yours')}">${esc(every(d.it))} <b>${SRC[d.it.src]||SRC.yours}</b></p>${TIPS[d.it.id]?`<p class="tip">${esc(TIPS[d.it.id][1])}</p>`:''}</li>`).join('');
   if(HIDDEN[id]&&!(look.own&&look.files?.length))$('z-in').insertAdjacentHTML('beforeend','<li><p class="tip">This part is on the left side of the bike, out of view in the studio picture.</p></li>');
+  if(id==='tires')$('z-in').insertAdjacentHTML('beforeend','<li><button class="flatb" style="margin:0;grid-column:1/-1" data-a="flat">'+icon('tires')+'<span><b>Flat tire</b><span>What to do now, and log it</span></span>'+icon('go')+'</button></li>');
   $('zn').showModal();
 }
 // After a save: what happened, when it is next due, and any streak or sticker it earned.
@@ -665,7 +675,7 @@ function draw(){
   $('p-sub').textContent=[model()+(prof.year?' '+prof.year:''),prof.plate,prof.owner&&'Owner: '+prof.owner,(prof.bought||prof.dealer)&&'bought '+[prof.bought&&fd(prof.bought),prof.dealer&&'from '+prof.dealer].filter(Boolean).join(' ')].filter(Boolean).join(', ');
   $('p-big').innerHTML=[[N(o)+' km','on the odometer'],[N(logs.filter(l=>l.type==='service').length),'services logged'],[N(logs.filter(l=>l.type==='repair').length),'repairs logged'],[money(all),'spent in total']].map(([a,b])=>`<div><b class="n">${esc(a)}</b><span class="sub">${b}</span></div>`).join('');
   drawBook();{const n=logs.filter(work).length;$('hi-n').textContent=n?n+(n===1?' service or repair':' services and repairs')+' will be listed.':'No services or repairs are logged yet.';$('hi-ok').disabled=!n}
-  const A=window.shinroAdvise?.(ds,logs,k,journal);
+  const A=window.shinroAdvise?.(ds,logs,k,journal,window.FLAT.follow(logs,today()).map(f=>({...f,date:fd(f.date)})));
   if(A&&ready){
     $('a-h').textContent=A.head;$('a-s').textContent=A.chk?'Last panel check '+fd(A.chk.date)+'. Based on that, your log and the schedule.':'Based on your log and the schedule. A panel check adds warning lights and battery.';
     $('a-do').innerHTML=A.good.map(g=>`<li><b>${esc(g.text)}</b><p>${esc(g.why)}</p></li>`).join('')||(A.none.length===ds.length?'<li>Log when each service was last done, so this list can work.</li>':'<li>Nothing for now. Update the odometer once a week.</li>');
@@ -696,7 +706,7 @@ function widget(d){
   window.shinroWidget?.({name:prof.bname||'Shinro',odo:o?N(o)+' km':'No odometer yet',read:l?'Read '+fd(l.date):'',title:b?b.it.name:'Nothing due yet',at:b?[b.km!=null&&'at '+N(b.km)+' km',(b.by||b.it.dueDate)&&'by '+fd(b.by||b.it.dueDate)].filter(Boolean).join(' or '):'Log your last service',due:b?.by||b?.it.dueDate||'',state:b?b.s:'none'});
 }
 // ---- before a long ride: what falls due on the way, and a list to tick
-const RIDE=[['tires','Tires','Pressure measured cold, no cuts or nails'],['brakes','Brakes','Both levers feel firm'],['lights','Lights and horn','Headlight, brake light, turn signals'],['oil','Engine oil','Level between the marks on the dipstick'],['coolant','Coolant','Level between the two lines on the tank'],['fuel','Fuel','A full tank, or you know where to fill up'],['papers','License, OR and CR','Not expired, and with you'],['rain','Rain gear',''],['tools','Tire repair kit and pump',''],['phone','Charged phone and power bank',''],['tell','Someone knows your route','']];
+const RIDE=[['tires','Tires','Pressure measured cold, no cuts, nails or wire in the grooves'],['brakes','Brakes','Both levers feel firm'],['lights','Lights and horn','Headlight, brake light, turn signals'],['oil','Engine oil','Level between the marks on the dipstick'],['coolant','Coolant','Level between the two lines on the tank'],['fuel','Fuel','A full tank, or you know where to fill up'],['papers','License, OR and CR','Not expired, and with you'],['rain','Rain gear',''],['tools','Tire repair kit and pump',''],['phone','Charged phone and power bank',''],['tell','Someone knows your route','']];
 const ticks=()=>{try{const t=JSON.parse(localStorage.getItem('shinro-ride'));if(t?.day===today()&&t.bike===window.bikes.open)return t}catch{}return{day:today(),bike:window.bikes.open,on:[],km:''}};
 const keepT=t=>{try{localStorage.setItem('shinro-ride',JSON.stringify(t))}catch{}};
 function ride(){const t=ticks();$('rd-km').value=t.km;$('rd-l').innerHTML=RIDE.map(([k,n,d])=>`<label class="c"><input type="checkbox" data-r="${k}"${t.on.includes(k)?' checked':''}><span>${n}${d?`<small>${d}</small>`:''}</span></label>`).join('');rideDue();$('rd').showModal();$('rd').scrollTop=0}
@@ -740,7 +750,7 @@ let dirty=false,warned=false;
 const ABOUT=[[/make and model/i,'model'],[/name\.$/i,'bname'],[/odometer|reads/i,'km'],[/litres/i,'litres'],[/enter the cost/i,'cost'],[/resolved/i,'resolved'],[/date checked/i,'srcDate'],[/expiry/i,'dueDate'],[/date/i,'date'],[/repaired/i,'work'],[/noticed/i,'symptom'],[/cause/i,'cause'],[/name\.$/i,'name'],[/distance, a number/i,'ikm'],[/source/i,'srcNote']];
 function mark(t){const k=ABOUT.find(([x,k])=>x.test(t)&&$('f-'+k))?.[1],e=k&&$('f-'+k);if(!e)return;const d=e.closest('details');if(d)d.open=true;e.setAttribute('aria-invalid','true');e.setAttribute('aria-describedby','ferr');e.focus();e.scrollIntoView({block:'center'});e.addEventListener('input',()=>{e.removeAttribute('aria-invalid');$('ferr').textContent=''},{once:true})}
 function open(kind,v={},id=null){
-  cur={kind,id,had:!!v.book?.length,files:[...(v.files||[])]};$('ferr').textContent='';
+  cur={kind,id,had:!!v.book?.length,files:[...(v.files||[])]};$('ferr').textContent='';$('f-fix').hidden=true;drop=[];
   $('ft').textContent=id&&KIND[kind]?'Edit '+KIND[kind].toLowerCase():T[kind];
   $('fs').textContent=kind.startsWith('del')?'Delete':'Save';
   const field=k=>{
@@ -755,7 +765,7 @@ function open(kind,v={},id=null){
   const more=was&&L[1].flat().some(k=>Array.isArray(v[k])?v[k].length:v[k]!=null&&v[k]!==''&&v[k]!==false&&!(k==='severity'&&v[k]==='Low'));
   $('ff').innerHTML=row(L[0])+(L[1].length?`<details id="f-more"${more?' open':''}><summary>${icon('down')}${L[2]}</summary>${row(L[1])}</details>`:'')+(id&&(kind==='item'||KIND[kind])?`<button type="button" class="t del" data-a="${kind==='item'?'delitem':'del'}" data-id="${esc(id)}">Delete ${kind==='item'?'reminder':'entry'}</button>`:'');
   $('dlg').className=kind+' sheet';
-  if(kind==='odo'&&!id&&odo()){const o=Math.round(odo()),e=$('f-km');e.placeholder=o;e.closest('label').insertAdjacentHTML('afterend','<p class="sub" style="margin-bottom:8px">Last reading '+N(o)+' km. Type the new one, or add to it.</p><div class="step">'+[10,25,50,100].map(n=>`<button type="button" class="q" data-n="${n}">+${n}</button>`).join('')+'</div>');$('ff').querySelector('.step').onclick=x=>{const n=+x.target.dataset.n;if(n)e.value=(Number(e.value)||o)+n;dirty=true;window.buzz?.('tick')}}
+  if(kind==='odo'&&!id&&odo()){const o=Math.round(odo()),e=$('f-km');e.placeholder=o;e.closest('label').insertAdjacentHTML('afterend','<p class="sub" style="margin-bottom:8px">Last reading '+N(o)+' km. Type the new one, or add to it.</p><button type="button" class="t lk" id="f-bad">'+N(o)+' km is wrong, fix it</button><div class="step">'+[10,25,50,100].map(n=>`<button type="button" class="q" data-n="${n}">+${n}</button>`).join('')+'</div>');$('f-bad').onclick=()=>{const l=window.trips.kmLogs(logs).filter(l=>l.km===odo()).sort(byNew)[0];dirty=false;$('dlg').close();setTimeout(()=>open(l.type,l,l.id),30)};$('ff').querySelector('.step').onclick=x=>{const n=+x.target.dataset.n;if(n)e.value=(Number(e.value)||o)+n;dirty=true;window.buzz?.('tick')}}
   if(kind==='del'&&rec(id)?.files?.length)$('ff').innerHTML='<p style="margin-bottom:12px">Its photos and PDFs are deleted too.</p>';
   if(kind==='profile'&&!prof.other)$('f-model').closest('label').hidden=true;
   if(kind==='paper')$('f-rider').closest('label').hidden=window.bikes.list().length<2;
@@ -823,7 +833,27 @@ function view(l){
 let askedStep=null;
 const changed=(a,b)=>['km','months','first','firstMonths'].some(k=>(a[k]||null)!=(b[k]||null));
 const vals=()=>{const v={};for(const k of FORMS[cur.kind]||[]){if(k==='files'){v.files=[...cur.files];continue}if(k==='items'){v.items=[...document.querySelectorAll('[data-i]:checked')].map(e=>e.dataset.i);continue}if(k==='book'){const l=[...document.querySelectorAll('[data-bk]:checked')].map(e=>e.dataset.bk);if(l.length||cur.had)v.book=l;continue}const e=$('f-'+k);v[k]=e.type==='checkbox'?e.checked:e.type==='number'?(e.value===''?null:Number(e.value)):e.value.trim()}return v};
+// ---- a wrong odometer reading. The higher number blocks every later one, so the error itself offers the way out.
+let clash=null,drop=[];
+// Readings that hold nothing but the number go away. The rest of a check, or a quick service, stays without its number.
+const bare=l=>l.type==='odo'&&!l.trip&&!l.lights&&!l.looks&&!l.note,loose=l=>l.type==='odo'||(l.type==='service'&&!l.cost&&(l.note==='Weekly check'||l.items?.length&&l.items.every(i=>quick(items.find(x=>x.id===i)||{})))),is=l=>(l.type==='odo'?l.trip?'trip reading':'odometer reading':KIND[l.type].toLowerCase())+' of '+fd(l.date);
+async function dropBad(){
+  const l=drop;drop=[];for(const{id,...x}of l)await(bare(x)?db.doc('logs/'+id).delete():db.doc('logs/'+id).update({km:null,...(x.paired&&{paired:false})}));
+  return async()=>{for(const{id,...x}of l)await db.doc('logs/'+id).set(x)};
+}
+const without=()=>logs.filter(l=>!drop.some(d=>d.id===l.id));
+function offer(box,again){
+  const e=$(box),c=clash;clash=null;e.hidden=!c;if(!c)return;
+  const hard=c.list.filter(l=>!loose(l)),n=N(c.km,1),top=N(Math.max(...c.list.map(l=>l.km)),1);
+  e.innerHTML=(c.low&&!hard.length?`<button type="button" class="q" data-fx="all"><b>${esc(top)} km was wrong</b><span>Remove it and save ${esc(n)} km</span></button>`:'')
+    +(hard.length?hard:c.low?[]:c.list).slice(0,3).map(l=>`<button type="button" class="q" data-fx="${esc(l.id)}"><b>Fix the ${esc(is(l))}</b><span>It says ${esc(N(l.km,1))} km</span></button>`).join('');
+  e.onclick=x=>{const b=x.target.closest('[data-fx]');if(!b)return;e.hidden=true;if(b.dataset.fx==='all'){drop=c.list;return again()}
+    const l=rec(b.dataset.fx);for(const d of document.querySelectorAll('dialog[open]'))d.close();setTimeout(()=>open(l.type,l,l.id),30)};
+  setTimeout(()=>e.scrollIntoView({block:'nearest'}),30);
+}
+for(const b of['f-fix','c-fix','w-fix'])$(b).closest('dialog').addEventListener('input',()=>{$(b).hidden=true});
 function check(k,v){
+  clash=null;
   for(const n of ['km','litres','cost','price','ikm','months','kmDay','first','firstMonths'])if(v[n]!=null&&!(v[n]>=0))return'Use a number of zero or more.';
   if('date'in v){if(!v.date)return'Pick a date.';if(v.date>today())return'That date is in the future.'}
   if((k==='fuel'||(k==='odo'&&!(x=>x?.lights||x?.looks)(logs.find(l=>l.id===cur.id))))&&!v.km)return'Enter the odometer reading.';
@@ -839,9 +869,11 @@ function check(k,v){
   if(k==='item'){if(!v.name)return'Give it a name.';if(!v.ikm&&!v.months&&!items.find(i=>i.id===cur.id)?.renew)return'Set a distance, a number of months, or both.';if((v.src==='manual'||v.src==='dealer')&&!v.srcNote&&!items.find(i=>i.id===cur.id)?.renew)return'Write the source, such as the booklet page or the dealer\u2019s name. Without one, choose Owner-defined or Estimated.';if(v.srcDate>today())return'The date checked is in the future.'}
   if(v.km>999999)return'The odometer has six digits at most. Check the number.';
   if(v.km!=null&&v.date){
-    const o=logs.filter(l=>l.km!=null&&!l.est&&l.id!==cur.id),lo=Math.max(0,...o.filter(l=>l.date<v.date).map(l=>l.km)),hi=Math.min(Infinity,...o.filter(l=>l.date>v.date).map(l=>l.km));
-    if(v.km<lo)return'An earlier entry already reads '+N(lo)+' km. Check the number or the date.';
-    if(v.km>hi)return'A later entry reads only '+N(hi)+' km. Check the number or the date.';
+    const o=without().filter(l=>l.km!=null&&!l.est&&l.id!==cur.id),low=o.filter(l=>l.km>v.km&&(l.date<v.date||(k==='odo'&&!cur.id&&l.date===v.date))),high=o.filter(l=>l.date>v.date&&l.km<v.km);
+    const part=k==='odo'&&v.km%1?' Also, '+N(v.km,1)+' has a decimal, like Trip A or Trip B. The total (ODO) is never lower than a trip.':'';
+    if(low.length){clash={list:low,km:v.km,low:true};return'An earlier entry already reads '+N(Math.max(...low.map(l=>l.km)),1)+' km. Which number is wrong?'+part}
+    if(part&&!cur.id&&askedStep!==v.km&&!high.length){askedStep=v.km;return N(v.km,1)+' has a decimal, like Trip A or Trip B. Check the total on the ODO screen of your panel. If this is the total, save again.'}
+    if(high.length){clash={list:high,km:v.km};return'A later entry reads only '+N(Math.min(...high.map(l=>l.km)),1)+' km. Check the number or the date.'}
     // One digit too many would block every later reading, so a very large step is asked about once.
     const p=o.filter(l=>l.date<=v.date&&l.km<=v.km).sort((a,b)=>b.km-a.km)[0];
     if(p&&v.km-p.km>1000*(days(p.date,v.date)+1)&&askedStep!==v.km){askedStep=v.km;return N(v.km)+' km is '+N(v.km-p.km)+' km more than on '+fd(p.date)+'. If that is right, save again.'}
@@ -851,7 +883,7 @@ async function save(){
   const{kind:k,id}=cur,was=care();
   if(k==='del'){const p=coll(id)+id,{id:_,...old}=rec(id);if(p[0]==='j')delete old.type;await db.doc(p).delete();undo=()=>db.doc(p).set(old);return'Entry deleted.'}
   if(k==='delitem')return logs.some(l=>l.items?.includes(id))?db.doc('items/'+id).update({archived:true}):db.doc('items/'+id).delete();
-  const v=vals(),e=check(k,v);if(e)throw{user:e};
+  const v=vals(),e=check(k,v);if(e)throw{user:e,fix:true};
   if(k==='settings')return db.doc('settings/main').set({...set,currency:v.currency||'₱',kmDay:v.kmDay}).then(()=>'Settings saved.');
   if(k==='profile'){if(prof.fresh==null&&!v.fresh)delete v.fresh;if(!prof.other)delete v.model;return db.doc('settings/profile').set({...prof,...v}).then(()=>'Bike details saved.')}
   if(k==='bike'){window.bikes.add({name:v.bname,model:v.model,other:!v.adv});location.hash='#home';setTimeout(()=>scrollTo(0,0),90);return v.bname+' is added and open now.'}
@@ -870,19 +902,19 @@ async function save(){
   const old=logs.find(l=>l.id===id);
   if(v.items?.some(isAge))v.names={...old?.names,...Object.fromEntries(v.items.filter(isAge).map(i=>[i,ageName(i)]))};
   if(k==='journal'){const{id:_,type:__,...o}=journal.find(j=>j.id===id)||{},n=await(id?db.doc('journal/'+id).update(v):db.collection('journal').add({...v,at:Date.now()}));undo=()=>id?db.doc('journal/'+id).set(o):db.doc('journal/'+n.id).delete();return id?'Changes saved.'+fresh():praise(k,v,was)}
-  if(id&&old){const{id:_,...o}=old;undo=()=>db.doc('logs/'+id).set(o)}
-  if(id){await db.doc('logs/'+id).update(old?.est&&v.km!==old.km?{...v,est:false,low:false}:v);return'Changes saved.'+fresh()}
-  const now=Date.now(),tie=k==='odo'&&v.date===today()?window.trips.pairable(logs,now):[];
-  const n=await db.collection('logs').add({type:k,...v,at:now});
-  try{for(const l of tie)await db.doc('logs/'+l.id).update({km:v.km,paired:true})}catch(x){await db.doc('logs/'+n.id).delete().catch(()=>{});throw x} // half a save would be entered twice
-  undo=async()=>{await db.doc('logs/'+n.id).delete();for(const{id:i,...l}of tie)await db.doc('logs/'+i).set(l)};
-  return praise(k,v,was);
+  if(id){const back=await dropBad();if(old){const{id:_,...o}=old;undo=async()=>{await db.doc('logs/'+id).set(o);await back()}}
+    await db.doc('logs/'+id).update(old?.est&&v.km!==old.km?{...v,est:false,low:false}:v);return'Changes saved.'+fresh()}
+  const wrong=drop.length,back=await dropBad(),now=Date.now(),tie=k==='odo'&&v.date===today()?window.trips.pairable(logs,now):[];
+  const n=await db.collection('logs').add({type:k,...v,at:now}).catch(async x=>{await back().catch(()=>{});throw x});
+  try{for(const l of tie)await db.doc('logs/'+l.id).update({km:v.km,paired:true})}catch(x){await db.doc('logs/'+n.id).delete().catch(()=>{});await back().catch(()=>{});throw x} // half a save would be entered twice
+  undo=async()=>{await db.doc('logs/'+n.id).delete();for(const{id:i,...l}of tie)await db.doc('logs/'+i).set(l);await back()};
+  return wrong?'Corrected. The odometer is now '+N(v.km,1)+' km.':praise(k,v,was);
 }
 $('f').onsubmit=async e=>{
-  e.preventDefault();if(busy||!db)return;busy=true;undo=null;$('fs').disabled=true;$('ferr').textContent='';
+  e.preventDefault();if(busy||!db)return;busy=true;undo=null;$('fs').disabled=true;$('ferr').textContent='';$('f-fix').hidden=true;
   try{const t=await save();$('dlg').close();window.buzz?.('ok');if(t)setTimeout(()=>{good=t;$('msg').textContent=t},30)}
-  catch(x){if($('f-more')&&/date|future|mechanic/i.test(x?.user||''))$('f-more').open=true;$('ferr').textContent=x?.user||(x?.message==='locked'?'Not saved. This log needs the newer version of the app. Install that first.':'Not saved. Free some phone storage, then press Save again.');mark(x?.user||'');window.buzz?.('no')}
-  busy=false;$('fs').disabled=false;
+  catch(x){if($('f-more')&&/date|future|mechanic/i.test(x?.user||''))$('f-more').open=true;$('ferr').textContent=x?.user||(x?.message==='locked'?'Not saved. This log needs the newer version of the app. Install that first.':'Not saved. Free some phone storage, then press Save again.');mark(x?.user||'');if(x?.fix)offer('f-fix',()=>$('f').requestSubmit());window.buzz?.('no')}
+  drop=[];busy=false;$('fs').disabled=false;
 };
 $('undo').onclick=async()=>{const f=undo;undo=null;$('undo').hidden=true;if(f)try{await f();$('msg').textContent='Undone.'}catch{$('msg').textContent='That could not be undone. Edit the entry in the Log.'}};
 // A short check is saved at once, with Undo in the message instead of a form.
@@ -893,7 +925,7 @@ async function doneNow(id){
   busy=false;
 }
 // The weekly check: the odometer and a few looks. What is fine is logged; what is not goes to the journal in the rider's words.
-const LOOKS=[['tires','Tires','Pressure measured cold, no cuts or nails',['Checked, fine','Not right']],['brakes','Brakes','Both levers feel firm and stop evenly'],['lights','Lights and horn','Headlight, brake light, turn signals, horn'],['leaks','Leaks','No fresh oil or coolant under the bike'],['sound','Sound and feel','No new noise, shake or pull']];
+const LOOKS=[['tires','Tires','Pressure measured cold, no cuts, nails or wire in the grooves',['Checked, fine','Not right']],['brakes','Brakes','Both levers feel firm and stop evenly'],['lights','Lights and horn','Headlight, brake light, turn signals, horn'],['leaks','Leaks','No fresh oil or coolant under the bike'],['sound','Sound and feel','No new noise, shake or pull']];
 let wk={};
 function weekly(){
   if(!db||!got.logs)return;wk={};$('w-err').textContent='';$('w-km').value='';$('w-km').placeholder=odo()?'Last '+N(odo()):'';
@@ -905,25 +937,56 @@ $('wk').addEventListener('input',()=>{$('w-err').textContent=''});$('w-x').oncli
 $('w-ok').onclick=async()=>{
   if(busy)return;const looks=Object.fromEntries(Object.entries(wk).filter(x=>x[1])),v=$('w-km').value,km=v===''?null:Number(v),D0=today(),was=care();
   let bad=km!=null&&!(km>0)?'Use a number above zero.':km==null&&!Object.keys(looks).length?'Enter the odometer or answer one look first.':'';
-  if(!bad&&km!=null){cur={id:null};bad=check('odo',{date:D0,km})||'';cur=null}
-  if(bad){$('w-err').textContent=bad;$('w-err').scrollIntoView({block:'center'});window.buzz?.('no');return}
-  busy=true;undo=null;const made=[],now=Date.now(),tie=km!=null?window.trips.pairable(logs,now):[];
+  if(!bad&&km!=null){cur={id:null};bad=check('odo',{date:D0,km})||'';cur=null}$('w-fix').hidden=true;
+  if(bad){$('w-err').textContent=bad;$('w-err').scrollIntoView({block:'center'});offer('w-fix',()=>$('w-ok').click());drop=[];window.buzz?.('no');return}
+  busy=true;undo=null;let back=async()=>{};const made=[],now=Date.now(),tie=km!=null?window.trips.pairable(logs,now):[];
   try{
+    back=await dropBad();
     made.push('logs/'+(await db.collection('logs').add({type:'odo',date:D0,km,looks,at:now})).id);
     for(const l of tie)await db.doc('logs/'+l.id).update({km,paired:true});
-    if(looks.tires==='ok'&&items.some(i=>i.id==='tires'&&!i.archived))made.push('logs/'+(await db.collection('logs').add({type:'service',date:D0,km:km??(odo()||null),items:['tires'],parts:'',provider:'',cost:null,note:'Weekly check',files:[],at:now+1})).id);
-    for(const[k,n]of LOOKS)if(looks[k]==='bad')made.push('journal/'+(await db.collection('journal').add({date:D0,km:km??(odo()||null),symptom:$('w-'+k).value.trim()||n+': not right',obs:'From the weekly check, '+n.toLowerCase()+'.',severity:'Medium',status:'attention',cause:'',causeOk:false,resolution:'',resolved:'',files:[],at:now+2})).id);
-    undo=async()=>{for(const p of made)await db.doc(p).delete();for(const{id:i,...l}of tie)await db.doc('logs/'+i).set(l)};
+    if(looks.tires==='ok'&&items.some(i=>i.id==='tires'&&!i.archived))made.push('logs/'+(await db.collection('logs').add({type:'service',date:D0,km,items:['tires'],parts:'',provider:'',cost:null,note:'Weekly check',files:[],at:now+1})).id);
+    for(const[k,n]of LOOKS)if(looks[k]==='bad')made.push('journal/'+(await db.collection('journal').add({date:D0,km,symptom:$('w-'+k).value.trim()||n+': not right',obs:'From the weekly check, '+n.toLowerCase()+'.',severity:'Medium',status:'attention',cause:'',causeOk:false,resolution:'',resolved:'',files:[],at:now+2})).id);
+    undo=async()=>{for(const p of made)await db.doc(p).delete();for(const{id:i,...l}of tie)await db.doc('logs/'+i).set(l);await back()};
     const c=care(),n=Object.values(looks).filter(x=>x==='bad').length;
     const t='Weekly check saved.'+(n?' '+n+(n===1?' thing is':' things are')+' in your journal. Have '+(n===1?'it':'them')+' looked at.':'')+(!was.now&&c.now&&c.n>1?' '+c.n+' weeks in a row.':'')+fresh();
     $('wk').close();window.buzz?.('ok');if(location.hash&&location.hash!=='#home')location.hash='#home';setTimeout(()=>{lamp();good=t;$('msg').textContent=t},40);
-  }catch{for(const p of made)await db.doc(p).delete().catch(()=>{});$('w-err').textContent='Not saved. Free some phone storage, then try again.'}
+  }catch{for(const p of made)await db.doc(p).delete().catch(()=>{});await back().catch(()=>{});$('w-err').textContent='Not saved. Free some phone storage, then try again.'}
+  busy=false;
+};
+// Flat tire: steps for the roadside, a short log form, and how to prevent the next one.
+const FL=window.FLAT;let flTab='now',flCase='';
+function flTabs(){
+  chips('fl-n',[['now','What to do'],['log','Log it'],['pre','Prevent it']],flTab,'fn');$('fl-now').hidden=flTab!=='now';$('fl-log').hidden=flTab!=='log';$('fl-pre').hidden=flTab!=='pre';
+  const src='<p class="sub">Based on '+FL.SRCS.map(x=>out(x[1],x[0])).join(', ')+', and general advice. We could not open the ADV160 manual, so ask your Honda dealer about your tires.</p>';
+  if(flTab==='now')$('fl-now').innerHTML='<ol class="flo">'+FL.STEPS.map(([h,t])=>`<li><h3>${esc(h)}</h3><p>${esc(t)}</p></li>`).join('')+'<li><h3>What do you see?</h3><div class="flc">'+Object.entries(FL.CASES).map(([k,c])=>`<button type="button" data-fc="${k}" aria-pressed="${k===flCase}">${esc(c[0])}</button>`).join('')+'</div><div role="status">'+(flCase?'<ul>'+FL.CASES[flCase][1].map(t=>`<li>${esc(t)}</li>`).join('')+'</ul>':'')+'</div></li></ol><button type="button" class="flg" data-fn="log">Log this flat</button>'+src;
+  if(flTab==='pre')$('fl-pre').innerHTML='<ul>'+FL.PREVENT.map(([h,t])=>`<li style="display:block"><h3>${esc(h)}</h3><p>${esc(t)}</p></li>`).join('')+'</ul><button type="button" class="flg" data-a="tgear">See tire gear to buy</button>'+src;
+}
+function flat(){
+  if(!db||!got.logs)return;flTab='now';flCase='';$('fl-log').reset();$('fl-e').textContent='';$('fl-d').value=$('fl-d').max=today();$('fl').warned=false;
+  $('fl-x').innerHTML=Object.entries(FL.FIX).map(([k,v])=>`<label class="c"><input type="radio" name="fl-f" value="${k}">${esc(v[0])}</label>`).join('');
+  flTabs();$('fl').showModal();$('fl').scrollTop=0;
+}
+$('fl').addEventListener('click',e=>{const c=e.target.closest('[data-fc]'),n=e.target.closest('[data-fn]');if(c){flCase=c.dataset.fc;flTabs();$('fl-now').querySelector('[role=status]').scrollIntoView({block:'nearest'})}else if(n){flTab=n.dataset.fn;flTabs();$('fl').scrollTop=0}});
+$('fl-log').addEventListener('input',()=>{$('fl-e').textContent=''});
+$('fl-log').onsubmit=async e=>{
+  e.preventDefault();if(busy)return;const on=n=>$('fl-log').querySelector(`[name=${n}]:checked`)?.value,tire=on('fl-w'),fix=on('fl-f'),date=$('fl-d').value,c=$('fl-c').value,cost=c===''?null:Number(c);
+  const bad=!tire?'Choose the front or rear tire.':!fix?'Choose how it was fixed.':!date||date>today()?'Check the date.':cost!=null&&!(cost>=0)?'Check the cost.':'';
+  if(bad){$('fl-e').textContent=bad;window.buzz?.('no');return}
+  busy=true;undo=null;let add=null;const was=[];
+  try{
+    const r=FL.record({tire,fix,date,cost,cause:$('fl-o').value.trim(),shop:$('fl-s').value.trim()},Date.now());add=r.coll+'/'+(await db.collection(r.coll).add(r.doc)).id;
+    // A fix closes the open entry for the same tire.
+    if(r.coll==='logs')for(const{id:i,type:_,...j}of journal)if(j.flat?.tire===tire&&!j.resolved&&j.date<=date){was.push([i,j]);await db.doc('journal/'+i).update({resolved:date,status:'monitoring',resolution:r.doc.work})}
+    undo=async()=>{await db.doc(add).delete();for(const[i,j]of was)await db.doc('journal/'+i).set(j)};
+    const t=fix==='none'?'Flat saved. It stays on Home until you log the fix.':FL.FIX[fix][2]?'Flat saved. Home reminds you to have the tire checked inside.':FL.NAME[tire]+(fix==='new'?' replaced.':' repair saved.')+' Check its pressure before each ride this week.';
+    $('fl').close();window.buzz?.('ok');setTimeout(()=>{good=t;$('msg').textContent=t},40);
+  }catch{if(add)await db.doc(add).delete().catch(()=>{});for(const[i,j]of was)await db.doc('journal/'+i).set(j).catch(()=>{});$('fl-e').textContent='Not saved. Free some phone storage, then try again.'}
   busy=false;
 };
 $('fx').onclick=()=>$('dlg').close();
 $('ff').addEventListener('input',()=>dirty=true);
 // Leaving by a swipe or the back button warns once when something was typed.
-function leave(d){if(d.id==='wk'&&!d.warned&&($('w-km').value!==''||Object.values(wk).some(Boolean))){d.warned=true;$('w-err').textContent='Not saved yet. Do that again to leave without saving.';return false}if(d.id==='dlg'&&dirty&&!warned&&/^(odo|fuel|service|repair|expense|journal|item|paper|bike)$/.test(cur?.kind)){warned=true;$('ferr').textContent='Not saved yet. Do that again to leave without saving.';return false}d.close();return true}
+function leave(d){if(d.id==='wk'&&!d.warned&&($('w-km').value!==''||Object.values(wk).some(Boolean))){d.warned=true;$('w-err').textContent='Not saved yet. Do that again to leave without saving.';return false}if(d.id==='dlg'&&dirty&&!warned&&/^(odo|fuel|service|repair|expense|journal|item|paper|bike)$/.test(cur?.kind)){warned=true;$('ferr').textContent='Not saved yet. Do that again to leave without saving.';return false}if(d.id==='fl'&&!d.warned&&(['fl-c','fl-o','fl-s'].some(i=>$(i).value!=='')||$('fl-log').querySelector(':checked'))){d.warned=true;flTab='log';flTabs();$('fl-e').textContent='Not saved yet. Do that again to leave without saving.';return false}d.close();return true}
 window.shinroLeave=leave;
 for(const d of document.querySelectorAll('#dlg,#add,#zn,#vw,#wk,#rd')){
   d.classList.add('sheet');let y0=null,x0=0,dy=0;
@@ -960,6 +1023,8 @@ document.addEventListener('click',e=>{
   if(a==='booked')return open('service',{date:today(),km:o,items:[],book:[id],provider:prof.dealer||''});
   if(a==='week')return weekly();
   if(a==='ride')return ride();
+  if(a==='flat')return flat();
+  if(a==='tgear'){$('fl').close();gTab='tools';drawGear();location.hash='#profile-gear';setTimeout(()=>{center('g-t');$('g-sealant')?.scrollIntoView({block:'center'})},60);return}
   if(a==='use'){if(id!==window.bikes.open)window.bikes.use(id);location.hash='#home';return}
   if(a==='drop'){const x=window.bikes.list().find(x=>x.id===id);if(!x||!confirm('Remove '+x.bname+' and everything logged for it?\n\nTo bring it back, use Undo restore or reset under Reminders and backup, before the next restore or reset.'))return;
     try{window.bikes.drop(id);$('msg').textContent=x.bname+' is removed.'}catch{$('msg').textContent='Not removed, because there is no room for the safety copy. Free some phone storage, then try again.'}return}
@@ -979,7 +1044,7 @@ document.addEventListener('click',e=>{
 });
 $('more').onclick=()=>{showAll=!showAll;draw()};
 $('fab').onclick=()=>$('add').showModal();$('k-b').onclick=()=>weekly();
-for(const i of['add','zn','vw','pt','rst','rd'])$(i).addEventListener('click',e=>{if(e.target===$(i))$(i).close()});
+for(const i of['add','zn','vw','pt','rst','rd','fl'])$(i).addEventListener('click',e=>{if(e.target===$(i))$(i).close()});
 // The message floats over the page, then fades. Its text stays for screen readers and tests.
 let gone=0;const hide=()=>$('toast').classList.add('off');
 new MutationObserver(()=>{const t=$('msg').textContent;clearTimeout(gone);const y=!!t&&t===good;$('toast').classList.toggle('off',!t);$('toast').classList.toggle('yes',y);$('undo').hidden=!y||!undo;if(t)gone=setTimeout(hide,Math.max(y&&undo?7000:4500,t.length*75))}).observe($('msg'),{childList:true,characterData:true,subtree:true});
@@ -988,6 +1053,7 @@ const SUB=['account','bikes','history','booklet','look','stickers','gear','ridin
 function route(){const from=tab,h=location.hash.slice(1),v=SUB.find(x=>'profile-'+x===h)||['log','costs','schedule','profile'].find(x=>x===h)||'home',nav=SUB.includes(v)?'profile':v;if(from==='profile')deep=SUB.includes(v)?scrollY:0;for(const s of document.querySelectorAll('section'))s.hidden=s.id!=='v-'+v;for(const a of document.querySelectorAll('nav a'))a.hash==='#'+nav?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');document.body.dataset.v=tab=v;$('fab').hidden=nav==='profile';if(v==='log'&&got.logs)draw();else $('logs').innerHTML='';window.onShinroTab?.(intro.hidden?v:'intro');if(!/^(Your log|The conn|Saving)/.test($('msg').textContent))$('msg').textContent='';scrollTo(0,v==='profile'&&SUB.includes(from)?deep:0)}
 addEventListener('hashchange',route);
 let askedReset=null;
+for(const i of['p-cam','p-pick'])$(i).onclick=()=>window.photoWarm?.(); // the reader loads while the photo is taken
 for(const i of['p-cam','p-pick'])$(i).onchange=e=>{
   const f=e.target.files[0];e.target.value='';if(!f)return;$('add').close();const was=care();
   if(!db||!got.logs){$('msg').textContent='Your log is still loading. Try again in a moment.';return}
@@ -999,7 +1065,7 @@ for(const i of['p-cam','p-pick'])$(i).onchange=e=>{
     const now=Date.now(),d={date:today(),km:null};let note='';
     const total=v.dist==null?null:v.kind==='odo'?v.dist:v.total;
     if(v.dist!=null&&v.kind!=='odo')d.trip={kind:v.kind,val:v.dist};
-    if(total!=null){d.km=total;cur={id:null};const bad=check('odo',d);cur=null;if(bad)return bad}
+    if(total!=null){d.km=total;cur={id:null};const bad=check('odo',d);cur=null;if(bad){offer('c-fix',()=>$('c-form').requestSubmit());drop=[];return bad}}
     else if(d.trip){
       const T='Trip '+v.kind.toUpperCase(),e=window.trips.fromTrip(logs,v.kind,v.dist,now);
       if(e.how==='none')note=T+' is saved, but there is no total to count from yet. Enter the ODO reading within 10 minutes, or add it next time you photograph '+T+'.';
@@ -1010,10 +1076,12 @@ for(const i of['p-cam','p-pick'])$(i).onchange=e=>{
       }
     }
     askedReset=null;
+    let back=async()=>{};
     try{
+      back=await dropBad();
       await db.collection('logs').add({type:'odo',...d,avg:v.avg,volts:v.volts,...(v.bars!=null&&{bars:v.bars}),running:v.running,lights:v.lights,at:now});
       if(v.kind==='odo'&&total!=null)for(const l of window.trips.pairable(logs,now))await db.doc('logs/'+l.id).update({km:total,paired:true});
-    }catch{return'Not saved. Try again.'}
+    }catch{await back().catch(()=>{});return'Not saved. Try again.'}
     {const c=care();note=(note||'Panel check saved.')+(!was.now&&c.now&&c.n>1?' '+c.n+' weeks in a row.':'')+fresh()}setTimeout(()=>{$('msg').textContent=note},50);
     if(location.hash&&location.hash!=='#home')location.hash='#home';$('a-h').scrollIntoView();
   }});

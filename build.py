@@ -20,6 +20,7 @@ r('initial-scale=1"','initial-scale=1,viewport-fit=cover"')
 r('<style>\n','<style>\n'+css+'@supports not (color:light-dark(#fff,#000)){:root{--bg:#e9edef!important;--card:#fff!important;--ink:#1c2125!important;--mute:#566168!important;--line:#d3dadd!important;--soft:#e1e7ea!important;--acc:#7d5200!important;--red:#c2202a!important;--ok:#157347!important;--soon:#8a5a00!important}}\n')
 r('</style>','''body{--top:var(--safe-area-inset-top,env(safe-area-inset-top,0px));--bot:var(--safe-area-inset-bottom,env(safe-area-inset-bottom,0px))}
 nav{padding-bottom:max(4px,var(--bot))}
+body:not([data-v=home])::before{content:"";position:fixed;inset:0 0 auto;height:var(--top);background:var(--bg);z-index:4}
 main{padding-top:calc(20px + var(--top));padding-bottom:calc(150px + var(--bot))}[data-v=home] main{padding-top:20px}.bay{padding-top:calc(12px + var(--top))}
 #fab{bottom:calc(78px + var(--bot))}#toast{bottom:calc(148px + var(--bot))}.end{padding-bottom:max(20px,var(--bot))}
 body{-webkit-tap-highlight-color:transparent}button{user-select:none}

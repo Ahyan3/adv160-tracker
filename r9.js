@@ -1,6 +1,6 @@
 // The 1.3 flows: map, zone sheet, quick add, feedback, streak, stickers.
 const{run,A,ago}=require('./h.js');
-run(8137,{logs:{t:{type:'service',date:ago(40),km:300,items:['tires'],note:'',at:1},o:{type:'odo',date:ago(8),km:660,at:2}}},async p=>{
+run(8137,{logs:{t:{type:'service',date:ago(40),km:300,items:['tires'],note:'',at:1},o:{type:'odo',date:ago(7),km:660,at:2}}},async p=>{
  const cls=z=>p.getAttribute(`#map [data-z=${z}]`,'class'),msg=()=>p.innerText('#msg'),zb=z=>p.getAttribute(`#zs [data-z=${z}]`,'aria-label');
  A.match(await cls('tires'),/over/);A.match(await cls('cooling'),/none/);A.equal(await zb('tires'),'Tires, overdue');A.equal(await zb('cooling'),'Cooling, not logged');p.ok('bike map shows each part');
  A.match(await p.innerText('#setup'),/day you bought it/);A.match(await p.innerText('#k-t'),/1 week in a row/);A.match(await p.innerText('#k-s'),/keep it going/);
