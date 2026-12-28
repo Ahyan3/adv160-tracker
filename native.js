@@ -1,4 +1,5 @@
 // Phone side of the app: on-device storage, reminders, backup, back button.
+import * as FLAT from './flat.js';
 import {Capacitor,SystemBars,registerPlugin} from '@capacitor/core';
 import {LocalNotifications as LN} from '@capacitor/local-notifications';
 import {Filesystem,Directory} from '@capacitor/filesystem';
@@ -29,7 +30,7 @@ import * as B from './bikes.js';
 import {forecast} from './forecast.js';
 import {historyPdf} from './pdf.js';
 import './check.js';
-window.trips=trips;window.fuel=fuel;window.fuelSolve=solve;window.GEAR=GEAR;window.LEARN={TABS,ITEMS,SEEN,TOPICS,RCHECKED};window.BOOK={booklet,nameOf};
+window.trips=trips;window.fuel=fuel;window.fuelSolve=solve;window.GEAR=GEAR;window.LEARN={TABS,ITEMS,SEEN,TOPICS,RCHECKED};window.FLAT=FLAT;window.BOOK={booklet,nameOf};
 window.forecast=forecast;window.shinroAdvise=advise;window.ui={LOGO,icon,ride,...bike,streak,stickers,TIPS,PARTS,ART,art,thumb};
 const Viewer=registerPlugin('Viewer'),DRAFT='shinro-draft';
 const root=document.documentElement;try{const t=localStorage.getItem('shinro-theme');if(t==='light'||t==='dark')root.dataset.theme=t}catch{}

@@ -72,9 +72,9 @@ export function ride(el,{calm,changed}){
     changed?.({turned:t,still:still||calm(),yaw:S.yaw,zoom:S.zoom});
   }
   function frame(now){
-    raf=0;const go=moving()&&seen&&!document.hidden&&!document.querySelector('dialog[open]'),dt=Math.min(.1,(now-last)/1000);
+    raf=0;const box=document.querySelector('dialog[open]'),go=moving()&&seen&&!document.hidden&&!box,dt=Math.min(.1,(now-last)/1000);
     if(go&&now-last<30){raf=requestAnimationFrame(frame);return} // about 30 pictures a second is enough and saves battery
-    last=now;speed+=((go?1:0)-speed)*Math.min(1,dt*2.2);if(!go&&(speed<.02||!seen||document.hidden))speed=0;
+    last=now;speed+=((go?1:0)-speed)*Math.min(1,dt*2.2);if(!go&&(speed<.02||!seen||document.hidden||box))speed=0;
     spin=(spin+dt*speed*5.2)%(Math.PI*2*112*102);clock+=dt*speed;el.classList.toggle('going',go&&speed>.1);
     if(G&&!own())G.draw(S,spin,(Math.sin(clock*7)*.9+Math.sin(clock*11.3)*.6)*speed);
     if(go||speed>0)raf=requestAnimationFrame(frame);

@@ -71,7 +71,7 @@ export const TOPICS=[
     ['Tire pressure','Set the pressure your manual gives for a passenger, while the tires are cold.','Guess the pressure.'],
   ]},
   {id:'sos',name:'Emergencies',icon:'service',src:[NZ,MSF],list:[
-    ['A tire goes flat','Hold the grips firmly, go straight and close the throttle slowly. When you are slow, steer to the side and stop.','Brake hard, or turn suddenly.'],
+    ['A tire goes flat','Hold the grips firmly, go straight and close the throttle slowly. When you are slow, steer to the side and stop. The next steps are under the plus button, Flat tire.','Brake hard, or turn suddenly.'],
     ['The handlebar shakes','Hold firmly, close the throttle slowly and let it settle. Then stop and check the tires and the load.','Fight the shake, speed up or brake.'],
     ['The throttle sticks','Use the engine stop switch, brake with both brakes and get off the road.','Keep riding to see if it frees itself.'],
     ['A brake fails','Squeeze it quickly several times, use the other brake and close the throttle. Use your horn.','Ride home with it. Have the bike collected.'],
