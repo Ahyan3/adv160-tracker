@@ -2,7 +2,7 @@
 import{PGlite}from'@electric-sql/pglite';import fs from'fs';import http from'http';import{randomUUID as uid}from'crypto';
 export async function mock(port){
   const db=new PGlite();await db.exec(`create role anon;create role authenticated;create schema auth;create table auth.users(id uuid primary key);create function auth.uid() returns uuid language sql stable as $$select nullif(current_setting('request.uid',true),'')::uuid$$;grant usage on schema auth,public to authenticated,anon`);await db.exec(fs.readFileSync(new URL('./cloud/schema.sql',import.meta.url),'utf8'));
-  const M={users:{},files:{},mail:[],down:false,log:[]},toks={},ref={},codes={};let lock=Promise.resolve();
+  const M={users:{},files:{},mail:[],down:false,auto:false,log:[]},toks={},ref={},codes={};let lock=Promise.resolve();
   M.sql=(u,s,a)=>lock=lock.catch(()=>{}).then(async()=>{await db.exec(`set role ${u?'authenticated':'anon'};select set_config('request.uid','${u||''}',false)`);try{return(await db.query(s,a)).rows}finally{await db.exec('reset role')}});
   const J=x=>Buffer.from(JSON.stringify(x)).toString('base64url'),pub=u=>({id:u.id,aud:'authenticated',role:'authenticated',email:u.email,identities:[{id:u.id}],app_metadata:{},user_metadata:{},created_at:'2026-01-01T00:00:00Z'});
   const sess=u=>{const t=J({alg:'HS256',typ:'JWT'})+'.'+J({sub:u.id,exp:Math.floor(Date.now()/1000)+3600,n:uid()})+'.c2ln',r=uid();toks[t]=u.id;ref[r]=u;return{access_token:t,refresh_token:r,token_type:'bearer',expires_in:3600,expires_at:Math.floor(Date.now()/1000)+3600,user:pub(u)}};
@@ -13,8 +13,8 @@ export async function mock(port){
     if(q.method==='OPTIONS')return out(204);if(M.down)return q.socket.destroy();M.log.push(q.method+' '+p);
     try{
       const js=()=>JSON.parse(raw.toString()||'{}'),me=toks[(q.headers.authorization||'').slice(7)],by=e=>Object.values(M.users).find(u=>u.email===e?.toLowerCase());
-      if(p==='/auth/v1/signup'){const d=js(),o=by(d.email);if(o?.ok)return out(200,{...pub(o),identities:[]});const u={id:uid(),email:d.email.toLowerCase(),pw:d.password,ok:false};M.users[u.id]=u;await db.query('insert into auth.users values($1)',[u.id]);send(u,'confirm',g.get('redirect_to'));return out(200,pub(u))}
-      if(p==='/auth/v1/recover'){const u=by(js().email);if(u)send(u,'reset',g.get('redirect_to'));return out(200,{})}
+      if(p==='/auth/v1/signup'){const d=js(),o=by(d.email);if(o?.ok)return M.auto?no(422,'user_already_exists'):out(200,{...pub(o),identities:[]});const u={id:uid(),email:d.email.toLowerCase(),pw:d.password,ok:M.auto};M.users[u.id]=u;await db.query('insert into auth.users values($1)',[u.id]);if(M.auto)return out(200,sess(u));send(u,'confirm',g.get('redirect_to'));return out(200,pub(u))}
+      if(p==='/auth/v1/recover'){const u=by(js().email);if(M.auto)return no(400,'email_address_not_authorized');if(u)send(u,'reset',g.get('redirect_to'));return out(200,{})}
       if(p==='/auth/v1/token'){const d=js(),t=g.get('grant_type');
         if(t==='password'){const u=by(d.email);if(!u||u.pw!==d.password)return no(400,'invalid_credentials');if(!u.ok)return no(400,'email_not_confirmed');return out(200,sess(u))}
         if(t==='pkce'){const u=codes[d.auth_code];if(!u||!d.code_verifier)return no(404,'flow_state_not_found');delete codes[d.auth_code];u.ok=true;return out(200,sess(u))}

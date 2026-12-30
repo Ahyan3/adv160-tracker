@@ -18,7 +18,7 @@ import java.util.Locale;
 public class NextWidget extends AppWidgetProvider {
 
     static final String STORE = "shinro_widget";
-    static final String[] KEYS = { "name", "odo", "read", "title", "at", "due", "state" };
+    static final String[] KEYS = { "name", "odo", "read", "title", "at", "due", "state", "l_next", "l_soon", "l_over", "l_open" };
 
     @Override
     public void onUpdate(Context c, AppWidgetManager m, int[] ids) {
@@ -47,6 +47,12 @@ public class NextWidget extends AppWidgetProvider {
         return PendingIntent.getActivity(c, code, i, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
     }
 
+    /** The label in the language the app was last opened in, or the English one. */
+    private static String word(Context c, SharedPreferences p, String key, int english) {
+        String s = p.getString(key, "");
+        return s.isEmpty() ? c.getString(english) : s;
+    }
+
     private static RemoteViews draw(Context c) {
         SharedPreferences p = c.getSharedPreferences(STORE, 0);
         RemoteViews v = new RemoteViews(c.getPackageName(), R.layout.widget_next);
@@ -60,9 +66,9 @@ public class NextWidget extends AppWidgetProvider {
         v.setTextViewText(R.id.w_odo, p.getString("odo", ""));
         v.setTextViewText(R.id.w_read, p.getString("read", ""));
         v.setViewVisibility(R.id.w_read, p.getString("read", "").isEmpty() ? View.GONE : View.VISIBLE);
-        v.setTextViewText(R.id.w_state, c.getString("over".equals(s) ? R.string.w_over : "soon".equals(s) ? R.string.w_soon : R.string.w_next));
+        v.setTextViewText(R.id.w_state, "over".equals(s) ? word(c, p, "l_over", R.string.w_over) : "soon".equals(s) ? word(c, p, "l_soon", R.string.w_soon) : word(c, p, "l_next", R.string.w_next));
         v.setTextColor(R.id.w_state, "over".equals(s) ? 0xFFFF9C93 : "soon".equals(s) ? 0xFFF5B81C : 0xFF8FD0B0);
-        v.setTextViewText(R.id.w_title, empty ? c.getString(R.string.w_open) : p.getString("title", ""));
+        v.setTextViewText(R.id.w_title, empty ? word(c, p, "l_open", R.string.w_open) : p.getString("title", ""));
         v.setTextViewText(R.id.w_at, p.getString("at", ""));
         v.setOnClickPendingIntent(R.id.w_root, to(c, null, 1));
         v.setOnClickPendingIntent(R.id.w_add, to(c, "shinro://add/odo", 2));

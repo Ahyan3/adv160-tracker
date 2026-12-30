@@ -1,0 +1,15 @@
+// 3.4: sign up without an email check, for anyone.
+const{run,A,ago,wrap}=require('./h.js'),P=8192;
+run(8166,{logs:{o:{type:'odo',date:ago(8),km:660,at:2}}},async p=>{
+ const{mock}=await import('./mock.mjs'),M=await mock(P);M.auto=true;try{
+ const sh=async n=>process.env.SHOT&&p.screenshot({path:process.env.SHOT+n+'.png'}),cfg=q=>q.addInitScript(u=>{window.shinroCloud={url:u,key:'test'}},'http://localhost:'+P),page=(q,h)=>q.evaluate(x=>{location.hash=x},'#'+h).then(()=>q.waitForTimeout(60)),T=q=>q.innerText('#ac-t'),E=q=>q.innerText('#ac-e'),til=(q,f)=>q.waitForFunction(f,null,{timeout:8000}),synced=q=>til(q,()=>/Everything is saved online/.test(document.querySelector('#ac-s')?.textContent||''));
+ await cfg(p);await p.open();await page(p,'profile-account');await p.click('[data-m=up]');A.match(await p.innerText('#ac'),/cannot be recovered by email/);await sh('signup');
+ await p.fill('#ac-m','one@example.com');await p.fill('#ac-p','goldrider1');await p.click('#ac-go');A.match(await E(p),/Tick that you have saved/);A.equal(M.log.length,0);await p.check('#ac-k');await p.click('#ac-go');await synced(p);A.equal(await T(p),'Your account');A.equal(M.mail.length,0);p.ok('sign up works at once, with no email');
+ const q=await(await p.context().browser().newContext({viewport:{width:390,height:844},reducedMotion:'reduce'})).newPage();q.setDefaultTimeout(8000);q.on('dialog',d=>d.accept());wrap(q);await cfg(q);await q.goto('http://localhost:8166/');await q.waitForTimeout(400);await page(q,'profile-account');
+ await q.click('[data-m=up]');await q.fill('#ac-m','one@example.com');await q.fill('#ac-p','otherpass1');await q.check('#ac-k');await q.click('#ac-go');await til(q,()=>/already has an account/.test(document.querySelector('#ac-e').textContent));p.ok('an email that is taken cannot be taken over');
+ await q.fill('#ac-m','two@example.com');await q.click('#ac-go');await synced(q);A.equal(await T(q),'Your account');const D=await q.evaluate(()=>JSON.parse(localStorage['shinro-v2']));A.equal(Object.keys(D.logs).length,0);const u=Object.values(M.users);A.equal(u.length,2);for(const x of u)A((await M.sql(x.id,'select distinct user_id from docs')).every(r=>r.user_id===x.id));p.ok('a second person has an own, separate log');
+ await q.click('[data-m=out]');await q.waitForTimeout(400);await q.click('[data-m=forgot]');A.match(await q.innerText('#ac'),/only for addresses/);await q.click('#ac-go');await til(q,()=>/cannot be reset/.test(document.querySelector('#ac-e').textContent));p.ok('Forgot password says plainly when it cannot work');
+ await q.click('[data-m=in]');await q.fill('#ac-p','otherpass1');await q.click('#ac-go');await synced(q);
+ for(const w of[320,390]){await p.setViewportSize({width:w,height:800});await p.click('[data-m=out]').catch(()=>{});await p.waitForTimeout(300);await p.click('[data-m=up]').catch(()=>{});await p.locator('#ac details summary').click().catch(()=>{});A(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));await sh('signup-'+w)}
+ }finally{M.srv.closeAllConnections();M.srv.close()}
+},'ROUND 30');

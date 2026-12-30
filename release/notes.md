@@ -1,3 +1,3 @@
-- Search in the Log: find an entry by part, shop, note, date, km or cost
-- Choose your reminder time, under Profile, Reminders and backup
-- The panel reader now knows the odometer (TOTAL) screen, misses fewer Trip B numbers, and no longer takes RANGE for the odometer
+- Filipino: the whole app can be shown in Filipino, under Profile, Language. What you typed stays as it is
+- Sign up without a confirmation email, for anyone
+- Sign-up now says that a password cannot be recovered yet, and who can see what is saved online

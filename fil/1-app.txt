@@ -1,0 +1,900 @@
+Home|Home
+Schedule|Iskedyul
+Costs|Gastos
+Log|Log
+Profile|Profile
+Open your profile|Buksan ang profile mo
+Switch bike|Palitan ang motor
+Update odometer|I-update ang odometer
+Condition|Kondisyon
+Loading your log|Binubuksan ang log mo
+km/L measured|km/L na nasukat
+km per day|km bawat araw
+spent this month|nagastos ngayong buwan
+Coming up|Mga susunod
+Whichever comes first, distance or date.|Kung alin ang mauna, layo o petsa.
+Care streak|Sunod-sunod na alaga
+Do a weekly check|Gawin ang lingguhang check
+Before a long ride|Bago ang mahabang biyahe
+Riding advice|Payo sa pagmamaneho
+How to ride well|Paano magmaneho nang maayos
+Best to do|Mabuting gawin
+Bad to do|Huwag gawin
+Search the log|Maghanap sa log
+Part, shop, note or km|Piyesa, shop, note o km
+Last six months|Nakaraang anim na buwan
+Where it went|Saan napunta
+Next six months|Susunod na anim na buwan
+Estimated from prices you paid before.|Tantiya mula sa mga presyong binayaran mo na.
+Fuel|Gas
+Measured from one full tank to the next.|Sinusukat mula sa isang full tank hanggang sa susunod.
+The dashboard figure is the bike's own estimate, so it is kept separate.|Tantiya lang ng motor ang numero sa dashboard, kaya hiwalay ito.
+Tap an item to see what it looks like, or to correct its interval.|I-tap ang isang item para makita ang hitsura nito, o para itama ang pagitan.
+Estimated ones are common practice, not Honda's, so check them against your service booklet.|Karaniwang gawi lang ang mga may tatak na Tantiya, hindi galing sa Honda, kaya ikumpara sa service booklet mo.
+Add reminder|Magdagdag ng paalala
+Add document|Magdagdag ng dokumento
+Tires and battery|Gulong at baterya
+Their age and distance.|Ang edad at itinakbo nila.
+The app does not say when to replace them.|Hindi sinasabi ng app kung kailan sila papalitan.
+Ask your shop to check them.|Ipatingin sa shop mo.
+Your bike|Motor mo
+Edit bike details|I-edit ang detalye ng motor
+Account|Account
+Bikes|Mga motor
+Service history PDF|PDF ng service history
+One file for a mechanic or a buyer|Isang file para sa mekaniko o bibili
+Service booklet|Service booklet
+Photos and color|Mga litrato at kulay
+Stickers|Stickers
+Gear to buy|Mga gamit na bibilhin
+Reminders and backup|Mga paalala at backup
+Alerts, backup, currency|Alerts, backup, currency
+App updates|Mga update ng app
+Why this app exists|Bakit may ganitong app
+The story of Shinro|Ang kuwento ni Shinro
+Log in|Mag-log in
+From the owner's manual printed by Honda Philippines, 32K0WA200.|Galing sa owner's manual na inilimbag ng Honda Philippines, 32K0WA200.
+Keep the paper one too.|Itago rin ang papel na booklet.
+The dealer signs it.|Doon pumipirma ang dealer.
+Free service coupons|Mga coupon ng libreng service
+Each one has a window.|May takdang panahon ang bawat isa.
+The dealer must have sent in your warranty card, or the coupon is not valid.|Dapat naipadala na ng dealer ang warranty card mo, kung hindi ay hindi valid ang coupon.
+You may still pay for the oil.|Maaaring bayaran mo pa rin ang langis.
+Checkups|Mga checkup
+Whichever comes first, the distance or the months since you bought it.|Kung alin ang mauna, ang layo o ang mga buwan mula nang bilhin mo.
+Repairs|Mga repair
+Services other than the checkups above.|Mga service na wala sa mga checkup sa itaas.
+Log repair|I-log ang repair
+Honda Philippines manuals online|Mga manual ng Honda Philippines online
+Each bike has its own log, schedule, costs and photos.|May sariling log, iskedyul, gastos at litrato ang bawat motor.
+Reminders come for all of them.|May paalala para sa lahat ng motor.
+Add a bike|Magdagdag ng motor
+Lists every service and repair in your log, newest first.|Nakalista ang bawat service at repair sa log mo, pinakabago muna.
+Photos are not included.|Hindi kasama ang mga litrato. Nasa English ang PDF.
+Open problems from the journal|Mga hindi pa naaayos sa journal
+Owner, plate, frame and engine numbers|May-ari, plaka, frame number at engine number
+Make the PDF|Gawin ang PDF
+Studio picture|Larawan sa studio
+My photo|Litrato ko
+Paint color|Kulay ng pintura
+Mix my own color|Gumawa ng sariling kulay
+Color|Kulay
+Strength|Tindi
+Brightness|Liwanag
+Your own ADV160|Sarili mong ADV160
+Use a side view with the whole bike in it.|Gumamit ng litrato mula sa gilid na kita ang buong motor.
+You then drag each dot onto its part.|Pagkatapos, i-drag ang bawat tuldok sa piyesa nito.
+The paint colors only work on the studio picture.|Sa larawan sa studio lang gumagana ang mga kulay.
+Take a photo|Kumuha ng litrato
+Choose a photo|Pumili ng litrato
+Move the dots|Ilipat ang mga tuldok
+Remove my photo|Alisin ang litrato ko
+Light or dark|Maliwanag o madilim
+Automatic|Automatic
+Light|Maliwanag
+Dark|Madilim
+Cover photo|Cover photo
+The large photo at the top of Profile, and the small round one on Home.|Ang malaking litrato sa itaas ng Profile, at ang maliit na bilog sa Home.
+Change cover photo|Palitan ang cover photo
+Use first photo|Gamitin ang unang litrato
+Tick what you already have.|I-check ang meron ka na.
+General riding advice, not a Honda list.|Pangkalahatang payo, hindi listahan ng Honda.
+General advice for a scooter.|Pangkalahatang payo para sa scooter.
+It does not replace a riding course.|Hindi ito kapalit ng riding course.
+Units and pace|Currency at bilis ng takbo
+Currency and usual km per day|Currency at karaniwang km bawat araw
+Play the opening animation|I-play ang pambungad na animation
+The owner of a Honda ADV160 named Shinro wanted an app that keeps track of the bike's condition and reminds them what it needs, before something wears out.|Gusto ng may-ari ng Honda ADV160 na si Shinro ng app na sumusubaybay sa kondisyon ng motor at nagpapaalala kung ano ang kailangan nito, bago pa may masira.
+ADV160 Tracker started as that one rider's log for Shinro.|Nagsimula ang ADV160 Tracker bilang log ng isang rider para kay Shinro.
+Undo|I-undo
+Add|Magdagdag
+Add to the log|Idagdag sa log
+Panel photo|Litrato ng panel
+The app reads ODO, Trip A or Trip B from a close-up.|Binabasa ng app ang ODO, Trip A o Trip B mula sa malapitang kuha.
+The photo is kept with the entry, unless you untick that.|Kasamang itatago ang litrato sa entry, maliban kung alisin mo ang check.
+Odometer|Odometer
+Service|Service
+Repair|Repair
+Expense|Gastos
+Journal|Journal
+Flat tire|Flat na gulong
+What to do now, and log it|Ano ang gagawin ngayon, at i-log ito
+Close|Isara
+Which tire|Aling gulong
+Front|Harap
+Rear|Likod
+How it was fixed|Paano naayos
+Date|Petsa
+Cost|Halaga
+What was in the tire|Ano ang nakatusok sa gulong
+Such as a nail or wire|Halimbawa, pako o alambre
+Shop|Shop
+Save this flat|I-save ang flat na ito
+Check again|I-check ulit
+Weekly check|Lingguhang check
+A quick look before you ride.|Mabilis na tingin bago umalis.
+Skip anything you did not look at.|Laktawan ang hindi mo tiningnan.
+It is not an inspection.|Hindi ito inspeksyon.
+Odometer (km)|Odometer (km)
+Cancel|Kanselahin
+Save check|I-save ang check
+Put each dot on its part|Ilagay ang bawat tuldok sa piyesa nito
+Drag the dots.|I-drag ang mga tuldok.
+With a keyboard, use the arrow keys.|Kung may keyboard, gamitin ang arrow keys.
+Swap left and right|Pagpalitin ang kaliwa at kanan
+Save|I-save
+Check from a photo|I-check mula sa litrato
+Distance (km)|Layo (km)
+Avg km/L|Average km/L
+Fuel bars (0 to 8)|Bar ng gas (0 hanggang 8)
+Battery V|Baterya (V)
+Read one number by hand|Basahin nang mano-mano ang isang numero
+Read box|Basahin ang kahon
+Zoom in|Lakihan
+Zoom out|Liitan
+That distance is|Ang layong iyon ay
+Total on the ODO screen, if you know it|Total sa ODO screen, kung alam mo
+Photo taken on|Kinunan noong
+Keep the photo in the Log|Itago ang litrato sa Log
+Engine was running|Umaandar ang makina
+Tick any light that is on|I-check ang mga ilaw na nakabukas
+ABS and T light up at a standstill and go out once you ride.|Umiilaw ang ABS at T kapag nakahinto at namamatay kapag umandar ka na.
+That is normal.|Normal iyon.
+Save and see advice|I-save at tingnan ang payo
+Reset all data?|I-reset ang lahat ng data?
+One safety copy stays on this phone.|May maiiwang isang safety copy sa phone na ito.
+To bring everything back, tap Undo restore or reset under Reminders and backup.|Para ibalik ang lahat, i-tap ang I-undo ang restore o reset sa Mga paalala at backup.
+The next reset or restore replaces that copy, and uninstalling removes it.|Papalitan iyon ng susunod na reset o restore, at mawawala kapag in-uninstall ang app.
+Yes, clear everything|Oo, burahin ang lahat
+Reset|I-reset
+A memory aid, not an inspection.|Paalala lang, hindi inspeksyon.
+Your ticks stay until tomorrow.|Mananatili ang mga check mo hanggang bukas.
+How far, there and back (km)|Gaano kalayo, balikan (km)
+Clear ticks|Alisin ang mga check
+Get service alerts on this phone.|Tumanggap ng service alerts sa phone na ito.
+Turn on|I-on
+See update|Tingnan ang update
+Reminder time|Oras ng paalala
+At most one alert a day, around this time.|Isang alert lang sa isang araw, bandang oras na ito.
+It is set for this phone only.|Para lang ito sa phone na ito.
+Test reminder|Subukan ang paalala
+15-minute test|15-minutong test
+If alerts do not arrive on an Honor phone|Kung hindi dumarating ang alerts sa Honor phone
+Open the phone's Settings and search for|Buksan ang Settings ng phone at hanapin ang
+. It can also be in the Optimizer app or under Battery.|. Maaaring nasa Optimizer app din ito o sa Battery.
+Find ADV160 Tracker and turn off|Hanapin ang ADV160 Tracker at i-off ang
+and|at
+Search Settings for|Sa Settings, hanapin ang
+, find this app under All apps, and choose|, hanapin ang app na ito sa All apps, at piliin ang
+Run the 15-minute test with the app closed and the phone locked.|Gawin ang 15-minutong test nang nakasara ang app at naka-lock ang phone.
+The first four steps come from Honor support.|Galing sa Honor support ang unang apat na hakbang.
+Names can differ by phone version.|Maaaring iba ang mga pangalan depende sa bersyon ng phone.
+Open this app in Settings|Buksan ang app na ito sa Settings
+Backup|Backup
+Without an account, your log is stored only on this phone.|Kung walang account, nasa phone na ito lang ang log mo.
+A backup holds everything, with your photos and files.|Nasa backup ang lahat, kasama ang mga litrato at file mo.
+Save one now and then, and before you uninstall.|Mag-save paminsan-minsan, at bago ka mag-uninstall.
+Back up|Mag-backup
+Restore|I-restore
+Undo restore or reset|I-undo ang restore o reset
+Clears everything and starts the app like new.|Binubura ang lahat at parang bago ulit ang app.
+Reset all data|I-reset ang lahat ng data
+Your bike. Left and right arrows turn it, plus and minus zoom.|Motor mo. Pinapaikot ng kaliwa at kanang arrow, zoom ang plus at minus.
+Your bike.|Motor mo.
+Left and right arrows turn it, plus and minus zoom.|Pinapaikot ng kaliwa at kanang arrow, zoom ang plus at minus.
+Drag to turn, pinch to zoom|I-drag para umikot, i-pinch para mag-zoom
+Pause the motion|I-pause ang galaw
+Play the motion|I-play ang galaw
+Add its photo|Idagdag ang litrato nito
+No picture of {} yet|Wala pang litrato ni {}
+No picture of this bike yet|Wala pang litrato ang motor na ito
+this bike|motor na ito
+Front tire|Gulong sa harap
+Rear tire|Gulong sa likod
+Battery|Baterya
+Normal|Normal
+Monitoring|Binabantayan
+Attention required|Kailangang asikasuhin
+Critical|Kritikal
+Critical, not safe to ride|Kritikal, hindi ligtas gamitin
+Today|Ngayon
+Yesterday|Kahapon
+Expiry date not set|Walang expiry date
+Last done date not logged|Hindi naka-log kung kailan huling ginawa
+# days ago, {}|{2}, # araw na ang nakalipas
+In # days, {}|{2}, # araw na lang
+# km past # km|lampas na ng # km sa # km
+# km past # km, or by {}|lampas na ng # km sa # km, o sa {}
+# km past # km, or was due {}|lampas na ng # km sa # km, o noong {}
+# km left, at # km|# km na lang, sa # km
+# km left, at # km, or by {}|# km na lang, sa # km, o sa {}
+# km left, at # km, or was due {}|# km na lang, sa # km, o noong {}
+Was due {}|Dapat noong {}
+by {}|sa {}
+First service: {}|Unang service: {}
+Counted from new: {}|Bilang mula noong bago: {}
+First service:|Unang service:
+Counted from new:|Bilang mula noong bago:
+Renew every # months|I-renew tuwing # buwan
+Renew by its expiry date|I-renew bago mag-expire
+Every month|Buwan-buwan
+Every # km|Tuwing # km
+Every # km or # months|Tuwing # km o # buwan
+Every # km or month|Tuwing # km o buwan-buwan
+Every # km or # year|Tuwing # km o # taon
+Every # km or # years|Tuwing # km o # taon
+Every # months|Tuwing # buwan
+Every # year|Tuwing # taon
+Every # years|Tuwing # taon
+First at {}, then every {}|Una sa {}, tapos tuwing {}
+First at {}, then every month|Una sa {}, tapos buwan-buwan
+# km or # months|# km o # buwan
+# km or # month|# km o # buwan
+# km or month|# km o buwan-buwan
+# km or # year|# km o # taon
+# km or # years|# km o # taon
+# months|# buwan
+# month|# buwan
+# years|# taon
+# year|# taon
+# days|# araw
+# day|# araw
+Now: {}|Ngayon: {}
+New: {}|Bago: {}
+Now:|Ngayon:
+New:|Bago:
+Honda Official|Opisyal ng Honda
+Dealer Confirmed|Kumpirmado ng dealer
+Owner-defined|Itinakda ng may-ari
+Estimated|Tantiya
+# L, full tank|# L, full tank
+# L, partial|# L, hindi puno
+Panel check|Check ng panel
+Odometer reading|Basa sa odometer
+Replaced: {}|Pinalitan: {}
+Not saved.|Hindi na-save.
+Not saved. Try again.|Hindi na-save. Subukan ulit.
+Try again.|Subukan ulit.
+Renewed|Na-renew na
+Set date|Itakda ang petsa
+Done today|Nagawa ngayon
+Done|Tapos na
+Log last|I-log ang huli
+Other|Iba pa
+Not saved. Free some phone storage, then try again.|Hindi na-save. Magbakante ng storage sa phone, tapos subukan ulit.
+Free some phone storage, then try again.|Magbakante ng storage sa phone, tapos subukan ulit.
+Free some phone storage, then press Save again.|Magbakante ng storage sa phone, tapos i-save ulit.
+Your bike photo is not on this phone, so the studio picture is shown.|Wala sa phone na ito ang litrato ng motor mo, kaya larawan sa studio ang ipinapakita.
+Remove your photo from Home?|Alisin sa Home ang litrato mo?
+The studio picture comes back.|Babalik ang larawan sa studio.
+Your photo was removed.|Naalis na ang litrato mo.
+Your ADV160 is on Home.|Nasa Home na ang ADV160 mo.
+Opening the photo|Binubuksan ang litrato
+That file is not a photo this phone can read.|Hindi litratong nababasa ng phone na ito ang file na iyon.
+That photo could not be used.|Hindi magamit ang litratong iyon.
+Try another one.|Subukan ang iba.
+Enter the odometer|Ilagay ang odometer
+Add the day you bought it|Ilagay kung kailan mo binili
+Set up {}|I-set up si {}
+Was it brand new when you bought it?|Brand new ba ito nang bilhin mo?
+Yes, brand new|Oo, brand new
+No, or not sure|Hindi, o hindi sigurado
+# weeks in a row|# linggong sunod-sunod
+# week in a row|# linggong sunod-sunod
+# weeks in a row.|# linggong sunod-sunod na.
+Start this week|Magsimula ngayong linggo
+This week is done.|Tapos na ngayong linggo.
+Log anything this week to keep it going.|Mag-log ng kahit ano ngayong linggo para tuloy-tuloy.
+Any entry counts: the odometer, fuel, or a quick tire check.|Kahit anong entry ay bilang: odometer, gas, o mabilis na check ng gulong.
+Your best is # week.|# linggo ang pinakamahaba mo.
+Your best is # weeks.|# linggo ang pinakamahaba mo.
+# of # collected|# sa # ang nakuha
+# of #.|# sa #.
+You get them for looking after the bike, never for distance or speed.|Nakukuha mo ito sa pag-aalaga sa motor, hindi sa layo o bilis.
+New sticker|Bagong sticker
+New sticker: {}|Bagong sticker: {}
+{}. See what it looks like|{}. Tingnan ang hitsura
+See what it looks like|Tingnan ang hitsura
+Where it is|Nasaan ito
+That is the side without the exhaust.|Iyon ang gilid na walang tambutso.
+Your bike from the right side, with the place marked|Motor mo mula sa kanan, may marka kung nasaan
+Remember|Tandaan
+On your bike|Sa motor mo
+Change reminder|Baguhin ang paalala
+Change interval|Baguhin ang pagitan
+See all parts|Tingnan ang lahat ng piyesa
+The drawing is an example.|Halimbawa lang ang drawing.
+Your bike or brand can look a little different.|Maaaring medyo iba ang hitsura sa motor o brand mo.
+What each part looks like|Hitsura ng bawat piyesa
+Done on another day|Nagawa sa ibang araw
+This part is on the left side of the bike, out of view in the studio picture.|Nasa kaliwa ng motor ang piyesang ito, hindi kita sa larawan sa studio.
+{} replaced.|Napalitan na: {}.
+Front tire replaced.|Napalitan na ang gulong sa harap.
+Rear tire replaced.|Napalitan na ang gulong sa likod.
+Battery replaced.|Napalitan na ang baterya.
+{} done.|Tapos na: {}.
+Repair saved.|Na-save ang repair.
+# services done.|# service ang tapos na.
+{} marked.|Namarkahan: {}.
+Service saved.|Na-save ang service.
+Next is {}|Susunod ang {}
+Next: {}|Susunod: {}
+Next:|Susunod:
+# km saved.|Na-save ang # km.
+Fuel saved.|Na-save ang gas.
+That tank gave # km/L.|# km/L ang takbo ng tangkeng iyon.
+Expense saved.|Na-save ang gastos.
+Journal entry saved.|Na-save ang journal entry.
+Renewal date saved.|Na-save ang petsa ng renewal.
+Saved.|Na-save.
+{} marked in your booklet.|Namarkahan sa booklet mo: {}.
+{} and {} marked in your booklet.|Namarkahan sa booklet mo: {} at {}.
+{} and {} marked.|Namarkahan: {} at {}.
+# km or # month after you bought it|# km o # buwan mula nang bilhin mo
+# km or # months after you bought it|# km o # buwan mula nang bilhin mo
+# km or {}|# km o {}
+{} can be used now, until {}|Puwede nang gamitin ang {}, hanggang {}
+{} is not marked yet|Hindi pa namamarkahan ang {}
+Next: {}, or {}|Susunod: {}, o {}
+{}, or {}|{}, o {}
+All 12 checkups are marked|Namarkahan na ang lahat ng 12 checkup
+Ready to use, until {}|Puwede nang gamitin, hanggang {}
+Coming up, at {}|Malapit na, sa {}
+# to # km, or by {}|# hanggang # km, o sa {}
+# to # km, or by # months after you bought it|# hanggang # km, o # buwan mula nang bilhin mo
+At {}|Sa {}
+Its window has passed.|Lampas na sa takdang panahon.
+Ask the dealer if it still counts.|Itanong sa dealer kung puwede pa.
+Was due at {}.|Dapat noong {}.
+Mark it if it was done.|Markahan kung nagawa na.
+Not marked.|Hindi namarkahan.
+{}, done. Open the entry|{}, tapos na. Buksan ang entry
+{}, done.|{}, tapos na.
+Open the entry|Buksan ang entry
+Mark done|Markahang tapos
+Edit|I-edit
+No repairs logged.|Walang naka-log na repair.
+Bought|Binili
+Dealer|Dealer
+Frame no.|Frame no.
+Engine no.|Engine no.
+Coupon no.|Coupon no.
+Add the day you bought it, so the deadlines by month can be shown.|Ilagay kung kailan mo binili, para maipakita ang mga takdang buwan.
+Add details|Magdagdag ng detalye
+# of # coupons used, # of # checkups marked|# sa # coupon ang nagamit, # sa # checkup ang namarkahan
+Free service #|Libreng service #
+# km checkup|# km checkup
+At least this, from Trip #.|Hindi bababa rito, mula sa Trip #.
+At least this, from Trip A.|Hindi bababa rito, mula sa Trip A.
+At least this, from Trip B.|Hindi bababa rito, mula sa Trip B.
+Estimated from Trip A.|Tantiya mula sa Trip A.
+Estimated from Trip B.|Tantiya mula sa Trip B.
+Enter the ODO reading to make it exact.|Ilagay ang basa ng ODO para maging eksakto.
+Log your last service to start the countdowns|I-log ang huling service para magsimula ang bilang
+Enter your odometer to begin|Ilagay ang odometer mo para magsimula
+Set the new expiry date|Itakda ang bagong expiry date
+Mark it done today|Markahang nagawa ngayon
+Log it as done|I-log na tapos na
+Do this week's check|Gawin ang check ngayong linggo
+Log your last service|I-log ang huling service
+About {} at your pace|Mga {} sa takbo mo
+No reminders yet.|Wala pang paalala.
+Add one under Schedule.|Magdagdag sa Iskedyul.
+Show fewer|Bawasan ang ipinapakita
+Show all #|Ipakita lahat (#)
+All|Lahat
+# entry found|# entry ang nahanap
+# entries found|# entry ang nahanap
+severity low|mababang antas
+severity medium|katamtamang antas
+severity high|mataas na antas
+Trip A # km|Trip A # km
+Trip B # km|Trip B # km
+total at least # km|total na hindi bababa sa # km
+total about # km|total na mga # km
+#/L|#/L
+refill missed before this|may refill na hindi na-log bago ito
+dashboard # km/L|dashboard # km/L
+fuel # of # bars|gas # sa # bar
+{} not right|may problema sa {}
+# looks, all fine|# tiningnan, ayos lahat
+also done: {}|ginawa rin: {}
+replaced: {}|pinalitan: {}
+service fee #|service fee #
+service fee|service fee
+at {}|sa {}
+by {}|ni {}
+# km|# km
+{}, resolved {}|{}, naayos noong {}
+{}, open|{}, hindi pa ayos
+Attention required, open|Kailangang asikasuhin, hindi pa ayos
+Attention required, resolved {}|Kailangang asikasuhin, naayos noong {}
+Critical, open|Kritikal, hindi pa ayos
+Normal, open|Normal, hindi pa sarado
+Cause, confirmed by a mechanic: {}|Dahilan, kinumpirma ng mekaniko: {}
+Possible cause, unverified: {}|Posibleng dahilan, hindi kumpirmado: {}
+Resolution: {}|Solusyon: {}
+View panel photo|Tingnan ang litrato ng panel
+View # file|Tingnan ang # file
+View # files|Tingnan ang # file
+Nothing matches {}|Walang tumugma sa {}
+No fuel entry matches {}|Walang gas entry na tumugma sa {}
+No odometer entry matches {}|Walang odometer entry na tumugma sa {}
+No service entry matches {}|Walang service entry na tumugma sa {}
+No repair entry matches {}|Walang repair entry na tumugma sa {}
+No expense entry matches {}|Walang gastos na tumugma sa {}
+No journal entry matches {}|Walang journal entry na tumugma sa {}
+Clear the search|Burahin ang hinahanap
+Nothing here yet.|Wala pa rito.
+Start with today's odometer.|Magsimula sa odometer ngayon.
+No odometer entries yet.|Wala pang odometer entry.
+No fuel entries yet.|Wala pang gas entry.
+No service entries yet.|Wala pang service entry.
+No repair entries yet.|Wala pang repair entry.
+No expense entries yet.|Wala pang gastos.
+No journal entries yet.|Wala pang journal entry.
+Add the odometer|Ilagay ang odometer
+Add an odometer entry|Magdagdag ng odometer entry
+Add a fuel entry|Magdagdag ng gas entry
+Add a service entry|Magdagdag ng service entry
+Add a repair entry|Magdagdag ng repair entry
+Add an expense entry|Magdagdag ng gastos
+Add a journal entry|Magdagdag ng journal entry
+logged in total|kabuuang naka-log
+per km since your first entry|bawat km mula sa unang entry mo
+range on a full 8.1 L tank|aabutin ng punong 8.1 L na tangke
+spent in {}|nagastos noong {}
+January|Enero
+February|Pebrero
+March|Marso
+April|Abril
+May|Mayo
+June|Hunyo
+July|Hulyo
+August|Agosto
+September|Setyembre
+October|Oktubre
+November|Nobyembre
+December|Disyembre
+# in {}, the whole month.|# noong {}, buong buwan.
+Measured, average|Nasukat, average
+Measured, last full tank|Nasukat, huling full tank
+Dashboard|Dashboard
+fuel per km|gas bawat km
+last price per litre|huling presyo bawat litro
+average price per litre|average na presyo bawat litro
+spent on fuel|nagastos sa gas
+fuel logged|gas na naka-log
+# km on # L|# km sa # L
+# refills|# refill
+# per km|# bawat km
+Unlikely figure, so it is left out of the average.|Kaduda-dudang numero, kaya hindi isinama sa average.
+Check the entries, or mark a missed refill.|Tingnan ang mga entry, o markahan ang hindi na-log na refill.
+Log two full tanks to see measured fuel use.|Mag-log ng dalawang full tank para makita ang nasukat na konsumo.
+Costs appear once you log fuel, a service or an expense.|Lalabas ang gastos kapag nag-log ka ng gas, service o gastos.
+Overdue|Lampas na
+Overdue.|Lampas na.
+Due soon|Malapit na
+Due soon.|Malapit na.
+On track|Nasa oras
+No date yet|Wala pang petsa
+Overdue, #|Lampas na, #
+Due soon, #|Malapit na, #
+On track, #|Nasa oras, #
+No date yet, #|Wala pang petsa, #
+Up to date|Updated
+Partly logged|May kulang sa log
+Not logged|Hindi naka-log
+Checked {}|Tiningnan noong {}
+Checked on {}.|Tiningnan noong {}.
+Checked {}.|Tiningnan noong {}.
+Archived.|Naka-archive.
+No reminders.|Walang paalala.
+Bring back|Ibalik
+# of # must-haves ticked|# sa # dapat-meron ang naka-check
+Buy next: {}|Sunod na bilhin: {}
+You have every must-have.|Meron ka na ng lahat ng dapat meron.
+Your own photo|Sarili mong litrato
+Your own color|Sarili mong kulay
+Studio picture, original color|Larawan sa studio, orihinal na kulay
+Owner: {}|May-ari: {}
+bought {}|binili noong {}
+bought {} from {}|binili noong {} sa {}
+bought from {}|binili sa {}
+on the odometer|sa odometer
+services logged|service na naka-log
+repairs logged|repair na naka-log
+spent in total|kabuuang nagastos
+# service or repair will be listed.|# service o repair ang ililista.
+# services and repairs will be listed.|# service at repair ang ililista.
+No services or repairs are logged yet.|Wala pang naka-log na service o repair.
+Last panel check {}.|Huling check ng panel noong {}.
+Based on that, your log and the schedule.|Batay doon, sa log mo at sa iskedyul.
+Based on your log and the schedule.|Batay sa log mo at sa iskedyul.
+A panel check adds warning lights and battery.|Idinadagdag ng check ng panel ang mga warning light at baterya.
+Log when each service was last done, so this list can work.|I-log kung kailan huling ginawa ang bawat service, para gumana ang listahang ito.
+Nothing for now.|Wala sa ngayon.
+Update the odometer once a week.|I-update ang odometer minsan sa isang linggo.
+Not checked, because the last date is missing: {}.|Hindi na-check, dahil walang huling petsa: {}.
+Not checked, because the last date is missing:|Hindi na-check, dahil walang huling petsa:
+New today|Bago ngayon
+{} old|{} na
+# year # months old|# taon at # buwan na
+# year # month old|# taon at # buwan na
+# years # months old|# taon at # buwan na
+# years # month old|# taon at # buwan na
+Replaced {}|Pinalitan noong {}
+The first one, counted from the day you bought the bike|Ang orihinal, bilang mula nang bilhin mo ang motor
+Replaced|Napalitan
+About #|Mga #
+until {}|hanggang {}
+About {}.|Mga {}.
+In the same visit as above, {}|Kasabay ng nasa itaas, {}
+Whole visit, {}|Buong visit, {}
+You paid this on {}|Binayaran mo ito noong {}
+# km a day at # per km|# km bawat araw sa # bawat km
+No price yet for {}.|Wala pang presyo para sa {}.
+Log what you pay, and it is counted next time.|I-log ang binabayaran mo, at mabibilang ito sa susunod.
+Nothing to estimate yet.|Wala pang matatantiya.
+It needs services with a cost, or two full tanks.|Kailangan ng mga service na may halaga, o dalawang full tank.
+Add another bike|Magdagdag ng isa pang motor
+# bikes|# motor
+Motorcycle|Motorsiklo
+Open now|Bukas ngayon
+Remove|Alisin
+No odometer yet|Wala pang odometer
+Read {}|Nabasa noong {}
+Nothing due yet|Wala pang dapat gawin
+at # km or by {}|sa # km o sa {}
+at # km|sa # km
+Next service|Susunod na service
+Open the app to start|Buksan ang app para magsimula
+Pressure measured cold, no cuts, nails or wire in the grooves|Sinukat ang hangin habang malamig, walang hiwa, pako o alambre sa mga uka
+Both levers feel firm|Matigas ang pakiramdam ng dalawang lever
+Headlight, brake light, turn signals|Headlight, brake light, signal light
+Level between the marks on the dipstick|Nasa pagitan ng mga marka sa dipstick
+Level between the two lines on the tank|Nasa pagitan ng dalawang guhit sa tangke
+A full tank, or you know where to fill up|Full tank, o alam mo kung saan magpapagas
+License, OR and CR|Lisensya, OR at CR
+Not expired, and with you|Hindi expired, at dala mo
+Rain gear|Kapote
+Tire repair kit and pump|Tire repair kit at pump
+Charged phone and power bank|Naka-charge na phone at power bank
+Someone knows your route|May nakakaalam ng ruta mo
+Lights and horn|Ilaw at busina
+Due before you are back|Dapat gawin bago ka makabalik
+overdue, {}|lampas na, {}
+{}: overdue, {}|{}: lampas na, {}
+Nothing with a known date falls due in # km or the next # days.|Walang may alam na petsa na dapat gawin sa loob ng # km o sa susunod na # araw.
+Enter the distance to see what falls due on the way.|Ilagay ang layo para makita kung ano ang aabutan sa biyahe.
+Fuel: about # L at your measured # km/L.|Gas: mga # L sa nasukat mong # km/L.
+Update the odometer first, so services by distance can be counted.|I-update muna ang odometer, para mabilang ang mga service ayon sa layo.
+Not counted, because the last date is missing: {}.|Hindi binilang, dahil walang huling petsa: {}.
+Not counted, because the last date is missing:|Hindi binilang, dahil walang huling petsa:
+Making the PDF|Ginagawa ang PDF
+PDF made with # entry.|Nagawa ang PDF na may # entry.
+PDF made with # entries.|Nagawa ang PDF na may # entry.
+Not shared, so no PDF was saved.|Hindi na-share, kaya walang na-save na PDF.
+The PDF could not be made.|Hindi nagawa ang PDF.
+The PDF could not be shared.|Hindi na-share ang PDF.
+Make and model|Brand at modelo
+It is a Honda ADV160|Honda ADV160 ito
+Show it for every bike, like a driver's license|Ipakita sa lahat ng motor, gaya ng driver's license
+Litres|Litro
+Service fee (labor)|Service fee (labor)
+Note (optional)|Note (opsyonal)
+Filled to full|Pinuno ang tangke
+I forgot to log a refill before this one|May nakalimutan akong i-log na refill bago ito
+Per litre|Bawat litro
+Category|Kategorya
+Parts and accessories|Piyesa at accessories
+Gear|Gamit
+Parking and tolls|Parking at toll
+Wash and care|Hugas at linis
+Registration|Rehistro
+Insurance|Insurance
+Fines|Multa
+Name|Pangalan
+Bike name|Pangalan ng motor
+Owner|May-ari
+Model year|Taon ng modelo
+Date bought|Petsa ng pagbili
+Bought from (optional)|Saan binili (opsyonal)
+Plate number (optional)|Plate number (opsyonal)
+It was brand new when I bought it|Brand new ito nang bilhin ko
+Every how many months|Tuwing ilang buwan
+Every how many km|Tuwing ilang km
+Expiry date|Expiry date
+Currency symbol|Simbolo ng currency
+What you noticed|Ano ang napansin mo
+Details, such as when it happens (optional)|Detalye, gaya ng kung kailan nangyayari (opsyonal)
+Severity|Antas
+Low|Mababa
+Medium|Katamtaman
+High|Mataas
+Status, your own judgment|Status, ayon sa iyo
+Possible cause (optional, unverified)|Posibleng dahilan (opsyonal, hindi kumpirmado)
+A mechanic confirmed this cause|Kinumpirma ng mekaniko ang dahilang ito
+Resolution (optional)|Solusyon (opsyonal)
+Date resolved (leave empty while open)|Petsa ng pagkaayos (iwang blangko kung hindi pa)
+What was repaired|Ano ang inayos
+Parts replaced (optional)|Mga pinalitang piyesa (opsyonal)
+Dealer or shop (optional)|Dealer o shop (opsyonal)
+Mechanic (optional)|Mekaniko (opsyonal)
+Frame number (optional)|Frame number (opsyonal)
+Engine number (optional)|Engine number (opsyonal)
+Coupon booklet number (optional)|Numero ng coupon booklet (opsyonal)
+First service at km (optional)|Unang service sa km (opsyonal)
+First service after months from purchase (optional)|Unang service ilang buwan mula sa pagbili (opsyonal)
+Where this interval comes from|Saan galing ang pagitang ito
+Source, such as booklet page or dealer name|Source, gaya ng pahina ng booklet o pangalan ng dealer
+Date checked (optional)|Petsa ng pag-check (opsyonal)
+Usual km per day (used until the log has enough readings)|Karaniwang km bawat araw (gamit hanggang may sapat na basa ang log)
+Add fuel|Magdagdag ng gas
+Log service|I-log ang service
+Journal entry|Journal entry
+Add expense|Magdagdag ng gastos
+Renewal|Renewal
+Settings|Settings
+Reminder|Paalala
+Delete this entry?|Burahin ang entry na ito?
+Delete this reminder?|Burahin ang paalalang ito?
+Another date|Ibang petsa
+Date, missed refill, note|Petsa, nakalimutang refill, note
+Shop, note, photos|Shop, note, mga litrato
+Services done, parts, shop, photos|Mga ginawang service, piyesa, shop, litrato
+Frame, engine and coupon numbers|Frame, engine at coupon number
+Odometer, note, photos|Odometer, note, mga litrato
+Details, cause, resolution, photos|Detalye, dahilan, solusyon, mga litrato
+First service, date checked, note|Unang service, petsa ng pag-check, note
+Edit odometer|I-edit ang odometer
+Edit fuel|I-edit ang gas
+Edit service|I-edit ang service
+Edit repair|I-edit ang repair
+Edit expense|I-edit ang gastos
+Edit journal|I-edit ang journal
+Delete|Burahin
+Delete reminder|Burahin ang paalala
+Delete entry|Burahin ang entry
+Tick any scheduled service done at the same time|I-check ang mga naka-iskedyul na service na sabay ginawa
+What was done|Ano ang ginawa
+{} (no longer scheduled)|{} (wala na sa iskedyul)
+Removed item|Inalis na item
+What do these look like?|Ano ang hitsura ng mga ito?
+Replaced with a new one|Pinalitan ng bago
+In your service booklet, tick if this visit was one of these|Sa service booklet mo, i-check kung isa sa mga ito ang visit na ito
+Photos and PDFs (optional)|Mga litrato at PDF (opsyonal)
+Add photo or PDF|Magdagdag ng litrato o PDF
+Total, with the fee|Total, kasama ang fee
+Last reading # km.|Huling basa: # km.
+Type the new one, or add to it.|I-type ang bago, o dagdagan.
+# km is wrong, fix it|Mali ang # km, itama
+Its photos and PDFs are deleted too.|Mabubura rin ang mga litrato at PDF nito.
+It starts with the same service list as your first ADV160.|Magsisimula ito sa parehong listahan ng service ng una mong ADV160.
+Its log starts empty.|Walang laman ang log nito sa simula.
+It starts with only registration and insurance.|Rehistro at insurance lang ang laman nito sa simula.
+Add its services from its own manual, because the ADV160 numbers may be wrong for it.|Idagdag ang mga service mula sa sarili nitong manual, dahil maaaring mali para rito ang mga numero ng ADV160.
+Such as a mirror or a bulb|Halimbawa, salamin o bumbilya
+What else was replaced|Ano pa ang pinalitan
+Adding|Idinadagdag
+An entry can hold 10 files.|Hanggang 10 file lang sa isang entry.
+That file could not be added.|Hindi maidagdag ang file na iyon.
+It has services in your log, so it is archived.|May mga service ito sa log mo, kaya ia-archive ito.
+The log keeps its name, and you can bring it back under Schedule.|Mananatili ang pangalan nito sa log, at maibabalik mo ito sa Iskedyul.
+Enter any two of litres, cost and price per litre.|Ilagay ang alinmang dalawa sa litro, halaga at presyo bawat litro.
+Same price as last time, #|Parehong presyo gaya ng huli, #
+Litres, cost and price per litre do not match.|Hindi tugma ang litro, halaga at presyo bawat litro.
+Clear one of them and the app works it out.|Burahin ang isa at kukuwentahin ng app.
+# L for #, # per litre|# L sa halagang #, # bawat litro
+That works out to # km/L, which is unlikely.|Lumalabas na # km/L, na kaduda-duda.
+Check the odometer and litres.|Tingnan ang odometer at litro.
+# km on this tank, # km/L|# km sa tangkeng ito, # km/L
+Say where the new interval comes from.|Sabihin kung saan galing ang bagong pagitan.
+{} is not on this phone.|Wala sa phone na ito ang {}.
+Open {}|Buksan ang {}
+This file could not be opened.|Hindi mabuksan ang file na ito.
+trip reading of {}|trip reading noong {}
+odometer reading of {}|basa sa odometer noong {}
+fuel of {}|gas noong {}
+service of {}|service noong {}
+repair of {}|repair noong {}
+expense of {}|gastos noong {}
+Fix the {}|Itama ang {}
+# km was wrong|Mali ang # km
+Remove it and save # km|Alisin ito at i-save ang # km
+It says # km|# km ang nakasulat
+Use a number of zero or more.|Gumamit ng numerong zero pataas.
+Pick a date.|Pumili ng petsa.
+That date is in the future.|Sa hinaharap pa ang petsang iyon.
+Enter the odometer reading.|Ilagay ang basa ng odometer.
+Enter the litres, or the cost and price per litre.|Ilagay ang litro, o ang halaga at presyo bawat litro.
+Write what else was replaced, or untick Other.|Isulat kung ano pa ang pinalitan, o alisin ang check sa Iba pa.
+The total includes the service fee, so it cannot be lower than #.|Kasama sa total ang service fee, kaya hindi ito puwedeng mas mababa sa #.
+Tick what was done, or add a note.|I-check ang ginawa, o maglagay ng note.
+Say what was repaired.|Sabihin kung ano ang inayos.
+Enter the odometer at that service.|Ilagay ang odometer noong service na iyon.
+A rough number is fine.|Puwede ang tantiya.
+Enter the cost.|Ilagay ang halaga.
+Say what you noticed.|Sabihin kung ano ang napansin mo.
+Write the cause the mechanic confirmed.|Isulat ang dahilang kinumpirma ng mekaniko.
+The date resolved must be between the entry date and today.|Ang petsa ng pagkaayos ay dapat mula sa petsa ng entry hanggang ngayon.
+Give it a name.|Bigyan ito ng pangalan.
+Write the make and model.|Isulat ang brand at modelo.
+Pick the expiry date.|Piliin ang expiry date.
+Pick the new expiry date.|Piliin ang bagong expiry date.
+Set a distance, a number of months, or both.|Magtakda ng layo, bilang ng buwan, o pareho.
+Write the source, such as the booklet page or the dealer’s name.|Isulat ang source, gaya ng pahina ng booklet o pangalan ng dealer.
+Without one, choose Owner-defined or Estimated.|Kung wala, piliin ang Itinakda ng may-ari o Tantiya.
+The date checked is in the future.|Sa hinaharap pa ang petsa ng pag-check.
+The odometer has six digits at most.|Hanggang anim na digit lang ang odometer.
+Check the number.|Tingnan ang numero.
+Also, # has a decimal, like Trip A or Trip B.|May decimal din ang #, gaya ng Trip A o Trip B.
+The total (ODO) is never lower than a trip.|Hindi kailanman mas mababa ang total (ODO) kaysa sa trip.
+An earlier entry already reads # km.|May mas naunang entry na # km na ang basa.
+Which number is wrong?|Aling numero ang mali?
+# has a decimal, like Trip A or Trip B.|May decimal ang #, gaya ng Trip A o Trip B.
+Check the total on the ODO screen of your panel.|Tingnan ang total sa ODO screen ng panel mo.
+If this is the total, save again.|Kung ito ang total, i-save ulit.
+A later entry reads only # km.|May mas bagong entry na # km lang ang basa.
+Check the number or the date.|Tingnan ang numero o ang petsa.
+# km is # km more than on {}.|Ang # km ay mas mataas ng # km kaysa noong {}.
+If that is right, save again.|Kung tama iyon, i-save ulit.
+Entry deleted.|Nabura ang entry.
+Settings saved.|Na-save ang settings.
+Bike details saved.|Na-save ang detalye ng motor.
+{} is added and open now.|Naidagdag si {} at bukas na ngayon.
+{} saved.|Na-save: {}.
+The app reminds you a week before it expires.|Paaalalahanan ka ng app isang linggo bago ito mag-expire.
+Reminder saved.|Na-save ang paalala.
+Changes saved.|Na-save ang mga pagbabago.
+Corrected.|Naitama na.
+The odometer is now # km.|# km na ang odometer ngayon.
+This log needs the newer version of the app.|Kailangan ng log na ito ang mas bagong bersyon ng app.
+Install that first.|I-install muna iyon.
+Undone.|Na-undo na.
+That could not be undone.|Hindi na iyon ma-undo.
+Edit the entry in the Log.|I-edit ang entry sa Log.
+Checked, fine|Tiningnan, ayos
+Not right|May problema
+Fine|Ayos
+Both levers feel firm and stop evenly|Matigas ang dalawang lever at pantay ang preno
+Headlight, brake light, turn signals, horn|Headlight, brake light, signal light, busina
+Leaks|Tagas
+No fresh oil or coolant under the bike|Walang sariwang langis o coolant sa ilalim ng motor
+Sound and feel|Tunog at pakiramdam
+No new noise, shake or pull|Walang bagong ingay, alog o hatak
+What did you notice?|Ano ang napansin mo?
+{}: what did you notice?|{}: ano ang napansin mo?
+{}: not right|{}: may problema
+Last #|Huli #
+Use a number above zero.|Gumamit ng numerong mas mataas sa zero.
+Enter the odometer or answer one look first.|Ilagay muna ang odometer o sagutin ang isa.
+From the weekly check, {}.|Mula sa lingguhang check, {}.
+Weekly check saved.|Na-save ang lingguhang check.
+# thing is in your journal.|# bagay ang nasa journal mo.
+# things are in your journal.|# bagay ang nasa journal mo.
+Have it looked at.|Ipatingin ito.
+Have them looked at.|Ipatingin ang mga ito.
+Not saved yet.|Hindi pa na-save.
+Do that again to leave without saving.|Ulitin iyon para umalis nang hindi nagse-save.
+Remove {} and everything logged for it?|Alisin si {} at ang lahat ng naka-log para rito?
+To bring it back, use Undo restore or reset under Reminders and backup, before the next restore or reset.|Para ibalik, gamitin ang I-undo ang restore o reset sa Mga paalala at backup, bago ang susunod na restore o reset.
+{} is removed.|Naalis na si {}.
+Not removed, because there is no room for the safety copy.|Hindi naalis, dahil walang lugar para sa safety copy.
+Driver's license|Driver's license
+Items with no entry yet are now counted from the day you bought it.|Ang mga item na wala pang entry ay binibilang na mula nang bilhin mo.
+Fine.|Sige.
+Log when each service was last done to start its countdown.|I-log kung kailan huling ginawa ang bawat service para magsimula ang bilang.
+Your log is still loading.|Binubuksan pa ang log mo.
+Try again in a moment.|Subukan ulit mamaya.
+The odometer stays at # km.|Mananatili ang odometer sa # km.
+The odometer stays at # km, because you have newer entries.|Mananatili ang odometer sa # km, dahil may mas bago kang entry.
+The odometer stays at # km, because Trip A is not higher.|Mananatili ang odometer sa # km, dahil hindi mas mataas ang Trip A.
+The odometer stays at # km, because Trip B is not higher.|Mananatili ang odometer sa # km, dahil hindi mas mataas ang Trip B.
+This photo is saved under {}.|Naka-save ang litratong ito sa {}.
+Odometer: # km now, # km after you save.|Odometer: # km ngayon, # km pagka-save.
+Odometer: # km now, about # km after you save.|Odometer: # km ngayon, mga # km pagka-save.
+Odometer: # km after you save.|Odometer: # km pagka-save.
+Odometer: about # km after you save.|Odometer: mga # km pagka-save.
+Trip A is lower than its last reading of # km.|Mas mababa ang Trip A kaysa sa huling basa nitong # km.
+Trip B is lower than its last reading of # km.|Mas mababa ang Trip B kaysa sa huling basa nitong # km.
+If this is an older photo, set the day it was taken above.|Kung mas lumang litrato ito, itakda sa itaas kung kailan kinunan.
+If you reset Trip A, save.|Kung ni-reset mo ang Trip A, i-save.
+If you reset Trip B, save.|Kung ni-reset mo ang Trip B, i-save.
+Check the day the photo was taken.|Tingnan kung kailan kinunan ang litrato.
+Nothing to save yet.|Wala pang mase-save.
+Enter a number or tick a light.|Maglagay ng numero o mag-check ng ilaw.
+Check the average (under 100 km/L) and battery (8 to 18 V).|Tingnan ang average (mas mababa sa 100 km/L) at baterya (8 hanggang 18 V).
+Fuel bars go from # to #.|Mula # hanggang # ang bar ng gas.
+Check the distance.|Tingnan ang layo.
+It should be a number above zero.|Dapat mas mataas ito sa zero.
+Saved under {}.|Na-save sa {}.
+Trip A does not follow its last reading of # km, so it was probably reset.|Hindi tugma ang Trip A sa huling basa nitong # km, kaya malamang na-reset ito.
+Trip B does not follow its last reading of # km, so it was probably reset.|Hindi tugma ang Trip B sa huling basa nitong # km, kaya malamang na-reset ito.
+Enter the ODO total above if you know it, or save again to count at least # km.|Ilagay sa itaas ang total ng ODO kung alam mo, o i-save ulit para magbilang ng hindi bababa sa # km.
+That would move the odometer from # to # km.|Ililipat nito ang odometer mula # papuntang # km.
+Compare Trip A with the photo.|Ikumpara ang Trip A sa litrato.
+Compare Trip B with the photo.|Ikumpara ang Trip B sa litrato.
+If it is right, save again.|Kung tama, i-save ulit.
+Trip A grew by # km, so the total is now about # km.|Tumaas ng # km ang Trip A, kaya mga # km na ang total.
+Trip B grew by # km, so the total is now about # km.|Tumaas ng # km ang Trip B, kaya mga # km na ang total.
+Trip A is tied to your total of # km.|Nakatali na ang Trip A sa total mong # km.
+Trip B is tied to your total of # km.|Nakatali na ang Trip B sa total mong # km.
+Odometer updated to at least # km, from Trip A.|Na-update ang odometer sa hindi bababa sa # km, mula sa Trip A.
+Odometer updated to at least # km, from Trip B.|Na-update ang odometer sa hindi bababa sa # km, mula sa Trip B.
+Add the ODO reading when you can.|Idagdag ang basa ng ODO kapag kaya mo.
+Counting at least # km.|Nagbibilang ng hindi bababa sa # km.
+Enter the ODO reading when you can.|Ilagay ang basa ng ODO kapag kaya mo.
+Odometer updated to # km.|Na-update ang odometer sa # km.
+Panel check saved.|Na-save ang check ng panel.
+Your log has not loaded yet.|Hindi pa nabubuksan ang log mo.
+Your log is unavailable|Hindi mabuksan ang log mo
+Your entry was kept.|Naitago ang entry mo.
+The photo was not, so add it again.|Hindi naitago ang litrato, kaya idagdag ulit.
+Finding the panel|Hinahanap ang panel
+Reading the numbers|Binabasa ang mga numero
+Reading ODO or Trip|Binabasa kung ODO o Trip
+Reading the average|Binabasa ang average
+Reading the distance|Binabasa ang layo
+Checking the distance again|Tinitingnan ulit ang layo
+Reading the box|Binabasa ang kahon
+Reading the panel.|Binabasa ang panel.
+Numbers appear below as they are read.|Lalabas sa ibaba ang mga numero habang binabasa.
+Distance|Layo
+Average km/L|Average km/L
+Battery volts|Boltahe ng baterya
+That does not follow your last total of # km, so look closely.|Hindi iyon tugma sa huling total mong # km, kaya tingnang mabuti.
+Then choose ODO, Trip A or Trip B below.|Pagkatapos, piliin ang ODO, Trip A o Trip B sa ibaba.
+Could not read that.|Hindi mabasa iyon.
+Fit the box closely around the digits, or type the number below.|Isakto ang kahon sa mga numero, o i-type ang numero sa ibaba.
+Read {}.|Nabasa: {}.
+Check it against the photo.|Ikumpara sa litrato.
+The reader could not start.|Hindi nagsimula ang pagbasa.
+Type the numbers below.|I-type ang mga numero sa ibaba.
+The panel shows RANGE, the distance left on your fuel.|RANGE ang nasa panel, ang layong kaya pa ng gas mo.
+It is not the odometer.|Hindi iyon ang odometer.
+Switch the panel to TOTAL or TRIP and take another photo, or type the number below.|Ilipat ang panel sa TOTAL o TRIP at kumuha ulit ng litrato, o i-type ang numero sa ibaba.
+Using # km.|Gagamitin ang # km.
+Type the numbers below, or drag the box over the ODO or Trip number and tap Read box.|I-type ang mga numero sa ibaba, o i-drag ang kahon sa numero ng ODO o Trip at i-tap ang Basahin ang kahon.
+Could not find the panel by itself.|Hindi nahanap ng app ang panel.
+A closer, sharper photo works best.|Mas mabuti ang mas malapit at mas malinaw na litrato.
+Average # km/L|Average # km/L
+Fuel # of # bars|Gas # sa # bar
+ABS and T lit, which is normal until you ride|Nakailaw ang ABS at T, normal iyon hanggang umandar ka
+ABS lit, which is normal until you ride|Nakailaw ang ABS, normal iyon hanggang umandar ka
+T lit, which is normal until you ride|Nakailaw ang T, normal iyon hanggang umandar ka
+The coolant temperature light looks lit.|Mukhang nakailaw ang coolant temperature light.
+The engine light looks lit.|Mukhang nakailaw ang engine light.
+The coolant temperature and engine light looks lit.|Mukhang nakailaw ang coolant temperature at engine light.
+If it is, tick it below.|Kung oo, i-check sa ibaba.
+The distance was not clear.|Hindi malinaw ang layo.
+Not sure about the distance.|Hindi sigurado sa layo.
+Tap the one on your panel, or type it below.|I-tap ang nasa panel mo, o i-type sa ibaba.
+Filled in for you.|Nailagay na para sa iyo.
+Compare with the photo, then save.|Ikumpara sa litrato, tapos i-save.
+Trip (A or B unclear) # km|Trip (hindi malinaw kung A o B) # km
+Drag the box over the ODO or Trip number, then tap Read box.|I-drag ang kahon sa numero ng ODO o Trip, tapos i-tap ang Basahin ang kahon.
+Drag the box over the AVG CONS. number, then tap Read box.|I-drag ang kahon sa numero ng AVG CONS., tapos i-tap ang Basahin ang kahon.
+Drag the box over the battery voltage, then tap Read box.|I-drag ang kahon sa boltahe ng baterya, tapos i-tap ang Basahin ang kahon.
+That photo could not be opened.|Hindi mabuksan ang litratong iyon.
+Choose which number this is: ODO, Trip A or Trip B.|Piliin kung alin ang numerong ito: ODO, Trip A o Trip B.

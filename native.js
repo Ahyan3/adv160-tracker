@@ -28,6 +28,7 @@ import {account} from './account.js';
 import {hash} from './sync.js';
 import {mirror} from './mirror.js';
 import * as B from './bikes.js';
+import {fil,say as T,names,setLang} from './fil-ui.js';
 import {forecast} from './forecast.js';
 import {historyPdf} from './pdf.js';
 import './check.js';
@@ -82,7 +83,7 @@ window.bikes={get open(){return P},list:()=>B.bikes(store.state),use,
   raw:id=>({items:B.view(store.state,id,'items').map(([id,d])=>({...d,id})),logs:B.view(store.state,id,'logs').map(([id,d])=>({...d,id})),prof:at('settings',id+'profile')||{},set:at('settings',id+'main')||{}}),
   add:d=>{const id=B.newPre();store.commit(B.addBike(store.state,id,d,migrate(blank()).items,Date.now()));use(id)}};
 // The home screen widget gets a few finished words, and works out by itself when a date has passed.
-let shownW='';window.shinroWidget=w=>{const t=JSON.stringify(w);if(t===shownW||!Capacitor.isNativePlatform())return;shownW=t;Viewer.widget(w).catch(()=>{})};
+let shownW='';window.shinroWidget=w=>{const t=JSON.stringify(w);if(t===shownW||!Capacitor.isNativePlatform())return;shownW=t;Viewer.widget(fil?{...w,odo:T(w.odo),read:T(w.read),title:T(w.title),at:T(w.at),l_next:T('Next service'),l_soon:T('Due soon'),l_over:T('Overdue'),l_open:T('Open the app to start')}:w).catch(()=>{})};
 window.historyPdf=async(d,name)=>{
   const directory=Directory.Cache,path=name;
   try{try{for(const f of(await Filesystem.readdir({path:'',directory})).files)if(/service-history-.*\.pdf$/.test(f.name))await Filesystem.deleteFile({path:f.name,directory})}catch{}
@@ -96,19 +97,22 @@ const TEST=9999,LONG=9998,clock=d=>d.toLocaleTimeString('en',{hour:'numeric',min
 // The alert time belongs to this phone, so it stays out of the log and the online copy.
 const time=()=>hhmm(localStorage.getItem(TIME)),spoken=()=>clock(atTime('2026-01-01',0,time())).replace(':00','');
 let next=null,want=null,running=false,timer=0,allowed=false,exact=false;
-const note=n=>({id:n.id,title:n.title,body:n.body,isExactNotification:exact,schedule:{at:n.at,allowWhileIdle:true}});
+const note=n=>({id:n.id,title:T(n.title),body:T(n.body),isExactNotification:exact,schedule:{at:n.at,allowWhileIdle:true}});
 async function sync(){
   if(running||!allowed)return;running=true;
   try{while(want){const w=want;want=null;
     // New ones first (the same day replaces itself), then the leftovers go. Closed halfway, there are still alerts.
     const on=new Set(w.map(n=>n.id));if(w.length)await LN.schedule({notifications:w.map(note)});
-    await Viewer.queue({list:w.map(n=>({id:n.id,title:n.title,body:n.body,at:+n.at}))}).catch(()=>{});
+    await Viewer.queue({list:w.map(n=>({id:n.id,title:T(n.title),body:T(n.body),at:+n.at}))}).catch(()=>{});
     const p=(await LN.getPending()).notifications.filter(n=>n.id!==TEST&&n.id!==LONG&&!on.has(n.id));if(p.length)await LN.cancel({notifications:p.map(({id})=>({id}))});
   }}catch(e){say('Reminders could not be set. Close and reopen the app to try again.')}
   running=false;
 }
 let drawn=null;
+// Names the rider chose are shown as they are in Filipino too.
+const mine=()=>{const s=store.state,o=[];for(const[k,v]of Object.entries(s.settings))if(k.endsWith('profile')&&v)o.push(v.bname,v.model,v.owner,v.dealer);for(const i of Object.values(s.items))o.push(i?.name);for(const l of Object.values(s.logs))if(l?.names)o.push(...Object.values(l.names));for(const j of Object.values(s.journal||{}))o.push(j?.symptom);names([...o,'Shinro'])};
 window.onShinroDraw=(ds,lastRead)=>{
+  if(fil)mine();
   drawn=[ds,lastRead];
   let since={};try{since=JSON.parse(localStorage.getItem(SINCE))||{}}catch{}
   since=track(since,ds);try{localStorage.setItem(SINCE,JSON.stringify(since))}catch{}
@@ -137,6 +141,7 @@ addEventListener('DOMContentLoaded',()=>{
     try{await Viewer[a]()}catch{say(a==='launch'?'This phone did not let the app open that page. In Settings, search for App launch.':'Search your phone settings for Battery optimization, then allow this app.');if(a==='launch')$('hon').open=true}};
   $('n-store').textContent=store.note;$('n-store').hidden=!store.note;
   $('b-on').onclick=async()=>{if(await perm(true)){sync();say('Phone reminders are on. They arrive around '+spoken()+'.')}else say('Notifications are blocked. Turn them on in Android Settings, Apps, ADV160 Tracker, Notifications.')};
+  $('m-lang').textContent=fil?'Filipino':'English';for(const b of $('lang').children){b.setAttribute('aria-pressed',(b.dataset.l==='fil')===fil);b.onclick=()=>{if((b.dataset.l==='fil')!==fil)try{setLang(b.dataset.l)}catch{say('The language could not be saved. Free some phone storage, then try again.')}}}
   $('n-time').value=time();$('n-time').onchange=()=>{
     const v=$('n-time').value;if(!v){$('n-time').value=time();return}
     try{const skip=skipToday(time(),localStorage.getItem(SKIP));skip?localStorage.setItem(SKIP,skip):localStorage.removeItem(SKIP);localStorage.setItem(TIME,v)}catch{return say('The time could not be saved. Free some phone storage, then try again.')}

@@ -1,0 +1,375 @@
+Alerts are off on this phone.|Naka-off ang alerts sa phone na ito.
+Alerts are on.|Naka-on ang alerts.
+Next: {} around {}, {}.|Susunod: {} bandang {}, {}.
+Nothing is scheduled yet, because no item has a due date.|Wala pang naka-iskedyul, dahil walang item na may takdang petsa.
+Reminders could not be set.|Hindi na-set ang mga paalala.
+Close and reopen the app to try again.|Isara at buksan ulit ang app para subukan muli.
+App launch on Honor: all three switches must be on.|App launch sa Honor: dapat naka-on ang tatlong switch.
+The app cannot see this setting.|Hindi nakikita ng app ang setting na ito.
+Open|Buksan
+Open settings|Buksan ang settings
+Allow|Payagan
+This phone did not let the app open that page.|Hindi pinayagan ng phone na buksan ng app ang page na iyon.
+In Settings, search for App launch.|Sa Settings, hanapin ang App launch.
+Search your phone settings for Battery optimization, then allow this app.|Sa settings ng phone, hanapin ang Battery optimization, tapos payagan ang app na ito.
+Phone reminders are on.|Naka-on na ang mga paalala sa phone.
+They arrive around {}.|Dumarating ang mga ito bandang {}.
+Notifications are blocked.|Naka-block ang notifications.
+Turn them on in Android Settings, Apps, ADV160 Tracker, Notifications.|I-on sa Android Settings, Apps, ADV160 Tracker, Notifications.
+The time could not be saved.|Hindi na-save ang oras.
+Alerts will come around {}, once alerts are turned on.|Darating ang alerts bandang {}, kapag naka-on na ang alerts.
+Alerts will come around {}.|Darating ang alerts bandang {}.
+Open Android Settings, Apps, ADV160 Tracker.|Buksan ang Android Settings, Apps, ADV160 Tracker.
+ADV160 Tracker, 15-minute test|ADV160 Tracker, 15-minutong test
+It was set for {}.|Itinakda ito sa {}.
+If that is about now, reminders work with the app closed.|Kung ngayon iyon, gumagana ang mga paalala kahit nakasara ang app.
+Set for {}.|Nakatakda sa {}.
+Close the app and lock the phone now.|Isara ang app at i-lock ang phone ngayon.
+If nothing has come by {}, open this page again: it tells you what happened.|Kung wala pang dumating pagsapit ng {}, buksan ulit ang page na ito: sasabihin nito kung ano ang nangyari.
+The test reminder could not be set.|Hindi na-set ang test na paalala.
+ADV160 Tracker test|Test ng ADV160 Tracker
+Reminders work on this phone.|Gumagana ang mga paalala sa phone na ito.
+Test reminder set.|Na-set ang test na paalala.
+It should arrive within a minute or so.|Dapat dumating ito sa loob ng mga isang minuto.
+The last test worked: it was set for {} and arrived on time.|Gumana ang huling test: itinakda sa {} at dumating sa oras.
+The first alert did not show, so the app showed it again itself.|Hindi lumabas ang unang alert, kaya ang app na mismo ang nagpakita ulit.
+The last test arrived # minutes late, at {}.|Nahuli ng # minuto ang huling test, dumating ng {}.
+The phone woke the app at {}, and it showed the alert twice, but the phone did not keep it on screen.|Ginising ng phone ang app ng {}, at dalawang beses nitong ipinakita ang alert, pero hindi ito pinanatili ng phone sa screen.
+In Settings, open Notifications, then ADV160 Tracker, and allow every switch there.|Sa Settings, buksan ang Notifications, tapos ADV160 Tracker, at payagan ang lahat ng switch doon.
+Test set for {}.|Nakatakda ang test sa {}.
+Close the app and lock the phone until then.|Isara ang app at i-lock ang phone hanggang doon.
+The last test, set for {}, did not arrive.|Hindi dumating ang huling test na itinakda sa {}.
+The phone fully stopped the app and removed its alarm.|Tuluyang pinahinto ng phone ang app at inalis ang alarm nito.
+The last test, set for {}, has not arrived.|Hindi pa dumarating ang huling test na itinakda sa {}.
+The alarm is still set, but the phone is holding it back.|Nakatakda pa ang alarm, pero pinipigilan ito ng phone.
+Alerts are set to silent|Naka-silent ang alerts
+Notifications are allowed|Pinapayagan ang notifications
+Notifications are blocked|Naka-block ang notifications
+Alerts can come at the exact time|Puwedeng dumating ang alerts sa eksaktong oras
+Android may deliver alerts late|Maaaring mahuli ang alerts sa Android
+Battery saving does not hold this app back|Hindi pinipigilan ng battery saving ang app na ito
+Battery saving can hold this app back|Maaaring pigilan ng battery saving ang app na ito
+Background use is restricted for this app|Limitado ang background use ng app na ito
+Power saving mode is on now, and can delay alerts|Naka-on ang power saving mode ngayon, at maaaring maantala ang alerts
+{} is overdue|Lampas na: {}
+{} is due soon|Malapit na: {}
+{} due in a week|{}, isang linggo na lang
+{} due tomorrow|{}, bukas na
+{} due today|{}, ngayon na
+{} (estimated from your usual riding)|{} (tantiya mula sa karaniwan mong takbo)
+{} (estimated interval)|{} (tantiyang pagitan)
+Update your odometer|I-update ang odometer mo
+Update the odometer of {}|I-update ang odometer ni {}
+A fresh reading keeps your service reminders accurate.|Kapag bago ang basa, tama ang mga paalala mo sa service.
+# reminders for your ADV160|# paalala para sa ADV160 mo
+# reminders for your bikes|# paalala para sa mga motor mo
+Use it by # km or {}|Gamitin bago ang # km o {}
+Use it by # km|Gamitin bago ang # km
+At # km or {}|Sa # km o {}
+At # km|Sa # km
+Was {}|Dapat {}
+Your log could not be read, so the app opened its second copy.|Hindi mabasa ang log mo, kaya binuksan ng app ang pangalawang kopya nito.
+Your log could not be read, so the list is empty.|Hindi mabasa ang log mo, kaya walang laman ang listahan.
+Your latest log could not be read.|Hindi mabasa ang pinakabago mong log.
+The app opened the copy from before the {} update, so newer entries are missing.|Binuksan ng app ang kopya mula bago ang {} na update, kaya wala ang mas bagong mga entry.
+The unreadable data is still kept on this phone.|Nasa phone na ito pa rin ang datos na hindi mabasa.
+Restore a backup under Profile, Reminders and backup.|Mag-restore ng backup sa Profile, Mga paalala at backup.
+Check your newest entries.|Tingnan ang mga pinakabago mong entry.
+Your log was brought back from its second copy.|Naibalik ang log mo mula sa pangalawang kopya.
+No app on this phone can open it.|Walang app sa phone na ito na makakabukas niyon.
+Last backup: {}.|Huling backup: {}.
+No backup made yet.|Wala pang nagawang backup.
+Checking the photos|Tinitingnan ang mga litrato
+# photo or file is no longer on this phone: {}.|# litrato o file ang wala na sa phone na ito: {}.
+# photos or files are no longer on this phone: {}.|# litrato o file ang wala na sa phone na ito: {}.
+{} and more|{} at iba pa
+Make the backup without it?|Gawin ang backup nang wala ito?
+Make the backup without them?|Gawin ang backup nang wala ang mga ito?
+Everything else is included.|Kasama ang lahat ng iba pa.
+No backup was made.|Walang nagawang backup.
+Making the backup|Ginagawa ang backup
+The backup stopped, because {} is no longer on this phone.|Huminto ang backup, dahil wala na sa phone na ito ang {}.
+Open the entry from {}, remove that file, then try again.|Buksan ang entry noong {}, alisin ang file na iyon, tapos subukan ulit.
+Remove or replace your bike photo in Profile, then try again.|Alisin o palitan ang litrato ng motor mo sa Profile, tapos subukan ulit.
+The backup could not be made.|Hindi nagawa ang backup.
+Backup made with {}.|Nagawa ang backup na may {}.
+Keep it somewhere outside this phone.|Itago ito sa labas ng phone na ito.
+Backup not shared, so it was not saved anywhere.|Hindi na-share ang backup, kaya hindi ito na-save kahit saan.
+The backup could not be shared.|Hindi na-share ang backup.
+The cover photo did not fit on this phone.|Hindi nagkasya ang cover photo sa phone na ito.
+Cover photo changed.|Napalitan na ang cover photo.
+Checking the backup|Tinitingnan ang backup
+That backup was made by a newer version of this app.|Gawa ng mas bagong bersyon ng app ang backup na iyon.
+Update the app first.|I-update muna ang app.
+That backup is damaged.|Sira ang backup na iyon.
+That backup is damaged ({} cannot be read).|Sira ang backup na iyon (hindi mabasa ang {}).
+an attachment|isang attachment
+That file is not an ADV160 Tracker backup.|Hindi backup ng ADV160 Tracker ang file na iyon.
+Nothing was changed.|Walang nabago.
+Replace everything in the app?|Palitan ang lahat sa app?
+Backup from {}: {}.|Backup mula {}: {}.
+Backup: {}.|Backup: {}.
+In the app now: {}.|Nasa app ngayon: {}.
+You are logged in, so what is saved online and on your other phones is replaced too.|Naka-log in ka, kaya mapapalitan din ang naka-save online at sa iba mong phone.
+You can undo this until the next restore.|Maaari mo itong i-undo hanggang sa susunod na restore.
+Backup restored: {}.|Na-restore ang backup: {}.
+The backup could not be restored.|Hindi na-restore ang backup.
+# log entries|# log entry
+# log entry|# log entry
+# journal entries|# journal entry
+# journal entry|# journal entry
+# schedule items|# item sa iskedyul
+# schedule item|# item sa iskedyul
+# attachments|# attachment
+# attachment|# attachment
+nothing|wala
+There is nothing to reset.|Walang mare-reset.
+This clears {}, all bikes, your bike details, booklet marks, photos, stickers and settings.|Buburahin nito ang {}, lahat ng motor, detalye ng motor mo, mga marka sa booklet, litrato, stickers at settings.
+This clears {}, your bike details, booklet marks, photos, stickers and settings.|Buburahin nito ang {}, detalye ng motor mo, mga marka sa booklet, litrato, stickers at settings.
+This clears your bike details, booklet marks, photos, stickers and settings.|Buburahin nito ang detalye ng motor mo, mga marka sa booklet, litrato, stickers at settings.
+The schedule goes back to the original one.|Babalik sa orihinal ang iskedyul.
+You are logged in, so it also clears what is saved online and on your other phones.|Naka-log in ka, kaya buburahin din nito ang naka-save online at sa iba mong phone.
+You are logged out, so what is saved in your account stays online.|Naka-log out ka, kaya mananatili online ang naka-save sa account mo.
+Nothing was cleared, because there is no room for the safety copy.|Walang nabura, dahil walang lugar para sa safety copy.
+Everything is cleared.|Nabura na ang lahat.
+To take it back, use Undo restore or reset under Reminders and backup.|Para ibalik, gamitin ang I-undo ang restore o reset sa Mga paalala at backup.
+That copy is from before you logged in to this account.|Ang kopyang iyon ay mula bago ka nag-log in sa account na ito.
+Log out first, then undo.|Mag-log out muna, tapos i-undo.
+Go back to the data from before the last restore or reset ({})?|Bumalik sa data bago ang huling restore o reset ({})?
+It has {}.|Mayroon itong {}.
+Your earlier data is back.|Bumalik na ang dati mong data.
+An entry is damaged|May sirang entry
+That PDF is over # MB.|Mahigit # MB ang PDF na iyon.
+Use a smaller one.|Gumamit ng mas maliit.
+That file is not a photo or PDF this phone can read.|Hindi litrato o PDF na nababasa ng phone na ito ang file na iyon.
+This phone is out of space.|Puno na ang storage ng phone na ito.
+No connection.|Walang koneksyon.
+Check your internet, then try again.|Tingnan ang internet mo, tapos subukan ulit.
+That email and password do not match.|Hindi tugma ang email at password.
+Open the link in the email we sent you first, then log in.|Buksan muna ang link sa email na ipinadala namin, tapos mag-log in.
+That email already has an account.|May account na ang email na iyon.
+Log in instead.|Mag-log in na lang.
+Use a longer password, with letters and numbers.|Gumamit ng mas mahabang password, may letra at numero.
+Use a password you have not used before.|Gumamit ng password na hindi mo pa nagamit.
+Too many emails were sent.|Masyado nang maraming email ang naipadala.
+Wait an hour, then try again.|Maghintay ng isang oras, tapos subukan ulit.
+Too many tries.|Masyadong maraming subok.
+Wait a few minutes, then try again.|Maghintay ng ilang minuto, tapos subukan ulit.
+Check the email address.|Tingnan ang email address.
+New accounts are turned off right now.|Hindi pa puwedeng gumawa ng bagong account ngayon.
+That did not work.|Hindi iyon gumana.
+Saving online|Sine-save online
+Synced, but # damaged records online were left out.|Na-sync, pero # sirang record online ang hindi isinama.
+Synced, but # photos are missing from this phone, so they are not online.|Na-sync, pero # litrato ang wala sa phone na ito, kaya wala rin online.
+Everything is saved online.|Naka-save online ang lahat.
+Waiting for internet|Naghihintay ng internet
+Could not save online.|Hindi na-save online.
+It will try again.|Susubukan nito ulit.
+# change is waiting to be saved online.|# pagbabago ang naghihintay ma-save online.
+# changes are waiting to be saved online.|# pagbabago ang naghihintay ma-save online.
+Last checked {}.|Huling tiningnan {}.
+Not saved online yet.|Hindi pa naka-save online.
+You are logged out.|Naka-log out ka.
+New entries are only on this phone.|Nasa phone na ito lang ang mga bagong entry.
+Save your log online and use it on another phone|I-save ang log mo online at gamitin sa ibang phone
+Show password|Ipakita ang password
+Create your account|Gumawa ng account
+Reset your password|I-reset ang password mo
+Check your email|Tingnan ang email mo
+Choose a new password|Pumili ng bagong password
+Your account|Account mo
+Email|Email
+Password|Password
+Forgot password|Nakalimutan ang password
+Create an account|Gumawa ng account
+Your log, photos and settings are saved online, so a lost or new phone does not lose them.|Naka-save online ang log, mga litrato at settings mo, kaya hindi mawawala kahit mawala o mapalitan ang phone.
+The app still works without internet.|Gumagana pa rin ang app kahit walang internet.
+Password, 8 or more characters|Password, 8 o higit pang character
+Create account|Gumawa ng account
+I already have an account|May account na ako
+Send the reset email|Ipadala ang reset email
+Back to log in|Bumalik sa pag-log in
+We sent an email to|Nagpadala kami ng email sa
+Open its link on this phone.|Buksan ang link nito sa phone na ito.
+. Open its link on this phone. If the app does not open by itself, come back here and log in.|. Buksan ang link nito sa phone na ito. Kung hindi kusang bumukas ang app, bumalik dito at mag-log in.
+New password, 8 or more characters|Bagong password, 8 o higit pang character
+Save password|I-save ang password
+Sync now|Mag-sync ngayon
+Change password|Palitan ang password
+Log out|Mag-log out
+Only this account can open what it saves online.|Ang account na ito lang ang makakabukas ng sine-save nito online.
+Deleting the account removes everything online.|Mabubura ang lahat ng nasa online kapag binura ang account.
+The log on this phone stays.|Mananatili ang log sa phone na ito.
+Delete account|Burahin ang account
+This phone still has the log of another account.|Nasa phone na ito pa ang log ng ibang account.
+Replace it with the log of {}?|Palitan ito ng log ni {}?
+You can take this back with Undo restore or reset, after logging out.|Maibabalik mo ito gamit ang I-undo ang restore o reset, pagkatapos mag-log out.
+This phone has no room for a safety copy of your log.|Walang lugar sa phone na ito para sa safety copy ng log mo.
+Free some storage, then log in again.|Magbakante ng storage, tapos mag-log in ulit.
+Use at least 8 characters.|Gumamit ng hindi bababa sa 8 character.
+Enter your email address.|Ilagay ang email address mo.
+Enter your password.|Ilagay ang password mo.
+Password changed.|Napalitan na ang password.
+Other phones have to log in again.|Kailangang mag-log in ulit ang ibang phone.
+# change is not saved online yet.|# pagbabago ang hindi pa naka-save online.
+# changes are not saved online yet.|# pagbabago ang hindi pa naka-save online.
+Log out anyway?|Mag-log out pa rin?
+They stay on this phone.|Mananatili ang mga ito sa phone na ito.
+Log out?|Mag-log out?
+Your log stays on this phone, and new entries will not be saved online.|Mananatili ang log mo sa phone na ito, at hindi mase-save online ang mga bagong entry.
+Delete your account and everything saved online?|Burahin ang account mo at lahat ng naka-save online?
+This cannot be undone.|Hindi na ito mababawi.
+Your account is deleted.|Nabura na ang account mo.
+You were logged out.|Na-log out ka.
+Log in again to keep saving online.|Mag-log in ulit para tuloy ang pag-save online.
+You were logged out of your account.|Na-log out ka sa account mo.
+New entries stay on this phone until you log in again.|Mananatili sa phone na ito ang mga bagong entry hanggang mag-log in ka ulit.
+That link has expired or was already used.|Expired na o nagamit na ang link na iyon.
+Try logging in, or ask for a new one.|Subukang mag-log in, o humingi ng bago.
+Your email is confirmed.|Kumpirmado na ang email mo.
+Log in to continue.|Mag-log in para magpatuloy.
+Version #|Bersyon #
+Version # is ready|Handa na ang bersyon #
+Update to version #|I-update sa bersyon #
+You have version #.|Bersyon # ang gamit mo.
+The download is # MB.|# MB ang ida-download.
+Your log stays on the phone.|Mananatili sa phone ang log mo.
+Android asks you to confirm before it installs.|Hihingi ng kumpirmasyon ang Android bago mag-install.
+Later|Mamaya
+Update|I-update
+Install|I-install
+This is the newest version.|Ito na ang pinakabagong bersyon.
+Could not check.|Hindi ma-check.
+Connect to the internet, then try again.|Kumonekta sa internet, tapos subukan ulit.
+Checking|Tinitingnan
+Downloading|Dina-download
+Downloading, #%|Dina-download, #%
+Tap Install on the next screen.|I-tap ang Install sa susunod na screen.
+Turn on "Allow from this source" for ADV160 Tracker, come back here, then tap Install.|I-on ang "Allow from this source" para sa ADV160 Tracker, bumalik dito, tapos i-tap ang I-install.
+Not enough storage.|Kulang ang storage.
+Free some space, then try again.|Magbakante ng espasyo, tapos subukan ulit.
+The download was damaged, so it was deleted.|Nasira ang na-download, kaya binura ito.
+The download stopped.|Huminto ang pag-download.
+Check your connection, then try again.|Tingnan ang koneksyon mo, tapos subukan ulit.
+What to do|Ano ang gagawin
+Log it|I-log
+Prevent it|Iwasan
+Stop safely|Huminto nang ligtas
+Hold the grips firmly, close the throttle slowly and go straight.|Hawakang mahigpit ang manibela, dahan-dahang bitawan ang throttle at dumiretso.
+Stop away from traffic, on hard ground.|Huminto palayo sa trapiko, sa matigas na lupa.
+Do not ride on the flat tire|Huwag patakbuhin nang flat ang gulong
+It can ruin the tire and the rim, and the bike is hard to control.|Masisira ang gulong at mags, at mahirap kontrolin ang motor.
+Find the cause|Hanapin ang dahilan
+Turn the engine off.|Patayin ang makina.
+Roll the bike slowly and look for a nail, wire, glass or a cut.|Dahan-dahang igulong ang motor at maghanap ng pako, alambre, bubog o hiwa.
+A thin wire can hide in a groove.|Puwedeng nakatago sa uka ang manipis na alambre.
+Leave it in for now|Huwag munang bunutin
+It can slow the leak.|Napapabagal nito ang pagsingaw.
+Pull it out only when you are ready to plug the hole.|Bunutin lang kapag handa ka nang tapalan ang butas.
+Take a photo for the shop.|Kunan ng litrato para sa shop.
+Small hole in the tread|Maliit na butas sa tread
+You can plug it from the outside with a tubeless plug kit, then add air.|Puwede mong tapalan mula sa labas gamit ang tubeless plug kit, tapos lagyan ng hangin.
+If you have no kit, call a tire shop that can come to you.|Kung wala kang kit, tumawag sa vulcanizing shop na makakapunta sa iyo.
+After a plug, ride gently and no faster than 50 km/h, straight to a shop.|Pagkatapos tapalan, dahan-dahan lang at hindi lalampas sa 50 km/h, diretso sa shop.
+Carry no passenger or heavy load.|Huwag mag-angkas o magkarga ng mabigat.
+Have the tire taken off and checked from the inside.|Ipatanggal ang gulong at ipatingin ang loob.
+Honda calls a plug an emergency repair and tells you to replace the tire as soon as possible.|Ayon sa Honda, pang-emergency lang ang plug at dapat palitan agad ang gulong.
+Cut, large hole or the side|Hiwa, malaking butas o sa gilid
+Do not plug it, use sealant or ride on it.|Huwag tapalan, lagyan ng sealant o patakbuhin.
+Have the bike carried to a shop.|Ipakarga ang motor papunta sa shop.
+This tire needs to be replaced.|Kailangang palitan ang gulong na ito.
+I cannot see a hole|Wala akong makitang butas
+Check that the valve cap and valve are not damaged.|Tingnan kung hindi sira ang takip ng pito at ang pito.
+Add air and listen, or wet the tire with soapy water and look for bubbles.|Lagyan ng hangin at pakinggan, o basain ng tubig na may sabon at maghanap ng bula.
+If the air stays in, ride slowly to a shop and check the pressure on the way.|Kung hindi sumisingaw, dahan-dahang pumunta sa shop at i-check ang hangin sa daan.
+If it does not, have the bike carried.|Kung sumisingaw, ipakarga ang motor.
+Not fixed yet|Hindi pa naayos
+Plugged from the outside|Tinapalan mula sa labas
+Closed with sealant|Isinara ng sealant
+Repaired from the inside by a shop|Inayos ng shop mula sa loob
+New tire|Bagong gulong
+Front tire flat, plugged from the outside|Flat ang gulong sa harap, tinapalan mula sa labas
+Front tire flat, closed with sealant|Flat ang gulong sa harap, isinara ng sealant
+Front tire flat, repaired from the inside|Flat ang gulong sa harap, inayos mula sa loob
+Front tire flat, new tire|Flat ang gulong sa harap, bagong gulong
+Rear tire flat, plugged from the outside|Flat ang gulong sa likod, tinapalan mula sa labas
+Rear tire flat, closed with sealant|Flat ang gulong sa likod, isinara ng sealant
+Rear tire flat, repaired from the inside|Flat ang gulong sa likod, inayos mula sa loob
+Rear tire flat, new tire|Flat ang gulong sa likod, bagong gulong
+Front tire is flat|Flat ang gulong sa harap
+Rear tire is flat|Flat ang gulong sa likod
+Found: {}|Nakita: {}
+Found:|Nakita:
+Sealant in both tires can help|Makakatulong ang sealant sa parehong gulong
+It can close a small hole in the tread, up to about 6 mm, often while you ride.|Kaya nitong isara ang maliit na butas sa tread, hanggang mga 6 mm, madalas habang umaandar ka.
+It does not close cuts, large holes or the side of the tire, and it does not prevent every flat.|Hindi nito kaya ang hiwa, malaking butas o gilid ng gulong, at hindi nito naiiwasan ang lahat ng flat.
+Know its limits first|Alamin muna ang limitasyon nito
+Buy one made for tubeless motorcycle tires and use the dose on its label.|Bumili ng gawa para sa tubeless na gulong ng motor at sundin ang dami sa label.
+Check its speed limit and how long it lasts.|Tingnan ang limitasyon sa bilis at kung gaano ito katagal.
+Slime Super Duty, for example, lists about 72 km/h and two years.|Ang Slime Super Duty, halimbawa, ay mga 72 km/h at dalawang taon.
+Never mix two brands.|Huwag paghaluin ang dalawang brand.
+Continental says sealant is never a permanent repair.|Ayon sa Continental, hindi kailanman permanenteng ayos ang sealant.
+Tell the shop it is inside|Sabihin sa shop na may sealant sa loob
+They need to know before they open or patch the tire.|Kailangan nilang malaman bago buksan o tapalan ang gulong.
+A tire maker may also refuse a warranty claim.|Maaari ring tanggihan ng gumawa ng gulong ang warranty.
+Carry a plug kit and a pump|Magdala ng plug kit at pump
+Sealant is an extra.|Dagdag lang ang sealant.
+A plug kit, a gauge and a small pump help with holes it cannot close.|Nakakatulong ang plug kit, gauge at maliit na pump sa mga butas na hindi nito kaya.
+Look at both tires every week|Tingnan ang dalawang gulong linggo-linggo
+Check the grooves for wire, nails and glass, and measure the pressure cold.|Tingnan ang mga uka kung may alambre, pako at bubog, at sukatin ang hangin habang malamig.
+A tire that loses air every week may have a slow leak.|Ang gulong na nababawasan ng hangin linggo-linggo ay maaaring may mabagal na singaw.
+Have a shop check the front tire from the inside, or replace it.|Ipatingin sa shop ang loob ng gulong sa harap, o palitan ito.
+Have a shop check the rear tire from the inside, or replace it.|Ipatingin sa shop ang loob ng gulong sa likod, o palitan ito.
+Plugged on {}|Tinapalan noong {}
+Closed with sealant on {}|Isinara ng sealant noong {}
+Do not go faster than 50 km/h or carry a passenger before the front tire is checked.|Huwag lumampas sa 50 km/h o mag-angkas hangga't hindi natitingnan ang gulong sa harap.
+Do not go faster than 50 km/h or carry a passenger before the rear tire is checked.|Huwag lumampas sa 50 km/h o mag-angkas hangga't hindi natitingnan ang gulong sa likod.
+Check the front tire pressure before you ride this week.|I-check ang hangin ng gulong sa harap bago umalis ngayong linggo.
+Check the rear tire pressure before you ride this week.|I-check ang hangin ng gulong sa likod bago umalis ngayong linggo.
+Repaired after a flat on {}|Inayos matapos ma-flat noong {}
+Based on|Batay sa
+, and general advice. We could not open the ADV160 manual, so ask your Honda dealer about your tires.|, at pangkalahatang payo. Hindi namin mabuksan ang manual ng ADV160, kaya magtanong sa Honda dealer tungkol sa gulong mo.
+What do you see?|Ano ang nakikita mo?
+Log this flat|I-log ang flat na ito
+Sealant is in both tires|May sealant ang dalawang gulong
+since {}. Tell the shop before any tire work, and check its label for how long it lasts.|mula noong {}. Sabihin sa shop bago galawin ang gulong, at tingnan sa label kung gaano ito katagal.
+Do both tires have sealant?|May sealant ba ang dalawang gulong?
+Save the date, so you know how old it is.|I-save ang petsa, para alam mo kung gaano na ito katagal.
+Date it went in|Petsa nang ilagay
+Log a refill|I-log ang refill
+Save sealant|I-save ang sealant
+See tire gear to buy|Tingnan ang mga gamit sa gulong na bibilhin
+Check the date.|Tingnan ang petsa.
+Check the cost.|Tingnan ang halaga.
+Sealant in both tires|Sealant sa dalawang gulong
+Sealant saved for both tires.|Na-save ang sealant para sa dalawang gulong.
+The date is in your Log.|Nasa Log mo ang petsa.
+Choose the front or rear tire.|Piliin ang gulong sa harap o likod.
+Choose how it was fixed.|Piliin kung paano naayos.
+Flat saved.|Na-save ang flat.
+It stays on Home until you log the fix.|Mananatili ito sa Home hanggang i-log mo ang pag-ayos.
+Home reminds you to have the tire checked inside.|Ipapaalala ng Home na ipatingin ang loob ng gulong.
+Front tire repair saved.|Na-save ang pag-ayos ng gulong sa harap.
+Rear tire repair saved.|Na-save ang pag-ayos ng gulong sa likod.
+Check its pressure before each ride this week.|I-check ang hangin nito bago umalis ngayong linggo.
+Honda PCX160 owner’s manual|owner’s manual ng Honda PCX160
+Honda NSS250A owner’s manual|owner’s manual ng Honda NSS250A
+Continental on sealants for scooter tires|Continental tungkol sa sealant ng gulong ng scooter
+Language|Wika
+Language, Wika|Wika, Language
+The app's words change at once.|Nagbabago agad ang mga salita sa app.
+What you typed stays as it is, and the service history PDF stays in English.|Hindi nagbabago ang mga na-type mo, at nananatiling English ang PDF ng service history.
+This phone only.|Sa phone na ito lang.
+Write your password down or save it in your phone.|Isulat ang password mo o i-save sa phone.
+It cannot be recovered by email yet, so without it nobody can open your online copy.|Hindi pa ito mababawi sa email, kaya kung wala ito, walang makakabukas ng kopya mo online.
+Who can see it|Sino ang makakakita nito
+Saved online: your email, your log, and the photos and numbers you add, such as the plate.|Naka-save online: ang email mo, ang log mo, at ang mga litrato at numerong inilagay mo, gaya ng plaka.
+Other riders cannot open it.|Hindi ito mabubuksan ng ibang rider.
+The person who runs this app can reach the server it is kept on, which is run by Supabase.|Naaabot ng nagpapatakbo ng app ang server na pinaglalagyan nito, na pinapatakbo ng Supabase.
+Do not save anything you would not want them to see.|Huwag mag-save ng ayaw mong makita nila.
+You can delete the account and everything online at any time, under Profile, Account.|Mabubura mo ang account at lahat ng nasa online anumang oras, sa Profile, Account.
+I have saved my password|Na-save ko na ang password ko
+Tick that you have saved your password.|I-check na na-save mo na ang password mo.
+This works only for addresses the app can send email to.|Gumagana lang ito sa mga address na kayang padalhan ng email ng app.
+The app cannot send email to that address, so its password cannot be reset.|Hindi makapagpadala ng email ang app sa address na iyon, kaya hindi mare-reset ang password nito.
+If a phone is still logged in, open Account there and tap Change password.|Kung may phone na naka-log in pa, buksan doon ang Account at i-tap ang Palitan ang password.
