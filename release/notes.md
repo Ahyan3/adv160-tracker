@@ -1,7 +1,3 @@
-- The app can now tell you about a new version and update itself
-- Older panel photos are saved on the day they were taken, and you see what happens to the odometer before you save
-- The panel photo is kept in the Log, so you can open it again
-- The panel reading steps are easier to notice
-- Smaller hint and buttons under the bike
-- "Engine was running" starts unticked
-- Service fee, and the odometer follows the panel photo
+- Search in the Log: find an entry by part, shop, note, date, km or cost
+- Choose your reminder time, under Profile, Reminders and backup
+- The panel reader now knows the odometer (TOTAL) screen, misses fewer Trip B numbers, and no longer takes RANGE for the odometer

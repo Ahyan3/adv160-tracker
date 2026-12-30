@@ -19,7 +19,7 @@ import {GEAR,TABS,ITEMS,SEEN} from './accessories.js';
 import {TOPICS,RCHECKED} from './riding.js';
 import {PARTS,ART,art,thumb} from './parts.js';
 import {booklet,nameOf} from './booklet.js';
-import {plan,track,iso} from './remind.js';
+import {plan,track,iso,hhmm,atTime,skipToday} from './remind.js';
 import {result,checks} from './alerts.js';
 import {openStore,migrate,K} from './store.js';
 import {zip,data,open as openBackup} from './backup.js';
@@ -92,7 +92,9 @@ window.historyPdf=async(d,name)=>{
 };
 
 const $=i=>document.getElementById(i),say=t=>{$('msg').textContent=t};
-const TEST=9999,LONG=9998,clock=d=>d.toLocaleTimeString('en',{hour:'numeric',minute:'2-digit'}),SINCE='shinro-since';
+const TEST=9999,LONG=9998,clock=d=>d.toLocaleTimeString('en',{hour:'numeric',minute:'2-digit'}),SINCE='shinro-since',TIME='shinro-remind-at',SKIP='shinro-remind-skip';
+// The alert time belongs to this phone, so it stays out of the log and the online copy.
+const time=()=>hhmm(localStorage.getItem(TIME)),spoken=()=>clock(atTime('2026-01-01',0,time())).replace(':00','');
 let next=null,want=null,running=false,timer=0,allowed=false,exact=false;
 const note=n=>({id:n.id,title:n.title,body:n.body,isExactNotification:exact,schedule:{at:n.at,allowWhileIdle:true}});
 async function sync(){
@@ -105,12 +107,14 @@ async function sync(){
   }}catch(e){say('Reminders could not be set. Close and reopen the app to try again.')}
   running=false;
 }
+let drawn=null;
 window.onShinroDraw=(ds,lastRead)=>{
+  drawn=[ds,lastRead];
   let since={};try{since=JSON.parse(localStorage.getItem(SINCE))||{}}catch{}
   since=track(since,ds);try{localStorage.setItem(SINCE,JSON.stringify(since))}catch{}
-  want=plan(ds,lastRead,new Date(),since);next=want[0]||null;status();clearTimeout(timer);timer=setTimeout(sync,400);
+  want=plan(ds,lastRead,new Date(),since,time(),localStorage.getItem(SKIP));next=want[0]||null;status();clearTimeout(timer);timer=setTimeout(sync,400);
 };
-const status=()=>{const e=$('n-st');if(e)e.textContent=!allowed?'Alerts are off on this phone.':next?'Alerts are on. Next: '+next.at.toLocaleDateString('en',{weekday:'short',day:'numeric',month:'short'})+' around 9 AM, '+next.title+'.':'Alerts are on. Nothing is scheduled yet, because no item has a due date.'};
+const status=()=>{const e=$('n-st');if(e)e.textContent=!allowed?'Alerts are off on this phone.':next?'Alerts are on. Next: '+next.at.toLocaleDateString('en',{weekday:'short',day:'numeric',month:'short'})+' around '+spoken()+', '+next.title+'.':'Alerts are on. Nothing is scheduled yet, because no item has a due date.'};
 // Alerts already on screen are out of date once the app is open.
 // What the phone reports about alerts, with a button for each thing the rider can fix.
 async function health(){
@@ -132,7 +136,12 @@ addEventListener('DOMContentLoaded',()=>{
     if(a==='app')return $('b-app').click();
     try{await Viewer[a]()}catch{say(a==='launch'?'This phone did not let the app open that page. In Settings, search for App launch.':'Search your phone settings for Battery optimization, then allow this app.');if(a==='launch')$('hon').open=true}};
   $('n-store').textContent=store.note;$('n-store').hidden=!store.note;
-  $('b-on').onclick=async()=>{if(await perm(true)){sync();say('Phone reminders are on. They arrive around 9 AM.')}else say('Notifications are blocked. Turn them on in Android Settings, Apps, ADV160 Tracker, Notifications.')};
+  $('b-on').onclick=async()=>{if(await perm(true)){sync();say('Phone reminders are on. They arrive around '+spoken()+'.')}else say('Notifications are blocked. Turn them on in Android Settings, Apps, ADV160 Tracker, Notifications.')};
+  $('n-time').value=time();$('n-time').onchange=()=>{
+    const v=$('n-time').value;if(!v){$('n-time').value=time();return}
+    try{const skip=skipToday(time(),localStorage.getItem(SKIP));skip?localStorage.setItem(SKIP,skip):localStorage.removeItem(SKIP);localStorage.setItem(TIME,v)}catch{return say('The time could not be saved. Free some phone storage, then try again.')}
+    if(drawn)window.onShinroDraw(...drawn);say('Alerts will come around '+spoken()+(allowed?'.':', once alerts are turned on.'));
+  };
   $('b-app').onclick=()=>Viewer.settings().catch(()=>say('Open Android Settings, Apps, ADV160 Tracker.'));
   $('b-long').onclick=async()=>{
     if(!await perm(true))return say('Notifications are blocked. Turn them on in Android Settings, Apps, ADV160 Tracker, Notifications.');
@@ -242,7 +251,7 @@ addEventListener('DOMContentLoaded',()=>{
   $('rs-ok').onclick=alone(async()=>{
     try{swap(migrate(blank()),null)}catch{$('rst').close();return say('Nothing was cleared, because there is no room for the safety copy. Free some phone storage, then try again.')}
     if(acct&&!acct.on)acct.hold(null);
-    for(const k of[DRAFT,MADE,SINCE,'shinro-ride',...Object.keys(LS).filter(k=>k.startsWith('shinro-stickers'))])LS.removeItem(k);
+    for(const k of[DRAFT,MADE,SINCE,TIME,SKIP,'shinro-ride',...Object.keys(LS).filter(k=>k.startsWith('shinro-stickers'))])LS.removeItem(k);$('n-time').value=time();
     show();tell();$('rst').close();location.hash='#home';setTimeout(()=>say('Everything is cleared. To take it back, use Undo restore or reset under Reminders and backup.'),60);
   });
   $('b-undo').onclick=alone(async()=>{
