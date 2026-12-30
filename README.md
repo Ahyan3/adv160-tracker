@@ -7,7 +7,7 @@ Maintenance log and reminders for a Honda ADV160 (PHP, Asia/Manila). An Android 
 1. `npm install`, plus Python 3 for the build script.
 2. Optional: put your own photo in `cover.jpg` and build with `OWN_COVER=1`. That build keeps the photo on the phone. Every other build uses `cover.sample.jpg`, so never publish one made with `OWN_COVER`.
 3. `npm run build` writes the app to `www/`.
-4. For accounts, apply `cloud/schema.sql`, then `cloud/files.sql`, to a Supabase project and put its URL and publishable key in `cloud.json`. In Auth > URL Configuration, set Site URL to `shinro://auth/confirm` and add `shinro://auth/confirm` and `shinro://auth/reset` to Redirect URLs.
+4. For accounts, apply `cloud/schema.sql`, then `cloud/files.sql` and `cloud/limits.sql` (limits per account), to a Supabase project and put its URL and publishable key in `cloud.json`. In Auth > URL Configuration, set Site URL to `shinro://auth/confirm` and add `shinro://auth/confirm` and `shinro://auth/reset` to Redirect URLs. Turn off Confirm email to let people sign up without your own mail server; a forgotten password can then not be recovered.
 
 ## Features
 
@@ -26,6 +26,7 @@ Maintenance log and reminders for a Honda ADV160 (PHP, Asia/Manila). An Android 
 ## Where things are
 
 - `src-app.html`: screens and styles. `native.js`: entry point that joins the modules and the phone features.
+- `fil/*.txt` the Filipino words (`English|Filipino`), `fil.js` matches them, `fil-ui.js` swaps them on the screen.
 - `store.js` storage and upgrades, `mirror.js` second copy of the log as a file, `backup.js` backup file, `sync.js` and `account.js` online copy, `remind.js` and `alerts.js` alerts, `care.js`, `fuel.js`, `trip.js`, `forecast.js`, `booklet.js`, `bikes.js`, `pdf.js`.
 - `ride.js`: the turning bike (WebGL). `mk3d.py` makes its `shape.png` and `wheel.webp` from `bike.webp`.
 - `check.js`, `ocr.js`, `ocr/`: panel reading.

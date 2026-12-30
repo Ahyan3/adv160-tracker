@@ -1,0 +1,203 @@
+# km is # km more than on {}.|Mas marami ng # km ang # km kaysa noong {}.
+If that is right, save again.|Kung tama iyon, i-save ulit.
+2025 US manual, not confirmed for the Philippines|2025 US manual, hindi pa kumpirmado para sa Pilipinas
+. 2025 US manual, not confirmed for the Philippines|. 2025 US manual, hindi pa kumpirmado para sa Pilipinas
+Booklet page #|Pahina # ng booklet
+. Booklet page #|. Pahina # ng booklet
+# month after you bought it|# buwan mula nang bilhin mo
+# months after you bought it|# buwan mula nang bilhin mo
+At # km or # month after you bought it|Sa # km o # buwan mula nang bilhin mo
+At # km or # months after you bought it|Sa # km o # buwan mula nang bilhin mo
+Was due at # km or # month after you bought it.|Dapat noong # km o # buwan mula nang bilhin mo.
+Was due at # km or # months after you bought it.|Dapat noong # km o # buwan mula nang bilhin mo.
+Mark it if it was done.|Markahan kung nagawa na.
+# topics, from braking to road rules|# paksa, mula pagpreno hanggang batas sa daan
+, reworded for a scooter, with general advice for Philippine roads.|, isinalin para sa scooter, may pangkalahatang payo para sa mga daan sa Pilipinas.
+Rules and fines change, and cities can add their own.|Nagbabago ang mga batas at multa, at may sarili ring patakaran ang mga siyudad.
+Ask the LTO, or the MMDA in Metro Manila.|Magtanong sa LTO, o sa MMDA sa Metro Manila.
+This is not legal advice.|Hindi ito legal na payo.
+Prices were seen online on {} and change often.|Nakita online ang mga presyo noong {} at madalas magbago.
+Where no price is shown, none was checked.|Kung walang nakasulat na presyo, walang na-check.
+Examples are not tested or sponsored.|Hindi nasubukan o sponsored ang mga halimbawa.
+General scooter advice.|Pangkalahatang payo para sa scooter.
+Your manual comes first.|Mas sundin ang manual mo.
+At least this, from Trip A.|Hindi bababa rito, mula sa Trip A.
+At most one alert a day, around this time.|Hanggang isang alert kada araw, bandang ganitong oras.
+Based on that, your log and the schedule.|Batay doon, sa log mo at sa iskedyul.
+Based on the|Batay sa
+Check the entries, or mark a missed refill.|Tingnan ang mga entry, o markahan ang nalaktawang pagpapagas.
+Everything else is included.|Kasama ang lahat ng iba pa.
+Log what you pay, and it is counted next time.|I-log ang ibinabayad mo, at isasama ito sa susunod.
+It needs services with a cost, or two full tanks.|Kailangan nito ng mga service na may halaga, o dalawang full tank.
+It has services in your log, so it is archived.|May mga service ito sa log mo, kaya naka-archive ito.
+The log keeps its name, and you can bring it back under Schedule.|Nananatili ang pangalan nito sa log, at maibabalik mo ito sa Iskedyul.
+The odometer stays at # km, because you have newer entries.|Mananatili ang odometer sa # km, dahil may mas bago kang mga entry.
+The dealer must have sent in your warranty card, or the coupon is not valid.|Dapat naipadala na ng dealer ang warranty card mo, kung hindi ay walang bisa ang coupon.
+Any entry counts: the odometer, fuel, or a quick tire check.|Kahit anong entry ay bilang: ang odometer, gas, o mabilis na check ng gulong.
+Tap an item to see what it looks like, or to correct its interval.|I-tap ang item para makita ang itsura nito, o itama ang pagitan nito.
+Type the new one, or add to it.|I-type ang bago, o dagdagan ito.
+Type the numbers below, or drag the box over the ODO or Trip number and tap Read box.|I-type ang mga numero sa ibaba, o i-drag ang kahon sa numero ng ODO o Trip at i-tap ang Basahin ang kahon.
+Try logging in, or ask for a new one.|Subukang mag-log in, o humingi ng bago.
+also done: {}|ginawa rin: {}
+also done:|ginawa rin:
+{} by {}|{}, {}
+due soon. by|Malapit na. bago ang
+{}. by|{}. bago ang
+Next: {}. by|Susunod: {}. bago ang
+Avoid:|Iwasan:
+Do not:|Huwag:
+Source:|Pinagmulan:
+Seen in shops:|Nakita sa mga shop:
+What to look for|Ano ang hahanapin
+Must have|Dapat meron
+Example layout|Halimbawang ayos
+Any|Kahit ano
+Armor|Armor
+Bandage, gauze, antiseptic, gloves|Benda, gasa, antiseptic, gloves
+Belt|Belt
+Bracket|Bracket
+Brake disc|Brake disc
+Buzz|Buzz
+Camera|Camera
+Cap goes here|Dito ang takip
+Chain|Kadena
+Check both ends before you buy|Tingnan ang dalawang dulo bago bumili
+Check with a cold engine|I-check nang malamig ang makina
+Chin bar|Chin bar
+Clear|Malinaw
+Clear and waterproof|Malinaw at waterproof
+Clear film over the panel|Malinaw na film sa panel
+Clear, with an anti-fog insert|Malinaw, may anti-fog insert
+Clips on the side|Naka-clip sa gilid
+Clutch side|Gilid ng clutch
+Coin battery|Bateryang barya
+Coolant|Coolant
+Covers the whole face|Natatakpan ang buong mukha
+Cracks or missing teeth mean replace it|Palitan kapag may bitak o bungi
+Damper|Damper
+Dipstick|Dipstick
+Disc|Disc
+Disc and caliper|Disc at caliper
+Elastic edge around the bottom|May garter sa laylayan
+Elastic net with covered hooks|Net na may balot ang kawit
+Expiry|Expiry
+Fill cap|Takip ng lagayan
+Fits the valve|Kasya sa pito
+Fluid window|Silipan ng fluid
+Front lever|Lever sa harap
+Front pulley|Pulley sa harap
+Gear oil|Gear oil
+Gears by the|Mga gear sa may
+Goes around the frame and a post|Ipinapaikot sa frame at poste
+Goes over your shoe|Isinusuot sa sapatos
+Gray or black folds mean it is dirty|Marumi na kapag kulay abo o itim ang tupi
+Green layer inside|Berdeng bahagi sa loob
+Grooved|May uka ang
+Handlebar|Manibela
+Hard caps over both knees|Matigas na takip sa dalawang tuhod
+Hard knuckles, closed wrist|Matigas na knuckles, sarado sa pulso
+Horn|Busina
+Jacket|Jacket
+Keep it above LWR|Dapat lampas sa LWR
+Level goes between|Dapat nasa pagitan ng
+Lock|Lock
+Lower mark|Ibabang marka
+Upper mark|Itaas na marka
+Mesh with hard pads inside|Mesh na may matigas na pad sa loob
+Microphone|Mikropono
+Minus|Negatibo
+Plus|Positibo
+Mirror|Salamin
+Nail|Pako
+Only when cold|Kapag malamig lang
+Opens with a key|Binubuksan ng susi
+Pad|Pad
+Pants|Pantalon
+Paper|Papel
+Place on a map|Lugar sa mapa
+Plugs|Mga plug
+Pressure gauge|Pressure gauge
+Pump|Pump
+Pump with a battery|Pump na may baterya
+Recorder|Recorder
+Reserve tank cap|Takip ng reserve tank
+Rubber|Goma
+Screws on the valve|Nakaturnilyo sa pito
+Seal|Selyo
+Sealant|Sealant
+Shines in|Kumikinang sa
+headlights|headlight
+Slider|Slider
+Small box|Maliit na box
+Smart key|Smart key
+Soft tips go in the ear|Malambot na dulo sa tainga
+Spark gap|Puwang ng spark
+Steel bars around the body|Bakal na bar sa paligid ng katawan
+Teeth on|May ngipin sa
+the inside|loob
+Thread|Turnilyo
+Tools|Mga gamit
+Valve|Pito
+Wash|Hugas
+Wear|Pudpod
+White insulator|Puting insulator
+Wire with a fuse|Wire na may fuse
+Wrench, screwdriver and hex keys|Liyabe, screwdriver at hex keys
+edge|gilid
+folds|tupi
+sole|suwelas
+mark|marka
+rear wheel|gulong sa likod
+Rules of Republic Act #|Mga patakaran ng Republic Act #
+Fixed flat tire|Naayos na flat na gulong
+Jan|Ene
+Feb|Peb
+Apr|Abr
+Jun|Hun
+Jul|Hul
+Aug|Ago
+Sep|Set
+Oct|Okt
+Dec|Dis
+Good morning|Magandang umaga
+# to #|# hanggang #
+{}, # to #|{}, # hanggang #
+{}, # to #, from an undated MotoDeal guide|{}, # hanggang #, mula sa MotoDeal guide na walang petsa
+{} from #|{} mula #
+{} at #|{} sa #
+{} from #, {} at #|{} mula #, {} sa #
+{} from #, {} from #|{} mula #, {} mula #
+{} at #, {} at #|{} sa #, {} sa #
+At most two, white or yellowish|Hanggang dalawa, puti o manilaw-nilaw
+Eight alarm disc locks in a Lazada guide from {}|Walong alarm disc lock sa isang Lazada guide noong {}
+New sticker: {}|Bagong sticker: {}
+New sticker: By the book|Bagong sticker: Ayon sa booklet
+Motorcycle Operator Manual of the Motorcycle Safety Foundation|Motorcycle Operator Manual ng Motorcycle Safety Foundation
+Motorcycle road code of New Zealand|Motorcycle road code ng New Zealand
+Top Gear Philippines on stopping under overpasses, {}|Top Gear Philippines tungkol sa paghinto sa ilalim ng overpass, {}
+Top Gear Philippines on the LTO memo of 2016|Top Gear Philippines tungkol sa LTO memo noong 2016
+AutoDeal on Republic Act 10913, {}|AutoDeal tungkol sa Republic Act 10913, {}
+The language could not be saved.|Hindi na-save ang wika.
+January|Enero
+February|Pebrero
+March|Marso
+April|Abril
+June|Hunyo
+July|Hulyo
+August|Agosto
+September|Setyembre
+October|Oktubre
+November|Nobyembre
+December|Disyembre
+This phone only. What you typed stays as it is, and the service history PDF stays in English.|Sa phone na ito lang. Hindi nagbabago ang mga na-type mo, at nananatiling English ang PDF ng service history.
+Open the page|Buksan ang page
+Your log could not be moved to the new format, so the app is using it as it was.|Hindi nailipat ang log mo sa bagong format, kaya ginagamit ito ng app sa dati nitong anyo.
+Nothing was lost.|Walang nawala.
+Free some phone storage, then reopen the app.|Magbakante ng storage sa phone, tapos buksan ulit ang app.
+Your log was saved by a newer version of this app.|Na-save ang log mo ng mas bagong bersyon ng app na ito.
+You can look, but not change it.|Puwede mong tingnan, pero hindi mababago.
+Install the newer version.|I-install ang mas bagong bersyon.
+The app opened the copy from the last time it started, so check your newest entries.|Binuksan ng app ang kopya mula sa huling pagbukas nito, kaya tingnan ang mga pinakabago mong entry.
+Google Calendar did not confirm the event.|Hindi kinumpirma ng Google Calendar ang event.
+Check your calendar before trying again.|Tingnan ang calendar mo bago subukan ulit.
+Alerts, backup, currency|Alerts, backup, pera

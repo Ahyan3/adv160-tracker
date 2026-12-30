@@ -1,0 +1,158 @@
+Engine oil|Engine oil
+Final drive oil|Final drive oil
+Air cleaner element|Air filter element
+CVT cleaning and belt check|Linis ng CVT at check ng belt
+Drive belt replacement|Palit ng drive belt
+Spark plug|Spark plug
+Brake pads check|Check ng brake pads
+Brake fluid|Brake fluid
+Radiator coolant|Radiator coolant
+Tire pressure check|Check ng hangin ng gulong
+Registration renewal|Renewal ng rehistro
+Insurance renewal|Renewal ng insurance
+First change at 1,000 km.|Unang palit sa 1,000 km.
+10W-30, JASO MB.|10W-30, JASO MB.
+Sooner if you ride in dust or rain.|Mas maaga kung dumadaan ka sa alikabok o ulan.
+DOT 3 or DOT 4.|DOT 3 o DOT 4.
+Tires|Gulong
+Brakes|Preno
+Engine|Makina
+Cooling|Cooling
+Air filter|Air filter
+Drive|Drive
+Papers|Papeles
+Original|Orihinal
+White|Puti
+Silver|Silver
+Black|Itim
+Red|Pula
+Blue|Asul
+Green|Berde
+Yellow|Dilaw
+Change the engine oil (10W-30, JASO MB), then reset the oil change indicator.|Palitan ang engine oil (10W-30, JASO MB), tapos i-reset ang oil change indicator.
+Do not keep stretching an overdue oil change, or fill it with a different grade.|Huwag patagalin ang lampas nang change oil, o lagyan ng ibang grade.
+Change the final drive oil.|Palitan ang final drive oil.
+Do not ignore a whine from the rear wheel area.|Huwag balewalain ang ugong mula sa may gulong sa likod.
+Replace the air cleaner element.|Palitan ang air filter element.
+Do not wash or oil the old element to reuse it.|Huwag hugasan o langisan ang luma para gamitin ulit.
+Have the CVT cleaned and the belt checked.|Ipalinis ang CVT at ipatingin ang belt.
+Do not ignore shudder, squeal or slipping when you pull away.|Huwag balewalain ang panginginig, tili o pagdulas kapag umaarangkada.
+Replace the drive belt.|Palitan ang drive belt.
+Do not take a long trip on an overdue belt.|Huwag bumiyahe nang malayo kung lampas na ang belt.
+If it breaks, the bike stops.|Kapag naputol ito, hihinto ang motor.
+Replace the spark plug.|Palitan ang spark plug.
+Do not ignore hard starting or misfires.|Huwag balewalain ang hirap mag-start o pagpalya ng makina.
+Check the brake pads and disc.|Tingnan ang brake pads at disc.
+Do not keep riding on thin pads or with grinding brakes.|Huwag magpatuloy kung manipis na ang pads o kumakaskas ang preno.
+Replace the brake fluid (DOT 3 or DOT 4).|Palitan ang brake fluid (DOT 3 o DOT 4).
+Do not top up from an old, already opened bottle.|Huwag magdagdag mula sa luma at bukas nang bote.
+Replace the radiator coolant.|Palitan ang radiator coolant.
+Do not open the radiator cap while the engine is hot.|Huwag buksan ang takip ng radiator habang mainit ang makina.
+Check both tire pressures while the tires are cold.|I-check ang hangin ng dalawang gulong habang malamig ang mga ito.
+Do not set tire pressure right after a ride.|Huwag magtakda ng hangin pagkagaling sa biyahe.
+Warm tires read high.|Mataas ang basa kapag mainit ang gulong.
+Renew the registration.|I-renew ang rehistro.
+Do not ride with an expired registration.|Huwag magmaneho nang expired ang rehistro.
+Renew the insurance.|I-renew ang insurance.
+Do not ride uninsured.|Huwag magmaneho nang walang insurance.
+Coolant temperature light|Coolant temperature light
+Stop somewhere safe, switch the engine off and let it cool.|Huminto sa ligtas na lugar, patayin ang makina at palamigin.
+Then check the coolant reserve tank and hoses.|Pagkatapos, tingnan ang reserve tank ng coolant at mga hose.
+Do not keep riding while it overheats, or open the radiator cap hot.|Huwag magpatuloy habang nag-o-overheat, o buksan ang takip ng radiator habang mainit.
+Engine (PGM-FI) light on with the engine running|Engine (PGM-FI) light, nakailaw habang umaandar ang makina
+Slow down and have a Honda dealer inspect the bike as soon as you can.|Magdahan-dahan at ipatingin agad ang motor sa Honda dealer.
+Do not ride hard or put off the inspection.|Huwag magmaneho nang matulin o ipagpaliban ang pagpapatingin.
+ABS light still on while riding|ABS light, nakailaw pa rin habang umaandar
+Have the ABS checked.|Ipatingin ang ABS.
+The brakes still work, but without ABS.|Gumagana pa ang preno, pero walang ABS.
+Do not brake hard on wet or loose roads until it is fixed.|Huwag prumeno nang madiin sa basa o maluwag na daan hangga't hindi naaayos.
+Torque control (T) light still on while riding|Torque control (T) light, nakailaw pa rin habang umaandar
+Have the torque control checked.|Ipatingin ang torque control.
+You can still ride, but open the throttle gently.|Puwede ka pang magmaneho, pero dahan-dahan sa throttle.
+Do not accelerate hard on wet or loose roads.|Huwag bumirit sa basa o maluwag na daan.
+Oil change indicator|Oil change indicator
+First fuel segment flashing|Kumukurap ang unang bar ng gas
+Refuel soon.|Magpagas na.
+About 1.3 L was left when it started flashing.|Mga 1.3 L na lang ang natira nang magsimulang kumurap.
+Do not run the tank dry.|Huwag ubusin ang laman ng tangke.
+{}, from your last check|{}, mula sa huling check mo
+Fuel showed # of # bars on your last check|# sa # bar ang gas sa huling check mo
+Have the battery and charging system tested.|Ipasuri ang baterya at charging system.
+Charge the battery and have it tested.|I-charge ang baterya at ipasuri.
+# V with the engine running (general guide, not a Honda limit)|# V habang umaandar ang makina (pangkalahatang gabay, hindi limit ng Honda)
+# V with the engine off (general guide, not a Honda limit)|# V habang patay ang makina (pangkalahatang gabay, hindi limit ng Honda)
+Do not leave the ignition on with the engine off.|Huwag iwang naka-on ang ignition nang patay ang makina.
+Check tire pressure, dragging brakes and the air cleaner.|Tingnan ang hangin ng gulong, sumasabit na preno at air filter.
+Panel shows # km/L, below your logged #|# km/L ang nasa panel, mas mababa sa naka-log mong #
+Have a mechanic check: {}|Ipatingin sa mekaniko: {}
+Have a mechanic check:|Ipatingin sa mekaniko:
+You marked this Critical in your journal on {}|Minarkahan mo itong Kritikal sa journal mo noong {}
+You marked this Attention required in your journal on {}|Minarkahan mo itong Kailangang asikasuhin sa journal mo noong {}
+Do not ride until this is checked: {}|Huwag magmaneho hangga't hindi ito natitingnan: {}
+Do not ride until this is checked:|Huwag magmaneho hangga't hindi ito natitingnan:
+# thing needs attention now|# bagay ang kailangang asikasuhin ngayon
+# things need attention now|# bagay ang kailangang asikasuhin ngayon
+Nothing overdue, but # coming up|Walang lampas na, pero # ang malapit na
+Not enough logged yet|Kulang pa ang naka-log
+Nothing due from what you have logged|Walang dapat gawin batay sa naka-log mo
+First entry|Unang entry
+Save anything in the log|Mag-save ng kahit ano sa log
+Fresh oil|Sariwang langis
+Log an oil change|Mag-log ng change oil
+Stopping power|Lakas ng preno
+Log a brake pads check|Mag-log ng check ng brake pads
+Right pressure|Tamang hangin
+Log a tire pressure check|Mag-log ng check ng hangin
+Four weeks|Apat na linggo
+Check in 4 weeks in a row|Mag-check nang 4 na linggong sunod-sunod
+Twelve weeks|Labindalawang linggo
+Check in 12 weeks in a row|Mag-check nang 12 linggong sunod-sunod
+By the book|Ayon sa booklet
+Confirm an interval from your booklet or dealer|Kumpirmahin ang isang pagitan mula sa booklet o dealer
+True mileage|Tunay na konsumo
+Log two full tanks|Mag-log ng dalawang full tank
+Good ears|Matalas ang pandinig
+Resolve a journal entry|Ayusin ang isang journal entry
+Geared up|Kumpleto sa gamit
+Tick every must-have accessory|I-check ang lahat ng dapat meron
+Safe copy|Ligtas na kopya
+Make a backup|Gumawa ng backup
+A liquid sold in bottles.|Likidong nabibili sa bote.
+New oil is clear and golden.|Malinaw at kulay ginto ang bagong langis.
+Used oil turns dark.|Umiitim ang gamit na.
+Inside the engine.|Nasa loob ng makina.
+You see it on the dipstick, which is the oil fill cap.|Makikita sa dipstick, na siya ring takip ng lagayan ng langis.
+A small amount of gear oil, separate from the engine oil.|Kaunting gear oil, hiwalay sa engine oil.
+In the gear case beside the rear wheel, on the left side.|Nasa gear case sa tabi ng gulong sa likod, sa kaliwa.
+A folded paper filter in a frame.|Nakatuping papel na filter sa loob ng frame.
+It stops dust from getting into the engine.|Hinaharang nito ang alikabok papasok sa makina.
+In a black plastic box on the left side.|Nasa itim na plastic na kahon sa kaliwa.
+The automatic transmission: two pulleys with a belt between them.|Ang automatic transmission: dalawang pulley na may belt sa pagitan.
+A shop has to open the cover.|Shop dapat ang magbukas ng takip.
+Under the long cover on the left side.|Nasa ilalim ng mahabang takip sa kaliwa.
+A thick black rubber loop with teeth.|Makapal na itim na gomang may ngipin.
+It turns the rear wheel.|Pinapaikot nito ang gulong sa likod.
+Inside the CVT cover, on the left side.|Nasa loob ng takip ng CVT, sa kaliwa.
+A small metal and white ceramic part.|Maliit na piyesang metal at puting ceramic.
+It makes the spark that burns the fuel.|Ito ang gumagawa ng spark na nagsisindi ng gas.
+Screwed into the engine, behind the body panels.|Nakaturnilyo sa makina, sa likod ng mga fairing.
+A shop can reach it for you.|Kayang abutin ng shop para sa iyo.
+Two thin blocks that squeeze the metal disc when you brake.|Dalawang manipis na bloke na umiipit sa metal na disc kapag prumepreno ka.
+They wear down with use.|Napupudpod ang mga ito sa paggamit.
+Inside the calipers on the wheels.|Nasa loob ng caliper sa mga gulong.
+For the front, look at the caliper from the front of the bike.|Para sa harap, silipin ang caliper mula sa harap ng motor.
+A clear to light yellow liquid.|Malinaw hanggang mapusyaw na dilaw na likido.
+It turns brown as it gets old.|Nagiging kayumanggi habang naluluma.
+In a small tank on the handlebar, by the front brake lever.|Nasa maliit na tangke sa manibela, malapit sa lever ng preno sa harap.
+A colored liquid that keeps the engine from overheating.|May kulay na likido na pumipigil sa pag-overheat ng makina.
+In the reserve tank, under the floor mat on the right side.|Nasa reserve tank, sa ilalim ng floor mat sa kanan.
+You check the air inside with a pressure gauge on the valve.|Sinusukat ang hangin sa loob gamit ang pressure gauge sa pito.
+Do it before riding, while the tires are cold.|Gawin bago umalis, habang malamig ang gulong.
+The valve is on the rim of each wheel.|Nasa mags ng bawat gulong ang pito.
+The right pressures are in your manual.|Nasa manual mo ang tamang hangin.
+The OR and CR, your papers from the LTO.|Ang OR at CR, mga papel mo mula sa LTO.
+The OR is the receipt you get when you renew.|Ang OR ang resibong nakukuha mo kapag nag-renew.
+With you when you ride.|Dala mo kapag nagmamaneho.
+Honda puts a document bag under the seat.|May lagayan ng dokumento ang Honda sa ilalim ng upuan.
+The policy or certificate that shows your cover and the day it ends.|Ang policy o certificate na nagpapakita ng sakop at kung kailan matatapos.
+With your OR and CR.|Kasama ng OR at CR mo.
