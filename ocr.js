@@ -60,7 +60,10 @@ function segments({on,w,h}){
   for(let i=0;i<=w;i++){let a=-1,b=-1;if(i<w)for(let j=0;j<h;j++)if(M[j*w+i]){if(a<0)a=j;b=j}
     if(a>=0){cur??={x0:i,y0:h,y1:0};cur.x1=i;cur.y0=Math.min(cur.y0,a);cur.y1=Math.max(cur.y1,b)}else if(cur){runs.push(cur);cur=null}}
   const D=Math.max(...runs.map(q=>q.y1-q.y0+1));if(D<h*.3)return null;
-  const full=q=>q.y1-q.y0+1>=D*.8;while(runs.length&&!full(runs[0]))runs.shift();while(runs.length&&!full(runs.at(-1)))runs.pop();
+  const full=q=>q.y1-q.y0+1>=D*.8;while(runs.length&&!full(runs[0])){const q=runs.shift();if(q.y1-q.y0>D*.45&&runs[0]?.x0-q.x1<D*.6)return null} // a broken digit in front is not dropped
+  while(runs.length&&!full(runs.at(-1)))runs.pop();
+  // Digits stand at equal steps, right edge to right edge. A wider step means one in between was lost.
+  for(let i=1;i<runs.length;i++)if(runs[i].x1-runs[i-1].x1>D*1.2)return null;
   let out='';
   for(const q of runs){
     const W=q.x1-q.x0+1,Q=q.y1-q.y0+1;if(!full(q)||W>D*.85)return null;
@@ -72,7 +75,7 @@ function segments({on,w,h}){
     let k='';for(const z in f){if(f[z]>.35&&f[z]<.65)return null;if(f[z]>.5)k+=z}
     if(!(k in BARS))return null;out+=BARS[k];
   }
-  return out||null;
+  segments.end=runs.at(-1).x1/w;return out||null;
 }
 const tidy=s=>s.replace(/[^\d.]/g,'').replace(/^\.+|\.+$/g,'');
 // [thicken, light-flattening radius, slant]. Small radii drop smears and bubbles; slant matches the panel's lettering.
@@ -104,30 +107,36 @@ export const readBox=digits(async(src,box,fix,trim=false)=>{
 // The quick way: the bars alone, tried over slightly moved boxes and slopes. An answer only when nearly all tries agree.
 // Seen from the side, the lower lines sit higher or lower than the words above them say, so the far boxes come last.
 const MOVE=[[0,0,1,1],[-.12,-.1,1.05,1.2],[0,.08,1,1],[0,-.08,1,1],[0,0,.93,1]],FAR=[-.35,-.25,-.17,.17,.25,.35].map(b=>[0,b,1,1]);
-export function readBars(src,[x,y,w,h],fix){
-  const votes={},at={};let sum=0;
+// Numbers on the panel always end at the same place, the lower ones a little further right than the average. A reading that stops short of it (end, a share of the box) lost its last digits.
+export function readBars(src,[x,y,w,h],fix,end=0){
+  const votes={},at={},ends={};
   for(const[slope,boxes]of[[0,MOVE],[-.05,MOVE],[.05,MOVE],[0,FAR],[-.05,FAR],[.05,FAR],[-.1,MOVE],[.1,MOVE]]){
     for(const[a,b,c,d]of boxes)for(const shear of[0,.1,.2])for(const rad of[.7,.25,.18,.12]){
-      const D=segments(prep(src,[x+a*h,y+b*h,w*c,h*d],{invert:true,grow:0,rad,shear,slope,trim:true,bits:true})),t=D&&fix(D);if(t){votes[t]=(votes[t]||0)+1;(at[t]??=[]).push(b);sum++}}
+      const D=segments(prep(src,[x+a*h,y+b*h,w*c,h*d],{invert:true,grow:0,rad,shear,slope,trim:true,bits:true})),t=D&&(a*h/w+c*segments.end>=end)&&fix(D);if(t){votes[t]=(votes[t]||0)+1;(at[t]??=[]).push(b);(ends[t]??=[]).push(x+a*h+w*c*segments.end)}}
     // A box that cuts digits off gives a part of the number, which speaks for it. A longer one speaks against it.
     const n=t=>t.replace('.',''),l=Object.entries(votes),part=t=>l.reduce((s,o)=>s+(n(t).includes(n(o[0]))?o[1]:0),0);
     const t=l.filter(o=>o[1]>=5).sort((a,b)=>part(b[0])-part(a[0])||b[1]-a[1])[0];
-    if(t&&part(t[0])>=12&&sum-part(t[0])<=part(t[0])*.1&&!l.some(o=>o[1]>1&&o!==t&&n(o[0]).includes(n(t[0]))))return{text:t[0],votes,sure:true,off:at[t[0]].reduce((a,b)=>a+b)/t[1]*h};
+    // Scraps of one or two digits left from a longer number say nothing either way.
+    const yes=t&&part(t[0]),no=t&&l.reduce((s,o)=>s+(n(o[0]).length>n(t[0]).length-2&&!n(t[0]).includes(n(o[0]))?o[1]:0),0);
+    if(t&&(yes>=12?no<=yes*.1:yes>=6&&!no&&n(t[0]).length>2)&&t[1]>=yes*.2&&!l.some(o=>o[1]>1&&o!==t&&n(o[0]).includes(n(t[0]))))return{text:t[0],votes,sure:true,end:ends[t[0]].reduce((a,b)=>a+b)/t[1],off:at[t[0]].reduce((a,b)=>a+b)/t[1]*h};
   }
-  return{text:null,votes,off:0};
+  const m=Object.keys(votes).sort((a,b)=>b.length-a.length||votes[b]-votes[a]).find(k=>votes[k]>4);
+  return{text:null,votes,off:m?at[m].reduce((a,b)=>a+b)/votes[m]*h:0};
 }
-// Where the small label sits for a box drawn tightly around digits: just above, at the right end.
-export const labelZone=([x,y,w,h])=>[x+w-1.9*h,y-.72*h,3.2*h,.8*h];
-// Which number is this? Reads that label: 'odo', 'a', 'b', 'trip' (A or B unclear) or null.
-export const readLabel=words(async(src,[x,y,w,h])=>{
+// Where the small labels sit for a box drawn tightly around digits: TRIP A and TRIP B above the right end, TOTAL and RANGE above the left.
+export const labelZone=([x,y,w,h])=>[[x+w-1.9*h,y-.72*h,3.2*h,.8*h],[x+w-5.6*h,y-.76*h,4.2*h,.86*h]];
+// Which number is this? Reads those labels: 'odo', 'a', 'b', 'trip' (A or B unclear), 'range' (distance left on the fuel) or null.
+export const readLabel=words(async(src,zones)=>{
   const e=await worker('eng');await e.setParameters({tessedit_pageseg_mode:PSM.SPARSE_TEXT});
-  const X=Math.max(0,x),Y=Math.max(0,y),z=[X,Y,Math.min(src.width-X,w),Math.min(src.height-Y,h)];
-  let trip=0,total=0,a=0,b=0;
-  for(const[grow,rad,H,slope]of LAB){
+  const Z=zones.map(([x,y,w,h])=>{const X=Math.max(0,x),Y=Math.max(0,y);return[X,Y,Math.min(src.width-X,x+w-X),Math.min(src.height-Y,y+h-Y)]}).filter(z=>z[2]>8&&z[3]>8);
+  let trip=0,total=0,range=0,a=0,b=0;
+  for(const[grow,rad,H,slope]of LAB)for(const z of Z){
     const t=(await e.recognize(prep(src,z,{invert:true,grow,rad,H,slope}))).data.text.toUpperCase();readLabel.raw?.push(t.trim());
-    const m=t.match(/(?:TR[I1L|]P?|RIP)\W*(\w?)/);if(m){trip++;if(/[A4]/.test(m[1]))a++;else if(/[B8]/.test(m[1]))b++}else if(/TO.?AL|TOT|OTA|TAL\b|\bODO/.test(t))total++;
+    if(/RAN|ANGE|[PR]ANC/.test(t)){range++;if(range>1&&!trip&&!total)return'range';continue}
+    const m=t.match(/(?:TR[I1L|][PDRB]?|RIP)\W*(\w?)/);if(m){trip++;if(/[A4]/.test(m[1]))a++;else if(/[B8R]/.test(m[1]))b++}else if(/TO.?AL|TOT|OTA|TAL\b|\bODO/.test(t))total++;
     if((a>1&&!b)||(b>1&&!a)||(total>1&&!trip))break;
   }
+  if(range>Math.max(trip,total))return'range';
   return trip>total?(a>b?'a':b>a?'b':'trip'):total>trip?'odo':null;
 });
 const LAB=[[0,.5,70,0],[0,.3,90,0],[0,.18,90,0],[0,.18,90,.07],[0,.18,90,-.07],[0,.12,110,.07],[0,.12,110,-.07],[1,.5,70,0],[0,.9,50,0],[0,.9,110,0]];
@@ -166,7 +175,7 @@ export const findPanel=words(async(src,stop=()=>false)=>{
       const d=Math.atan2(C[1]-A[1],C[0]-A[0]),fine=Math.abs(d)>.02,cx=img.width/2,cy=img.height/2,co=Math.cos(d),si=Math.sin(d);
       const [x,y]=fine?[cx+(L[0]-cx)*co+(L[1]-cy)*si,cy-(L[0]-cx)*si+(L[1]-cy)*co]:L,u=Math.hypot(C[0]-A[0],C[1]-A[1]);
       const all=deg-(fine?d*180/Math.PI:0);
-      return{img:all?turn(src,all):src,deg:all,at:[x,y,u],avg:[x+.62*u,y+.17*u,.98*u,.52*u],low:[x-.04*u,y+.94*u,1.95*u,.6*u],label:[x+1.2*u,y+.76*u,1.05*u,.36*u]};
+      return{img:all?turn(src,all):src,deg:all,at:[x,y,u],avg:[x+.62*u,y+.17*u,.98*u,.52*u],low:[x-.04*u,y+.94*u,1.95*u,.6*u],end:.755,after:e=>(e+.04*u-(x-.04*u))/(1.95*u),label:[[x+1.2*u,y+.76*u,1.05*u,.36*u],[x-.08*u,y+.74*u,1.24*u,.38*u]]};
     }
   }
   return null;

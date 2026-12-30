@@ -21,7 +21,7 @@ Maintenance log and reminders for a Honda ADV160 (PHP, Asia/Manila). An Android 
 - Schedule: intervals by km and months, each labeled as from the manual, an estimate, or yours. Renewals too.
 - Service booklet, service history PDF, several bikes, home screen widget.
 - Gear to buy (6 tabs) and Riding advice (11 tabs, with Philippine road rules and their sources).
-- Reminders around 9 AM, at most one a day. Backup, restore and reset.
+- Reminders at a time you choose (9 AM at first), at most one a day. Search in the log. Backup, restore and reset.
 
 ## Where things are
 
@@ -42,7 +42,7 @@ To offer it inside the app, copy the APK to `release/ADV160-Tracker.apk`, list w
 
 ## Tests
 
-`npm test` after a build. The unit checks (`*t.mjs`, `*test.mjs`) run in Node, with PGlite for the database rules. The screen checks (`r2.js` to `r27.js`, `test.js`) need Playwright with Chromium, which is not in `package.json`.
+`npm test` after a build. The unit checks (`*t.mjs`, `*test.mjs`) run in Node, with PGlite for the database rules. The screen checks (`r2.js` to `r28.js`, `test.js`) need Playwright with Chromium, which is not in `package.json`.
 
 ## Rules
 

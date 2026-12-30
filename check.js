@@ -10,7 +10,7 @@ const whole=t=>/^\d{1,6}$/.test(t)?String(+t):null;
 const F={km:['Distance'],avg:['Average km/L',range(10,90)],volts:['Battery volts',range(8,18)]};
 const NAME={odo:'ODO',a:'Trip A',b:'Trip B'};
 const kind=()=>document.querySelector('[name=c-kind]:checked')?.value||null;
-const digits=t=>/^\d{1,6}$/.test(t)?t:null;
+const digits=t=>/^\d{2,6}$/.test(t)?t:null;
 // The digits read for the distance, kept so that choosing ODO or a trip afterwards puts the decimal point in the right place.
 const fill=(raw,k)=>{const v=kmFix(k)(raw);filled=v&&{raw,v};return v};
 const setKind=k=>{for(const e of document.getElementsByName('c-kind'))e.checked=e.value===k};
@@ -29,7 +29,7 @@ async function read(){
   if(busy)return;busy=true;moved=true;const id=run,k=target,b=[...box];$('c-read').disabled=true;say('Reading the box');step('Reading the box');
   try{
     let lab=k==='km'?await readLabel(img,labelZone(b)):null;if(id!==run)return;
-    if(k==='km'){if(NAME[lab])setKind(lab);else lab=lab||kind()}
+    if(lab==='range'){byHand();return say(RANGE)}if(k==='km'){if(NAME[lab])setKind(lab);else lab=lab||kind()}
     const r=await readBox(img,b,k==='km'?kmFix(lab):F[k][1],true);if(id!==run)return;
     if(!r)return say('Could not read that. Fit the box closely around the digits, or type the number below.');
     $('c-'+k).value=r.text;if(k==='km')$('c-alt').hidden=true;
@@ -37,6 +37,7 @@ async function read(){
   }catch(e){if(id===run)say('The reader could not start. Type the numbers below.')}
   finally{busy=false;$('c-read').disabled=false;if(id===run)step(null);tell()}
 }
+const RANGE='The panel shows RANGE, the distance left on your fuel. It is not the odometer. Switch the panel to TOTAL or TRIP and take another photo, or type the number below.';
 const byHand=()=>{$('c-hand').open=true};
 // Two different readings of the same number: the rider picks, nothing is filled in by guessing.
 function choose(list,lab){
@@ -58,18 +59,21 @@ async function auto(id){
     const at=t=>{if(!off())step(t);return new Promise(f=>setTimeout(f))},put=(k,v)=>{if(v!=null&&!$('c-'+k).value)$('c-'+k).value=v};
     // The quick reading goes first, and what is already known is filled in while the rest is still being read.
     put('bars',X.bars);await at('Reading the numbers');if(id!==run)return;
-    let A=readBars(P.img,P.avg,F.avg[1]);put('avg',A.text);await at('Reading ODO or Trip');if(id!==run)return;
-    const D=readBars(P.img,P.low,digits),[lx,ly,lw,lh]=P.label,lab=await readLabel(P.img,[lx,ly+D.off,lw,lh]);if(id!==run)return;
+    let A=readBars(P.img,P.avg,F.avg[1],.77);put('avg',A.text);await at('Reading ODO or Trip');if(id!==run)return;
+    const D=readBars(P.img,P.low,digits,A.text?P.after(A.end):P.end),lab=await readLabel(P.img,P.label.map(([a,b,c,d])=>[a,b+D.off,c,d]));if(id!==run)return;
     if(!A.text){await at('Reading the average');A=await readBox(P.img,P.avg,F.avg[1],true);if(id!==run)return;put('avg',A?.text)}
     if(moved)return;
-    const[x,y,w,h]=P.low,fix=kmFix(lab);let r=D.text&&fill(D.text,lab)?{text:filled.v,votes:{}}:null,r2=r;
-    if(!r){await at('Reading the distance');r=await readBox(P.img,P.low,fix,true);if(off())return;await at('Checking the distance again');r2=await readBox(P.img,[x-.12*h,y-.1*h,w*1.05,h*1.2],fix,true)}
+    const[x,y,w,h]=P.low,fix=kmFix(lab);let r=lab!=='range'&&D.text&&fill(D.text,lab)?{text:filled.v,votes:{}}:null,r2=r;
+    if(!r&&lab!=='range'){await at('Reading the distance');r=await readBox(P.img,P.low,fix,true);if(off())return;await at('Checking the distance again');r2=await readBox(P.img,[x-.12*h,y-.1*h,w*1.05,h*1.2],fix,true)}
     if(off())return;
     const L=X.lamps,norm=['abs','tc'].filter(k=>L.includes(k)).map(k=>k==='abs'?'ABS':'T'),ask=['temp','engine'].filter(k=>L.includes(k)).map(k=>k==='temp'?'coolant temperature':'engine'),
       rest=(A?.text?'\nAverage '+A.text+' km/L':'')+(X.bars!=null?'\nFuel '+X.bars+' of 8 bars':'')+(norm.length?'\n'+norm.join(' and ')+' lit, which is normal until you ride':'')+(ask.length?'\nThe '+ask.join(' and ')+' light looks lit. If it is, tick it below.':'');
+    if(lab==='range'){byHand();return say(RANGE+rest)}
     if(!r){byHand();return say('The distance was not clear. '+hint+rest)}
     setKind(NAME[lab]?lab:null);
     if(!r2||r2.text!==r.text){const L=[...new Set([r.text,...(r2?[r2.text]:[]),...Object.entries(r.votes).sort((a,b)=>b[1]-a[1]).slice(1,2).map(v=>v[0])])];choose(L,lab);return say('Not sure about the distance. Tap the one on your panel, or type it below.'+rest)}
+    // Ten times too much is a decimal that was too faint to see.
+    if(lab==='odo'&&last&&+r.text>last+5000&&+r.text/10>=last-1&&+r.text/10<last+5000){choose([String(Math.floor(+r.text/10)),r.text],lab);return say('Not sure about the distance. Tap the one on your panel, or type it below.'+rest)}
     $('c-km').value=r.text;
     say(which(lab)+r.text+' km'+rest+'\nFilled in for you. Compare with the photo, then save.'+(NAME[lab]?odd(lab,+r.text):pickOne));
   }catch(e){if(id===run){byHand();say('The reader could not start. Type the numbers below.')}}
