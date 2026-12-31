@@ -1,4 +1,5 @@
-- A new design for the whole app, with new fonts and a sky, hills and road behind the bike
-- Coming up is now a road: each service is a stop, and its ring fills as it gets closer
-- Orange and red now only appear when something needs your attention
-- The Log, the six-month costs and the Profile menu are easier to scan
+- A new 3D ADV160 on Home that turns all the way around: drag it, or give it a push and let it glide
+- See the left side, the back and the cockpit, and zoom in on the details
+- Every paint color works on it, and Photos and color now shows the same bike
+- The dots follow their parts, and fade when a part is on the far side
+- Prefer the first picture? Choose 3D bike or Picture under Profile, Photos and color
