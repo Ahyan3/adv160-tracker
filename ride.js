@@ -55,6 +55,7 @@ export function unpack(buf){
   let hi=0;for(let i=0;i<ni;i++){const x=hi-un(u[at+i]|u[at+ni+i]<<8|u[at+2*ni+i]<<16);I[i]=x;if(x>=hi)hi=x+1}
   return{V,I,nv,ni};
 }
+const load=u=>new Promise((k,x)=>{const m=new Image;m.onload=()=>k(m);m.onerror=x;m.src=u});
 const lin=h=>[1,3,5].map(i=>(parseInt(h.slice(i,i+2),16)/255)**2.2);
 function gfx(cv,D){
   const o={alpha:true,antialias:true,premultipliedAlpha:true},gl=cv.getContext('webgl2',o)||cv.getContext('webgl',o);if(!gl||!(window.WebGL2RenderingContext&&gl instanceof WebGL2RenderingContext)&&!gl.getExtension('OES_element_index_uint'))return null;
@@ -80,26 +81,27 @@ function gfx(cv,D){
 }
 // el: the stage. Its first canvas holds the painted flat picture, which stays as the fallback.
 export function ride(el,{calm,changed,ready}){
-  const home=()=>own()||!G?0:HOME,S={yaw:0,zoom:1,px:0,py:0},flat=el.querySelector('canvas'),pins=el.querySelector('.pins'),svg=el.querySelector('svg'),img=el.querySelector('img');
-  let drag=null,G=null,cv=null,paint='#a3966c',lit=0,glide=0,was=false,spin=0,speed=0,seen=false,raf=0,last=0,still=false,clock=0;
+  // on(): the 3D bike is shown. Otherwise it is the side picture, which zooms and spins its wheels but does not turn.
+  const on=()=>!!G&&!el.classList.contains('pic'),home=()=>own()||!on()?0:HOME,S={yaw:0,zoom:1,px:0,py:0},flat=el.querySelector('canvas'),pins=el.querySelector('.pins'),svg=el.querySelector('svg'),img=el.querySelector('img');
+  let drag=null,G=null,cv=null,paint='#a3966c',lit=0,glide=0,mode='',pc=null,art=null,spin=0,speed=0,seen=false,raf=0,last=0,still=false,clock=0;
   try{still=localStorage.getItem('shinro-still')==='1'}catch{}
   const own=()=>el.classList.contains('own'),bare=()=>el.classList.contains('bare'),turned=()=>Math.abs(wrap(S.yaw-home()))>.5||S.zoom>1.01,moving=()=>!still&&!calm()&&!bare();
   function fit(){
-    S.yaw=own()?clamp(S.yaw,-35,35):G?wrap(S.yaw):0;S.zoom=clamp(S.zoom,1,ZOOM);const m=S.zoom-1;S.px=clamp(S.px,-W/2*m,W/2*m);S.py=clamp(S.py,-H/2*m,H/2*m);
+    S.yaw=own()?clamp(S.yaw,-35,35):on()?wrap(S.yaw):0;S.zoom=clamp(S.zoom,1,ZOOM);const m=S.zoom-1;S.px=clamp(S.px,-W/2*m,W/2*m);S.py=clamp(S.py,-H/2*m,H/2*m);
   }
   function place(){
     const w=el.clientWidth/W,t=turned();el.classList.toggle('turned',t);el.classList.toggle('zoomed',S.zoom>1.01);el.style.touchAction=S.zoom>1.01?'none':'pan-y';
     if(own()){const f=t?`perspective(900px) translate(${S.px*w}px,${S.py*w}px) scale(${S.zoom}) rotateY(${S.yaw}deg)`:'';img.style.transform=pins.style.transform=f;for(const b of pins.children)b.style.translate=''}
     else{
-      img.style.transform=pins.style.transform='';svg.style.transform=S.zoom>1.01?`translate(${S.px*w}px,${S.py*w}px) scale(${S.zoom})`:'';svg.classList.toggle('away',!!G);
+      img.style.transform=pins.style.transform='';svg.style.transform=flat.style.transform=pc.style.transform=S.zoom>1.01&&!on()?`translate(${S.px*w}px,${S.py*w}px) scale(${S.zoom})`:'';svg.classList.toggle('away',on());
       // each dot sits on its part; it fades when the part is on the far side
-      const L=[...pins.children].map(b=>{const x=parseFloat(b.style.left)*8.4,y=parseFloat(b.style.top)*5.7,at=G&&SPOTS[b.dataset.z];if(!at)return{b,x,y,q:[x+(x-W/2)*(S.zoom-1)+S.px,y+(y-H/2)*(S.zoom-1)+S.py]};
+      const L=[...pins.children].map(b=>{const x=parseFloat(b.style.left)*8.4,y=parseFloat(b.style.top)*5.7,at=on()&&SPOTS[b.dataset.z];if(!at)return{b,x,y,q:[x+(x-W/2)*(S.zoom-1)+S.px,y+(y-H/2)*(S.zoom-1)+S.py]};
         return{b,x,y,at,q:project(...at,S),far:Math.abs(at[2])>40&&Math.cos(rad(S.yaw))*Math.sign(at[2])<-.05}});
       // dots that would cover each other move apart, so that each one can be tapped
-      if(G&&w){const near=L.filter(o=>o.at&&o.b.offsetWidth),gap=38/w;for(let n=0;n<8;n++)for(const a of near)for(const o of near)if(a!==o){let dx=o.q[0]-a.q[0],dy=o.q[1]-a.q[1];const d=Math.hypot(dx,dy);if(d>=gap)continue;if(d<1){dx=0;dy=1}const k=(gap-d)/2/(d<1?1:d);a.q[0]-=dx*k;a.q[1]-=dy*k;o.q[0]+=dx*k;o.q[1]+=dy*k}}
+      if(on()&&w){const near=L.filter(o=>o.at&&o.b.offsetWidth),gap=38/w;for(let n=0;n<8;n++)for(const a of near)for(const o of near)if(a!==o){let dx=o.q[0]-a.q[0],dy=o.q[1]-a.q[1];const d=Math.hypot(dx,dy);if(d>=gap)continue;if(d<1){dx=0;dy=1}const k=(gap-d)/2/(d<1?1:d);a.q[0]-=dx*k;a.q[1]-=dy*k;o.q[0]+=dx*k;o.q[1]+=dy*k}}
       for(const{b,x,y,q,far}of L){b.toggleAttribute('data-far',!!far);b.style.zIndex=far?0:1;b.style.translate=`${(q[0]-x)*w}px ${(q[1]-y)*w}px`}
     }
-    changed?.({turned:t,still:still||calm(),yaw:S.yaw,zoom:S.zoom});
+    changed?.({turned:t,flat:!on()&&!own(),still:still||calm(),yaw:S.yaw,zoom:S.zoom});
   }
   function frame(now){
     raf=0;const box=document.querySelector('dialog[open]'),go=moving()&&seen&&!document.hidden&&!box,dt=Math.min(.1,(now-last)/1000);
@@ -107,18 +109,30 @@ export function ride(el,{calm,changed,ready}){
     last=now;speed+=((go?1:0)-speed)*Math.min(1,dt*2.2);if(!go&&(speed<.02||!seen||document.hidden||box))speed=0;
     spin=(spin+dt*speed*5.2)%(Math.PI*2*112*102);clock+=dt*speed;el.classList.toggle('going',go&&speed>.1);
     if(Math.abs(glide)>4&&!drag){S.yaw+=glide*dt;glide*=Math.exp(-dt*4);fit();place()}else if(!drag)glide=0;
-    lit=Math.max(0,lit-dt/1.6);if(G&&!own())G.draw(S,spin,(Math.sin(clock*7)*.9+Math.sin(clock*11.3)*.6)*speed,Math.min(1,lit*3));
+    lit=Math.max(0,lit-dt/1.6);const bob=(Math.sin(clock*7)*.9+Math.sin(clock*11.3)*.6)*speed;if(own());else if(on())G.draw(S,spin,bob,Math.min(1,lit*3));else side(bob);
     if(go||speed>0||glide||lit)raf=requestAnimationFrame(frame);
   }
   const kick=()=>{if(!raf){last=performance.now()-31;raf=requestAnimationFrame(frame)}};
   const size=()=>{if(!cv)return;const d=Math.min(2,devicePixelRatio||1),w=Math.round(el.clientWidth*d);if(w&&cv.width!==w){cv.width=w;cv.height=Math.round(w*H/W)}};
-  const skin=c=>{if(c!==undefined)paint=c||'#a3966c';if(G){G.color(paint);kick()}};
+  const skin=c=>{if(c!==undefined)paint=c||'#a3966c';if(art)art.cut=null;if(G)G.color(paint);kick()};
+  // The side picture with wheels that spin: the wheels are drawn first, then the bike with holes where they show.
+  pc=document.createElement('canvas');pc.width=W;pc.height=H;pc.className='pc';flat.after(pc);
+  function side(bob){
+    if(!art){art={};Promise.all([load('hole.png'),load('wheel.webp')]).then(([h,w])=>{
+      const c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d',{willReadFrequently:true});g.drawImage(h,0,0);const d=g.getImageData(0,0,W,H);for(let i=0;i<d.data.length;i+=4){d.data[i+3]=d.data[i];d.data[i]=d.data[i+1]=d.data[i+2]=0}g.putImageData(d,0,0);
+      Object.assign(art,{hole:c,wheel:w,cut:null});kick()},()=>{})}
+    if(!art.hole)return;
+    if(!art.cut){const c=art.cut=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');g.drawImage(flat,0,0);g.globalCompositeOperation='destination-out';g.drawImage(art.hole,0,0)}
+    const g=pc.getContext('2d');g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,W,H);
+    for(const[x,y,q]of Object.values(WH)){g.setTransform(1,0,0,1,x,y);g.rotate(spin*112/q%(Math.PI*2));g.drawImage(art.wheel,-q,-q,q*2,q*2)}
+    g.setTransform(1,0,0,1,0,bob);g.drawImage(art.cut,0,0);el.classList.add('spun');
+  }
   (async()=>{
     const r=await fetch('bike3d.bin');if(!r.ok)throw 0;const D=unpack(await r.arrayBuffer());
     const box=document.createElement('div');box.className='gl';cv=document.createElement('canvas');box.append(cv);
-    G=gfx(cv,D);if(!G)return;flat.after(box);size();el.classList.add('live');if(!own())S.yaw=HOME;skin();place();ready?.();
-    cv.addEventListener('webglcontextlost',()=>{G=null;box.remove();el.classList.remove('live');S.yaw=0;place()});
-  })().catch(()=>{G=null;el.classList.remove('live')});
+    G=gfx(cv,D);if(!G)throw 0;pc.after(box);size();el.classList.add('live');S.yaw=home();skin();place();ready?.();
+    cv.addEventListener('webglcontextlost',()=>{G=null;box.remove();el.classList.remove('live');S.yaw=0;skin();place();ready?.()});
+  })().catch(()=>{G=null;el.classList.remove('live');place();kick();ready?.()});
   new IntersectionObserver(l=>{seen=l.at(-1).isIntersecting;if(seen)kick()},{threshold:.15}).observe(el);
   document.addEventListener('visibilitychange',kick);document.addEventListener('close',kick,true);addEventListener('resize',()=>{size();place();kick()});
   // One finger turns, two fingers zoom and move. An up or down swipe still scrolls the page.
@@ -131,16 +145,16 @@ export function ride(el,{calm,changed,ready}){
     if(!F.has(e.pointerId))return;F.set(e.pointerId,{x:e.clientX,y:e.clientY});
     if(pinch&&F.size===2){const t=two();S.px+=t.x-pinch.x;S.py+=t.y-pinch.y;pinch.x=t.x;pinch.y=t.y;zoomTo(pinch.z*t.d/pinch.d,t.x,t.y);return}
     if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(!moved&&Math.hypot(dx,dy)<7)return;moved=true;
-    if(G||own())S.yaw=drag.yaw+dx/el.clientWidth*(own()?130:200);{const q=e.timeStamp-drag.t;if(q>0){drag.v=drag.v*.6+.4*(e.clientX-drag.lx)/el.clientWidth*200/q*1000;drag.t=e.timeStamp;drag.lx=e.clientX}}if(S.zoom>1.01)S.py=drag.py+dy*W/el.clientWidth;upd();
+    if(on()||own())S.yaw=drag.yaw+dx/el.clientWidth*(own()?130:200);{const q=e.timeStamp-drag.t;if(q>0){drag.v=drag.v*.6+.4*(e.clientX-drag.lx)/el.clientWidth*200/q*1000;drag.t=e.timeStamp;drag.lx=e.clientX}}if(S.zoom>1.01)S.py=drag.py+dy*W/el.clientWidth;upd();
   });
-  const end=e=>{if(!F.delete(e.pointerId))return;if(drag&&moved&&G&&!own()&&!calm()&&e.timeStamp-drag.t<90&&Math.abs(drag.v)>60){glide=clamp(drag.v,-420,420);drag=null;kick()}pinch=null;drag=null;if(F.size===1){const[p]=F.values();drag={x:p.x,y:p.y,yaw:S.yaw,py:S.py,t:e.timeStamp,v:0,lx:p.x}}};
+  const end=e=>{if(!F.delete(e.pointerId))return;if(drag&&moved&&on()&&!own()&&!calm()&&e.timeStamp-drag.t<90&&Math.abs(drag.v)>60){glide=clamp(drag.v,-420,420);drag=null;kick()}pinch=null;drag=null;if(F.size===1){const[p]=F.values();drag={x:p.x,y:p.y,yaw:S.yaw,py:S.py,t:e.timeStamp,v:0,lx:p.x}}};
   addEventListener('pointerup',end);addEventListener('pointercancel',end);
   el.addEventListener('touchmove',e=>{if(e.touches.length>1)e.preventDefault()},{passive:false});
   el.addEventListener('click',e=>{if(moved){e.stopPropagation();e.preventDefault();moved=false}},true); // a turn is not a tap on a part
   // A tap on the tire, brake disc, engine, radiator, air box or drive case itself opens that part, like its dot.
   const HIT=[['engine',236,415,62,34],['cooling',300,444,80,46],['air',238,384,-108,70],['drive',225,462,-92,58],['brakes',724,448,0,48],['brakes',151,458,34,42],['tires',724,448,0,112],['tires',151,458,0,102]];
   el.addEventListener('click',e=>{
-    if(!G||own()||bare()||e.target.closest('button,a'))return;const r=el.getBoundingClientRect(),k=W/r.width,x=(e.clientX-r.left)*k,y=(e.clientY-r.top)*k,c=Math.cos(rad(S.yaw)),w=Math.max(.3,Math.abs(c));
+    if(!on()||own()||bare()||e.target.closest('button,a'))return;const r=el.getBoundingClientRect(),k=W/r.width,x=(e.clientX-r.left)*k,y=(e.clientY-r.top)*k,c=Math.cos(rad(S.yaw)),w=Math.max(.3,Math.abs(c));
     const h=HIT.find(([,a,b,z,n])=>{if(Math.abs(z)>40&&c*Math.sign(z)<.1)return false;const q=project(a,b,z,S),m=n*S.zoom*FIT;return Math.hypot((x-q[0])/(m*w),(y-q[1])/m)<1});if(h)pins.querySelector(`[data-z=${h[0]}]`)?.click();
   });
   el.addEventListener('dragstart',e=>e.preventDefault());
@@ -148,9 +162,9 @@ export function ride(el,{calm,changed,ready}){
   return{
     skin,
     // Copies the bike, at its usual angle, to a flat picture such as the color preview in Profile.
-    snap(to){if(!G||!to)return;const w=cv.width,h=cv.height;cv.width=to.width;cv.height=to.height;G.draw({yaw:HOME,zoom:1,px:0,py:0},0,0,0);const g=to.getContext('2d');g.clearRect(0,0,to.width,to.height);g.drawImage(cv,0,0);cv.width=w;cv.height=h;kick();if(!own())G.draw(S,spin,0,0)},
-state:()=>({...S,moving:speed>.1,gl:!!G,spin}),light(){if(!calm()){lit=1;kick()}},refresh(){if(own()!==was){was=own();S.yaw=home()}fit();place();kick()},
-    zoom:k=>zoomTo(S.zoom*k),turn:d=>{if(G||own()){S.yaw+=d;upd()}},
+    snap(to){const g=to.getContext('2d');if(!on()){g.clearRect(0,0,to.width,to.height);g.drawImage(flat,0,0);return}const w=cv.width,h=cv.height;cv.width=to.width;cv.height=to.height;G.draw({yaw:HOME,zoom:1,px:0,py:0},0,0,0);g.clearRect(0,0,to.width,to.height);g.drawImage(cv,0,0);cv.width=w;cv.height=h;kick();if(!own())G.draw(S,spin,0,0)},
+    state:()=>({...S,moving:speed>.1,gl:!!G,on:on()&&!own(),spin}),light(){if(!calm()){lit=1;kick()}},refresh(){const m=own()?'own':on()?'3d':'pic';if(m!==mode){mode=m;glide=0;Object.assign(S,{yaw:home(),zoom:1,px:0,py:0})}fit();place();kick()},
+    zoom:k=>zoomTo(S.zoom*k),turn:d=>{if(on()||own()){S.yaw+=d;upd()}},
     reset(){glide=0;Object.assign(S,{yaw:home(),zoom:1,px:0,py:0});upd()},
     toggle(){still=!still;try{still?localStorage.setItem('shinro-still','1'):localStorage.removeItem('shinro-still')}catch{}place();kick();return still},
   };

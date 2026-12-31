@@ -41,4 +41,4 @@ import glob
 o=w/'ocr';o.mkdir()
 for f in ['node_modules/tesseract.js/dist/worker.min.js','ocr/ssd_int.traineddata','ocr/eng.traineddata',*glob.glob('node_modules/tesseract.js-core/*lstm.wasm.js')]:shutil.copy(f,o)
 shutil.copy('cover.jpg' if OWN else 'cover.sample.jpg',w/'cover.jpg')
-for f in('bike.webp','paint.png','bike3d.bin'):shutil.copy(f,w)
+for f in('bike.webp','paint.png','bike3d.bin','hole.png','wheel.webp'):shutil.copy(f,w)

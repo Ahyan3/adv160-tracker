@@ -51,7 +51,7 @@ export function bad(s){
   for(const[id,x]of Object.entries(s.settings)){const k=base(id);
   const p=k==='profile'&&x;if(p&&(!['bname','model','owner','plate','dealer','frame','engine','coupon'].every(k=>str(p[k]))||!day(p.bought)||!(p.fresh==null||typeof p.fresh==='boolean')||!(p.other==null||typeof p.other==='boolean')||!num(p.at)||!num(p.year)))return'the profile';
   const m=k==='main'&&x;if(m&&(!str(m.currency)||!num(m.kmDay)))return'the settings';
-  const b=k==='bike'&&x;if(b&&(!(b.color==null||/^#[0-9a-f]{6}$/.test(b.color))||!atts(b.files)||!(b.pins==null||(obj(b.pins)&&Object.values(b.pins).every(x=>Array.isArray(x)&&x.length===2&&x.every(n=>typeof n==='number'&&n>=0&&n<=100))))))return'the bike picture';
+  const b=k==='bike'&&x;if(b&&(!(b.color==null||/^#[0-9a-f]{6}$/.test(b.color))||!(b.view==null||b.view==='pic')||!atts(b.files)||!(b.pins==null||(obj(b.pins)&&Object.values(b.pins).every(x=>Array.isArray(x)&&x.length===2&&x.every(n=>typeof n==='number'&&n>=0&&n<=100))))))return'the bike picture';
   if(k==='cover'&&!atts(x.files))return'the cover photo'}
   return'';
 }

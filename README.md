@@ -28,7 +28,7 @@ Maintenance log and reminders for a Honda ADV160 (PHP, Asia/Manila). An Android 
 - `src-app.html`: screens and styles. `native.js`: entry point that joins the modules and the phone features.
 - `fil/*.txt` the Filipino words (`English|Filipino`), `fil.js` matches them, `fil-ui.js` swaps them on the screen.
 - `store.js` storage and upgrades, `mirror.js` second copy of the log as a file, `backup.js` backup file, `sync.js` and `account.js` online copy, `remind.js` and `alerts.js` alerts, `care.js`, `fuel.js`, `trip.js`, `forecast.js`, `booklet.js`, `bikes.js`, `pdf.js`.
-- `ride.js`: the turning 3D bike (WebGL, no library). Its shape is code: `model/bike.py`, built with the helpers in `model/lib.py`. `model/export.py` bakes the soft shadows and writes `bike3d.bin` and `bike3d.js`; it needs Python with `bpy` (Blender), `numpy` and `scipy`. `bike.webp` is the flat picture for phones without WebGL.
+- `ride.js`: the turning 3D bike (WebGL, no library). Its shape is code: `model/bike.py`, built with the helpers in `model/lib.py`. `model/export.py` bakes the soft shadows and writes `bike3d.bin` and `bike3d.js`; it needs Python with `bpy` (Blender), `numpy` and `scipy`. `bike.webp` is the side picture, which the rider can choose instead and which phones without WebGL get; `wheel.webp` and `hole.png` let its wheels spin.
 - `check.js`, `ocr.js`, `ocr/`: panel reading.
 - `accessories.js`, `riding.js`, `parts.js`, `advice.js`: the text and drawings.
 - `update.js` and `UpdaterPlugin.java`: updates from GitHub releases. `taken.js`: the day a photo was taken.

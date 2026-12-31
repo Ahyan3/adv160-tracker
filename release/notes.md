@@ -2,3 +2,4 @@
 - See the left side, the back and the cockpit, and zoom in on the details
 - Every paint color works on it, and Photos and color now shows the same bike
 - The dots follow their parts, and fade when a part is on the far side
+- Prefer the first picture? Choose 3D bike or Picture under Profile, Photos and color

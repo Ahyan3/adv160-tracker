@@ -74,7 +74,6 @@ Photos are not included.|Hindi kasama ang mga litrato. Nasa English ang PDF.
 Open problems from the journal|Mga hindi pa naaayos sa journal
 Owner, plate, frame and engine numbers|May-ari, plaka, frame number at engine number
 Make the PDF|Gawin ang PDF
-Studio picture|Larawan sa studio
 My photo|Litrato ko
 Paint color|Kulay ng pintura
 Mix my own color|Gumawa ng sariling kulay
@@ -84,7 +83,7 @@ Brightness|Liwanag
 Your own ADV160|Sarili mong ADV160
 Use a side view with the whole bike in it.|Gumamit ng litrato mula sa gilid na kita ang buong motor.
 You then drag each dot onto its part.|Pagkatapos, i-drag ang bawat tuldok sa piyesa nito.
-The paint colors only work on the app's 3D bike.|Sa 3D na motor ng app lang gumagana ang mga kulay.
+The paint colors do not change your photo.|Hindi binabago ng mga kulay ang litrato mo.
 Take a photo|Kumuha ng litrato
 Choose a photo|Pumili ng litrato
 Move the dots|Ilipat ang mga tuldok
@@ -284,9 +283,9 @@ Other|Iba pa
 Not saved. Free some phone storage, then try again.|Hindi na-save. Magbakante ng storage sa phone, tapos subukan ulit.
 Free some phone storage, then try again.|Magbakante ng storage sa phone, tapos subukan ulit.
 Free some phone storage, then press Save again.|Magbakante ng storage sa phone, tapos i-save ulit.
-Your bike photo is not on this phone, so the 3D bike is shown.|Wala sa phone na ito ang litrato ng motor mo, kaya ang 3D na motor ang ipinapakita.
+Your bike photo is not on this phone, so the built-in bike is shown.|Wala sa phone na ito ang litrato ng motor mo, kaya ang motor ng app ang ipinapakita.
 Remove your photo from Home?|Alisin sa Home ang litrato mo?
-The 3D bike comes back.|Babalik ang 3D na motor.
+The built-in bike comes back.|Babalik ang motor ng app.
 Your photo was removed.|Naalis na ang litrato mo.
 Your ADV160 is on Home.|Nasa Home na ang ADV160 mo.
 Opening the photo|Binubuksan ang litrato
@@ -328,6 +327,12 @@ Your bike or brand can look a little different.|Maaaring medyo iba ang hitsura s
 What each part looks like|Hitsura ng bawat piyesa
 Done on another day|Nagawa sa ibang araw
 This part is on the left side of the bike. Turn the bike to see it.|Nasa kaliwa ng motor ang piyesang ito. Iikot ang motor para makita ito.
+This part is on the left side of the bike. The picture shows the right side.|Nasa kaliwa ng motor ang piyesang ito. Kanang gilid ang nasa larawan.
+3D bike|3D na motor
+Picture|Larawan
+Pinch to zoom|I-pinch para mag-zoom
+The 3D bike is on Home.|Nasa Home na ang 3D na motor.
+The picture is on Home.|Nasa Home na ang larawan.
 {} replaced.|Napalitan na: {}.
 Front tire replaced.|Napalitan na ang gulong sa harap.
 Rear tire replaced.|Napalitan na ang gulong sa likod.
