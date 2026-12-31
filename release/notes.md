@@ -1,3 +1,4 @@
-- Filipino: the whole app can be shown in Filipino, under Profile, Language. What you typed stays as it is
-- Sign up without a confirmation email, for anyone
-- Sign-up now says that a password cannot be recovered yet, and who can see what is saved online
+- A new design for the whole app, with new fonts and a sky, hills and road behind the bike
+- Coming up is now a road: each service is a stop, and its ring fills as it gets closer
+- Orange and red now only appear when something needs your attention
+- The Log, the six-month costs and the Profile menu are easier to scan

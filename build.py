@@ -6,30 +6,28 @@ def r(a,b):
     s=s.replace(a,b)
 w=pathlib.Path('www');shutil.rmtree(w,ignore_errors=True);w.mkdir()
 css=''
-for fam,pk,ws in(('Barlow','barlow',(400,500,600)),('Saira Semi Condensed','saira-semi-condensed',(600,700))):
+for fam,pk,ws in(('Onest','onest',(400,500,600,700)),('Familjen Grotesk','familjen-grotesk',(600,700))):
     for k in ws:
         for sub,rng in(('latin-ext','U+0100-02FF,U+1E00-1EFF,U+20A0-20AB,U+20AD-20CF'),('latin','U+0000-00FF,U+2000-206F,U+20AC,U+2122')):
             f=f'{pk}-{sub}-{k}-normal.woff2';shutil.copy(f'node_modules/@fontsource/{pk}/files/{f}',w/f)
             css+=f"@font-face{{font-family:'{fam}';font-weight:{k};src:url({f}) format('woff2');unicode-range:{rng}}}\n"
-shutil.copy('node_modules/dseg/fonts/DSEG7-Classic/DSEG7Classic-Bold.woff2',w)
-css+="@font-face{font-family:LCD;src:url(DSEG7Classic-Bold.woff2) format('woff2');unicode-range:U+30-39}\n"
 s=re.sub(r'<link rel="stylesheet"[^>]*>\n','',s)
 s=re.sub(r'<meta name="claude:search"[^>]*>\n','',s)
 r('<title>Shinro ADV160 log</title>','<title>ADV160 Tracker</title>')
 r('initial-scale=1"','initial-scale=1,viewport-fit=cover"')
 OWN=os.environ.get('OWN_COVER')
-r('<style>\n',('<meta name="own-cover">\n' if OWN else '')+'<style>\n'+css+'@supports not (color:light-dark(#fff,#000)){:root{--bg:#e9edef!important;--card:#fff!important;--ink:#1c2125!important;--mute:#566168!important;--line:#d3dadd!important;--soft:#e1e7ea!important;--acc:#7d5200!important;--red:#c2202a!important;--ok:#157347!important;--soon:#8a5a00!important}}\n')
+r('<style>\n',('<meta name="own-cover">\n' if OWN else '')+'<style>\n'+css+'@supports not (color:light-dark(#fff,#000)){:root{--bg:#eff4f5!important;--card:#fff!important;--ink:#0c2a34!important;--mute:#4b636c!important;--line:#d6e1e4!important;--soft:#e1ebee!important;--paint:#0f4c5c!important;--paintink:#fff!important;--acc:#0f4c5c!important;--red:#b8232d!important;--ok:#157347!important;--soon:#8a5200!important;--sky:#cfe6ed!important;--road:#2c3d44!important;--barbg:#0e3340!important}.bay,.stage{--s1:#b5dbe7!important;--s2:#e3f1f2!important}}\n')
 r('</style>','''body{--top:var(--safe-area-inset-top,env(safe-area-inset-top,0px));--bot:var(--safe-area-inset-bottom,env(safe-area-inset-bottom,0px))}
 nav{padding-bottom:max(4px,var(--bot))}
-body:not([data-v=home])::before{content:"";position:fixed;inset:0 0 auto;height:var(--top);background:var(--bg);z-index:4}
+body:not([data-v=home])::before{content:"";position:fixed;inset:0 0 auto;height:var(--top);background:var(--sky);z-index:4}
 main{padding-top:calc(20px + var(--top));padding-bottom:calc(150px + var(--bot))}[data-v=home] main{padding-top:20px}.bay{padding-top:calc(12px + var(--top))}
-#fab{bottom:calc(78px + var(--bot))}#toast{bottom:calc(148px + var(--bot))}.end{padding-bottom:max(20px,var(--bot))}
+#fab{bottom:calc(84px + var(--bot))}#toast{bottom:calc(148px + var(--bot))}.end{padding-bottom:max(20px,var(--bot))}
 body{-webkit-tap-highlight-color:transparent}button{user-select:none}
 #hon ol{margin:0 0 10px;padding-left:22px}#hon li{display:list-item;padding:5px 0;border:0}
-#n-store{background:var(--card);border-radius:18px;padding:12px 16px;margin-bottom:20px;font-weight:600}
+#n-store{background:var(--card);border-radius:22px;padding:12px 16px;margin-bottom:20px;font-weight:600}
 #n-ck>div{display:flex;gap:10px;align-items:center;padding:8px 0}#n-ck span{flex:1}#n-ck .ok .i{color:var(--ok)}#n-ck .no .i{color:var(--red)}#n-ck p{padding:8px 0}#n-ck button{flex:none}
-#v-phone .tm{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--card);border-radius:18px;padding:10px 16px;margin:12px 0 8px;font-weight:600}.tm input{width:auto;min-width:130px;margin:0}
-#n-on{display:flex;gap:12px;align-items:center;justify-content:space-between;background:var(--card);border-radius:18px;padding:12px 16px;margin-bottom:20px}
+#v-phone .tm{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--card);border-radius:22px;padding:10px 16px;margin:12px 0 8px;font-weight:600}.tm input{width:auto;min-width:130px;margin:0}
+#n-on button,#u-new button{flex:none;white-space:nowrap}#n-on{display:flex;gap:12px;align-items:center;justify-content:space-between;background:var(--card);border-radius:22px;padding:12px 16px;margin-bottom:20px}
 </style>
 <script src="native.js"></script>''')
 r('<section id="v-home">','<section id="v-home"><p id="n-store" role="alert" hidden></p><div id="n-on" hidden><p>Get service alerts on this phone.</p><button id="b-on">Turn on</button></div><div id="u-new" hidden><p id="u-t"></p><button id="u-go">See update</button></div>')
