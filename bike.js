@@ -15,6 +15,8 @@ export function zones(ds){
 // Dot positions, in percent of the picture.
 export const SIZE=[840,570];
 export const PINS=Object.fromEntries(Object.entries({tires:[771,557],brakes:[721,477],engine:[222,412],cooling:[303,474],air:[392,352],drive:[98,512],papers:[352,266],other:[540,455]}).map(([k,[x,y]])=>[k,[x/8.4,(y-30)/5.7]]));
+// Where each dot sits on the 3D bike: x, y of the side picture and z towards the rider's right.
+export const SPOTS={tires:[768,520,0],brakes:[700,452,0],engine:[236,415,62],cooling:[303,444,84],air:[238,372,-111],drive:[170,466,-94],papers:[352,222,0],other:[520,405,92]};
 export const HIDDEN={air:1,drive:1};
 const g=(id,s)=>`<g class="z" data-b="z" data-z="${id}">${s}</g>`;
 export const SVG=`<svg viewBox="0 30 840 570" aria-hidden="true" focusable="false">

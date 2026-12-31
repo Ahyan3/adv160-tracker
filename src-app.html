@@ -81,7 +81,7 @@ header h1,.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:i
 .stage .pin{width:44px}
 .pin i{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:#0c2a34;background:var(--c);border:2px solid #fff;box-shadow:0 1px 5px #000a;transition:background .5s}
 .pin.none i{width:24px;height:24px;background:#fffffff2;color:#4a555c;border:1.5px dashed #4a555c;box-shadow:none}.pin.none svg.i{width:14px;height:14px}.pin.part i{background:linear-gradient(90deg,var(--c) 50%,#fff 50%)}
-.pin svg.i{position:static;width:18px;height:18px}
+.pin[data-far]{opacity:.55}.pin[data-far] i{scale:.8}.pin svg.i{position:static;width:18px;height:18px}
 @keyframes hit{0%,100%{opacity:1}25%,75%{opacity:.15}50%{opacity:1}}
 .z.hit{animation:hit 1.1s ease-in-out}.pin.hit i{animation:pop 1.1s ease-in-out}@keyframes pop{0%,100%{transform:none}25%,70%{transform:scale(1.45)}48%{transform:scale(1.1)}}
 
@@ -332,7 +332,7 @@ details{border-top:1px solid var(--line);margin-bottom:8px}summary{min-height:52
 <div class="seg" id="bk-seg" hidden><button id="bk-std">Studio picture</button><button id="bk-own">My photo</button></div>
 <div id="bk-c"><h3 style="margin-top:16px">Paint color</h3><div class="sws" id="sws"></div>
 <details class="mix" id="mix"><summary>Mix my own color</summary><label>Color<input type="range" id="mx-h" min="0" max="359"></label><label>Strength<input type="range" id="mx-s" min="0" max="100"></label><label>Brightness<input type="range" id="mx-l" min="8" max="95"></label></details></div>
-<h3 style="margin-top:16px">Your own ADV160</h3><p class="sub">Use a side view with the whole bike in it. You then drag each dot onto its part. The paint colors only work on the studio picture.</p>
+<h3 style="margin-top:16px">Your own ADV160</h3><p class="sub">Use a side view with the whole bike in it. You then drag each dot onto its part. The paint colors only work on the app's 3D bike.</p>
 <div class="shot"><label>Take a photo<input type="file" id="bk-cam" accept="image/*" capture="environment"></label><label>Choose a photo<input type="file" id="bk-pick" accept="image/*"></label></div>
 <div class="acts" id="bk-acts" style="margin-top:0" hidden><button class="q" id="bk-move">Move the dots</button><button class="q" id="bk-del">Remove my photo</button></div>
 <h3 style="margin-top:24px">Light or dark</h3><div class="seg three" id="thm"><button data-t="">Automatic</button><button data-t="light">Light</button><button data-t="dark">Dark</button></div>
@@ -488,7 +488,7 @@ const doneBtn=(d,dis='',c='q',t='')=>`<button class="${c}" data-a="${d.it.renew?
 // How much of the interval is used up.
 const bar1=d=>d.s==='none'||d.pct==null?'':`<div class="bar"><i style="width:${Math.max(3,Math.min(100,d.pct*100))}%"></i></div>`;
 // The headlight on the bike map comes on, once after opening and after each finished job.
-const lamp=()=>{const m=$('map');m.classList.remove('lit');void m.offsetWidth;m.classList.add('lit')};
+const lamp=()=>{const m=$('map');m.classList.remove('lit');void m.offsetWidth;m.classList.add('lit');window.bike3?.light()};
 const intro=$('intro'),play=()=>{if(calm())return;intro.className='';intro.hidden=false;window.onShinroTab?.('intro');void intro.offsetWidth;intro.className='go'},shut=()=>{if(!intro.hidden){intro.hidden=true;window.onShinroTab?.(tab);lamp()}};
 intro.onclick=shut;intro.onanimationend=e=>{if(e.animationName==='lift'||e.animationName==='bail')shut()};
 $('logo').onclick=play;
@@ -505,14 +505,14 @@ for(const i of['stage','look'])$(i).innerHTML='<div class="ask"><p id="'+i+'-ask
 const pics=(()=>{const get=u=>new Promise((k,x)=>{const m=new Image;m.onload=()=>{const c=document.createElement('canvas');c.width=840;c.height=570;const g=c.getContext('2d',{willReadFrequently:true});g.drawImage(m,0,0);k(g.getImageData(0,0,840,570))};m.onerror=x;m.src=u});return Promise.all([get('bike.webp'),get('paint.png')])})();
 pics.catch(()=>{});
 let shown=null,want=null,painting=false;
-const bike3=window.ui.ride($('stage'),{calm,changed:s=>{const q=n=>$('ctl').querySelector('[data-r='+n+']');q('home').hidden=!s.turned;$('ctl-t').textContent=s.turned?'':'Drag to turn, pinch to zoom';q('play').innerHTML=icon(s.still?'play':'pause');q('play').setAttribute('aria-label',s.still?'Play the motion':'Pause the motion');q('play').hidden=calm()}});window.bike3=bike3;
+const bike3=window.ui.ride($('stage'),{calm,ready:()=>bike3.snap($('look').querySelector('canvas')),changed:s=>{const q=n=>$('ctl').querySelector('[data-r='+n+']');q('home').hidden=!s.turned;$('ctl-t').textContent=s.turned?'':'Drag to turn, pinch to zoom';q('play').innerHTML=icon(s.still?'play':'pause');q('play').setAttribute('aria-label',s.still?'Play the motion':'Pause the motion');q('play').hidden=calm()}});window.bike3=bike3;
 const act3=k=>({home:()=>bike3.reset(),in:()=>bike3.zoom(1.4),out:()=>bike3.zoom(1/1.4),play:()=>bike3.toggle()})[k]?.();
 $('ctl').onclick=e=>{const b=e.target.closest('[data-r]');if(b)act3(b.dataset.r)};
 $('stage').onkeydown=e=>{if(e.target!==$('stage'))return;const k={ArrowLeft:-8,ArrowRight:8}[e.key];if(k)bike3.turn(k);else if(e.key==='+'||e.key==='=')act3('in');else if(e.key==='-')act3('out');else if(e.key==='0')act3('home');else return;e.preventDefault()};
 async function paint(color){ // only the newest color is drawn, so dragging a slider stays smooth
   want=isColor(color)?color:'';if(painting)return;painting=true;
   try{const[b,m]=await pics;while(want!==shown){const c=want,d=new ImageData(new Uint8ClampedArray(b.data),840,570);if(c)repaint(d.data,m.data,c);
-    for(const e of document.querySelectorAll('.stage>canvas'))e.getContext('2d').putImageData(d,0,0);shown=c;bike3.skin();await new Promise(requestAnimationFrame)}}
+    for(const e of document.querySelectorAll('.stage>canvas'))e.getContext('2d').putImageData(d,0,0);shown=c;bike3.skin(c);bike3.snap($('look').querySelector('canvas'));await new Promise(requestAnimationFrame)}}
   catch{}finally{painting=false}
 }
 let lookKey='',ownUrl=null,ownPath=null;
@@ -521,7 +521,7 @@ function drawLook(){
   const file=look.files?.[0],own=!!(look.own&&file),key=JSON.stringify([look,prof.other,prof.bname]);if(key===lookKey)return;lookKey=key;
   for(const i of['stage','look']){$(i).classList.toggle('own',own);$(i).classList.toggle('bare',!own&&!!prof.other);$(i+'-ask').textContent='No picture of '+(prof.bname||'this bike')+' yet';$(i).querySelector('.pins').innerHTML=pinHtml(own?pinsOf():PINS)}
   bike3.refresh();paint(look.color);
-  if(file&&ownPath!==file.path){ownPath=file.path;const p=file.path;window.att.url(file).then(u=>{if(ownPath!==p)return URL.revokeObjectURL(u);if(ownUrl)URL.revokeObjectURL(ownUrl);ownUrl=u;for(const i of['stage','look'])$(i).querySelector('img').src=u},()=>{if(ownPath!==p)return;ownPath=null;$('msg').textContent='Your bike photo is not on this phone, so the studio picture is shown.';for(const i of['stage','look'])$(i).classList.remove('own')})}
+  if(file&&ownPath!==file.path){ownPath=file.path;const p=file.path;window.att.url(file).then(u=>{if(ownPath!==p)return URL.revokeObjectURL(u);if(ownUrl)URL.revokeObjectURL(ownUrl);ownUrl=u;for(const i of['stage','look'])$(i).querySelector('img').src=u},()=>{if(ownPath!==p)return;ownPath=null;$('msg').textContent='Your bike photo is not on this phone, so the 3D bike is shown.';for(const i of['stage','look'])$(i).classList.remove('own')})}
   $('bk-seg').hidden=!file||!!prof.other;$('bk-acts').hidden=!file;$('bk-std').setAttribute('aria-pressed',!own);$('bk-own').setAttribute('aria-pressed',own);$('bk-move').hidden=!own;$('bk-c').hidden=own||!!prof.other;
   const mine=isColor(look.color)&&!COLORS.some(c=>c[0]===look.color);
   $('sws').innerHTML=COLORS.map(([c,n])=>`<button data-c="${c||''}" aria-pressed="${(look.color||null)===c}" style="--k:${c||'#a3966c'}"><i></i>${n}</button>`).join('');
@@ -537,7 +537,7 @@ $('mix').onchange=()=>saveLook({color:hex(MX.map(k=>+$('mx-'+k).value))});
 const theme=()=>{const t=document.documentElement.dataset.theme||'';for(const b of $('thm').children)b.setAttribute('aria-pressed',b.dataset.t===t)};theme();
 $('thm').onclick=e=>{const b=e.target.closest('[data-t]');if(!b)return;const t=b.dataset.t;if(t)document.documentElement.dataset.theme=t;else delete document.documentElement.dataset.theme;try{t?localStorage.setItem('shinro-theme',t):localStorage.removeItem('shinro-theme')}catch{}theme();window.onShinroTab?.(tab)};
 $('bk-std').onclick=()=>saveLook({own:false});$('bk-own').onclick=()=>saveLook({own:true});
-$('bk-del').onclick=()=>{if(confirm('Remove your photo from Home? '+(prof.other?'':'The studio picture comes back.')))saveLook({own:false,files:[],pins:null},'Your photo was removed.')};
+$('bk-del').onclick=()=>{if(confirm('Remove your photo from Home? '+(prof.other?'':'The 3D bike comes back.')))saveLook({own:false,files:[],pins:null},'Your photo was removed.')};
 // Placing the dots on a new photo, or moving them later.
 let place=null;
 function placing(files,url,pins){
@@ -616,7 +616,7 @@ function zone(id){
   const z=Z.find(z=>z.id===id);if(!z)return;
   $('z-t').textContent=z.name;
   $('z-in').innerHTML=z.list.map(d=>`<li class="${d.s}"><div>${pn(d)}</div>${doneBtn(d)}${bar1(d)}${quick(d.it)?`<div class="row"><button class="t" data-a="service" data-id="${esc(d.it.id)}">Done on another day</button></div>`:''}<p class="src tip ${esc(d.it.src||'yours')}">${esc(every(d.it))} <b>${SRC[d.it.src]||SRC.yours}</b></p>${TIPS[d.it.id]?`<p class="tip">${esc(TIPS[d.it.id][1])}</p>`:''}</li>`).join('');
-  if(HIDDEN[id]&&!(look.own&&look.files?.length))$('z-in').insertAdjacentHTML('beforeend','<li><p class="tip">This part is on the left side of the bike, out of view in the studio picture.</p></li>');
+  if(HIDDEN[id]&&!(look.own&&look.files?.length))$('z-in').insertAdjacentHTML('beforeend','<li><p class="tip">This part is on the left side of the bike. Turn the bike to see it.</p></li>');
   if(id==='tires')$('z-in').insertAdjacentHTML('beforeend','<li><button class="flatb" style="margin:0;grid-column:1/-1" data-a="flat">'+icon('tires')+'<span><b>Flat tire</b><span>What to do now, and log it</span></span>'+icon('go')+'</button></li>');
   $('zn').showModal();
 }

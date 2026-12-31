@@ -84,7 +84,7 @@ Brightness|Liwanag
 Your own ADV160|Sarili mong ADV160
 Use a side view with the whole bike in it.|Gumamit ng litrato mula sa gilid na kita ang buong motor.
 You then drag each dot onto its part.|Pagkatapos, i-drag ang bawat tuldok sa piyesa nito.
-The paint colors only work on the studio picture.|Sa larawan sa studio lang gumagana ang mga kulay.
+The paint colors only work on the app's 3D bike.|Sa 3D na motor ng app lang gumagana ang mga kulay.
 Take a photo|Kumuha ng litrato
 Choose a photo|Pumili ng litrato
 Move the dots|Ilipat ang mga tuldok
@@ -284,9 +284,9 @@ Other|Iba pa
 Not saved. Free some phone storage, then try again.|Hindi na-save. Magbakante ng storage sa phone, tapos subukan ulit.
 Free some phone storage, then try again.|Magbakante ng storage sa phone, tapos subukan ulit.
 Free some phone storage, then press Save again.|Magbakante ng storage sa phone, tapos i-save ulit.
-Your bike photo is not on this phone, so the studio picture is shown.|Wala sa phone na ito ang litrato ng motor mo, kaya larawan sa studio ang ipinapakita.
+Your bike photo is not on this phone, so the 3D bike is shown.|Wala sa phone na ito ang litrato ng motor mo, kaya ang 3D na motor ang ipinapakita.
 Remove your photo from Home?|Alisin sa Home ang litrato mo?
-The studio picture comes back.|Babalik ang larawan sa studio.
+The 3D bike comes back.|Babalik ang 3D na motor.
 Your photo was removed.|Naalis na ang litrato mo.
 Your ADV160 is on Home.|Nasa Home na ang ADV160 mo.
 Opening the photo|Binubuksan ang litrato
@@ -327,7 +327,7 @@ The drawing is an example.|Halimbawa lang ang drawing.
 Your bike or brand can look a little different.|Maaaring medyo iba ang hitsura sa motor o brand mo.
 What each part looks like|Hitsura ng bawat piyesa
 Done on another day|Nagawa sa ibang araw
-This part is on the left side of the bike, out of view in the studio picture.|Nasa kaliwa ng motor ang piyesang ito, hindi kita sa larawan sa studio.
+This part is on the left side of the bike. Turn the bike to see it.|Nasa kaliwa ng motor ang piyesang ito. Iikot ang motor para makita ito.
 {} replaced.|Napalitan na: {}.
 Front tire replaced.|Napalitan na ang gulong sa harap.
 Rear tire replaced.|Napalitan na ang gulong sa likod.
