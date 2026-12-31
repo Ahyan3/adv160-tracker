@@ -898,3 +898,6 @@ Drag the box over the AVG CONS. number, then tap Read box.|I-drag ang kahon sa n
 Drag the box over the battery voltage, then tap Read box.|I-drag ang kahon sa boltahe ng baterya, tapos i-tap ang Basahin ang kahon.
 That photo could not be opened.|Hindi mabuksan ang litratong iyon.
 Choose which number this is: ODO, Trip A or Trip B.|Piliin kung alin ang numerong ito: ODO, Trip A o Trip B.
+You are here|Nandito ka
+On the road|Sa kalsada
+This app|Ang app na ito

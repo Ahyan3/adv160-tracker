@@ -266,10 +266,11 @@ addEventListener('DOMContentLoaded',()=>{
   });
 });
 if(Capacitor.isNativePlatform()){
-  // Dark status icons over the silver bay on Home; light ones over the opening and in dark mode elsewhere.
+  // Dark status icons over the sky on Home; light ones over the opening and in dark mode elsewhere. The bar at the bottom is dark, and a sheet that covers it is not.
   const night=matchMedia('(prefers-color-scheme:dark)');let tab='intro';const dim=()=>root.dataset.theme?root.dataset.theme==='dark':night.matches;
-  const bars=()=>{for(const[bar,dark]of[['StatusBar',tab==='intro'||tab!=='home'&&dim()],['NavigationBar',dim()]])SystemBars.setStyle({style:dark?'DARK':'LIGHT',bar}).catch(()=>{})};
+  const bars=()=>{for(const[bar,dark]of[['StatusBar',tab==='intro'||tab!=='home'&&dim()],['NavigationBar',dim()||!document.querySelector('dialog[open]')]])SystemBars.setStyle({style:dark?'DARK':'LIGHT',bar}).catch(()=>{})};
   window.onShinroTab=v=>{tab=v;bars()};night.addEventListener('change',bars);bars();
+  {const o=new MutationObserver(bars);for(const d of document.querySelectorAll('dialog'))o.observe(d,{attributes:true,attributeFilter:['open']})}
   App.addListener('backButton',()=>{const d=[...document.querySelectorAll('dialog[open]')].at(-1);if(d)window.shinroLeave?window.shinroLeave(d):d.close();else if(/^#profile-/.test(location.hash))location.hash='#profile';else if(location.hash&&location.hash!=='#home')location.hash='#home';else App.exitApp()});
   // Long-press shortcuts on the app icon: shinro://add/fuel and so on.
   const go=u=>{if(/^shinro:\/\/auth\//.test(u||'')){if(acct)acct.link(u);else window.shinroUrl=u;return}const k=/^shinro:\/\/add\/(odo|fuel|service)$/.exec(u||'')?.[1];if(k)window.shinroOpen?window.shinroOpen(k):window.shinroWant=k};

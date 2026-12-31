@@ -1,0 +1,12 @@
+// 4.0: the new look. New fonts really load, the road shows the right order, and nothing went missing.
+const{run,A,ago}=require('./h.js');
+run(8169,{logs:{a:{type:'odo',date:ago(1),km:6500,at:9},b:{type:'service',date:ago(200),km:300,items:['oil','brakes'],parts:'',provider:'',cost:850,note:'',at:2},f:{type:'fuel',date:ago(35),km:5000,litres:5,cost:300,full:true,note:'',at:3}},settings:{main:{currency:'₱',kmDay:null},profile:{bname:'Shinro',bought:ago(260),fresh:true}}},async p=>{
+ const F=await p.evaluate(async()=>{await document.fonts.ready;const f=s=>getComputedStyle(document.querySelector(s)).fontFamily.split(',')[0].replace(/"/g,'');return{b:f('body'),h:f('main h2'),o:f('#odo'),on:[...document.fonts].filter(x=>x.status==='loaded').map(x=>x.family.replace(/"/g,'')),err:[...document.fonts].filter(x=>x.status==='error').length}});
+ A.deepStrictEqual([F.b,F.h,F.o,F.err],['Onest','Familjen Grotesk','Familjen Grotesk',0]);A(F.on.includes('Onest')&&F.on.includes('Familjen Grotesk'));p.ok('the new fonts load');
+ A.match(await p.innerText('#here'),/6,500 km\s+You are here/);
+ const R=await p.$$eval('#due li',a=>a.map(l=>[l.className,parseFloat(l.style.getPropertyValue('--p'))]));const o=['over','soon','ok','none'];A.deepStrictEqual(R.map(x=>o.indexOf(x[0])),R.map(x=>o.indexOf(x[0])).sort());A(R.every(([s,v])=>v>=0&&v<=100&&(s!=='none'||v===0)&&(s!=='over'||v===100)));A.equal(R[0][0],'soon');p.ok('stops are in order and each ring matches how much is used');
+ await p.tab('costs');const H=await p.$$eval('#mon i',a=>a.map(i=>i.getBoundingClientRect().height));A.equal(H.length,6);A.equal(Math.round(Math.max(...H)),120);A.equal(H.filter(h=>h>1).length,await p.$$eval('#mon b',a=>a.filter(b=>b.textContent!=='₱0').length));p.ok('six months stand side by side, the highest one is full');
+ await p.tab('profile');A.equal(await p.locator('#v-profile .menu li').count(),12);A.deepStrictEqual(await p.$$eval('#v-profile>h3',a=>a.map(x=>x.textContent)),['Your bike','On the road','This app']);p.ok('every profile page is still listed, in three groups');
+ for(const w of[320,390]){await p.setViewportSize({width:w,height:800});await p.tab('home');const c=await p.$$eval('#n-on button,.top>*,#fab',a=>a.filter(e=>e.offsetWidth).every(e=>{const r=e.getBoundingClientRect();return r.left>=0&&r.right<=innerWidth}));A(c,'cut off at '+w)}
+ await p.fit();p.ok('nothing is cut off on a small screen');
+},'ROUND 31');
