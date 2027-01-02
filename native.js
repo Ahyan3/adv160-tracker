@@ -32,6 +32,9 @@ import {fil,say as T,names,setLang} from './fil-ui.js';
 import {forecast} from './forecast.js';
 import {historyPdf} from './pdf.js';
 import './check.js';
+import * as web from './web/web.js';
+// WEB is true only in the website build (see build.py).
+if(WEB)web.single();
 window.trips=trips;window.fuel=fuel;window.fuelSolve=solve;window.GEAR=GEAR;window.LEARN={TABS,ITEMS,SEEN,TOPICS,RCHECKED};window.FLAT=FLAT;window.BOOK={booklet,nameOf};
 window.forecast=forecast;window.shinroAdvise=advise;window.ui={LOGO,icon,ride,...bike,streak,stickers,TIPS,PARTS,ART,art,thumb};
 const Viewer=registerPlugin('Viewer'),DRAFT='shinro-draft';
@@ -39,6 +42,7 @@ const root=document.documentElement;try{const t=localStorage.getItem('shinro-the
 if(Capacitor.isNativePlatform())window.buzz=kind=>Viewer.buzz({kind}).catch(()=>{});
 window.att={add:addFile,url:urlOf,
   open:async f=>{
+    if(WEB){const w=window.open('','_blank');try{const u=await urlOf(f);if(w)w.location=u;else web.download([await loadFile(f.path)],f.name,f.mime)}catch{w?.close();throw{user:f.name+' is not on this phone.'}}return}
     let url;try{await loadFile(f.path);url=await uriOf(f.path)}catch{throw{user:f.name+' is not on this phone.'}}
     try{await Viewer.open({url,mime:f.mime})}catch{try{await Share.share({title:f.name,files:[url]})}catch(e){if(!/cancel/i.test(e?.message||''))throw{user:'No app on this phone can open it.'}}}
   },
@@ -85,6 +89,7 @@ window.bikes={get open(){return P},list:()=>B.bikes(store.state),use,
 // The home screen widget gets a few finished words, and works out by itself when a date has passed.
 let shownW='';window.shinroWidget=w=>{const t=JSON.stringify(w);if(t===shownW||!Capacitor.isNativePlatform())return;shownW=t;Viewer.widget(fil?{...w,odo:T(w.odo),read:T(w.read),title:T(w.title),at:T(w.at),l_next:T('Next service'),l_soon:T('Due soon'),l_over:T('Overdue'),l_open:T('Open the app to start')}:w).catch(()=>{})};
 window.historyPdf=async(d,name)=>{
+  if(WEB){web.download([historyPdf(d)],name,'application/pdf');return true}
   const directory=Directory.Cache,path=name;
   try{try{for(const f of(await Filesystem.readdir({path:'',directory})).files)if(/service-history-.*\.pdf$/.test(f.name))await Filesystem.deleteFile({path:f.name,directory})}catch{}
     await Filesystem.writeFile({path,directory,data:b64(historyPdf(d))})}catch{throw{user:'The PDF could not be made. Free some phone storage, then try again.'}}
@@ -118,7 +123,7 @@ window.onShinroDraw=(ds,lastRead)=>{
   since=track(since,ds);try{localStorage.setItem(SINCE,JSON.stringify(since))}catch{}
   want=plan(ds,lastRead,new Date(),since,time(),localStorage.getItem(SKIP));next=want[0]||null;status();clearTimeout(timer);timer=setTimeout(sync,400);
 };
-const status=()=>{const e=$('n-st');if(e)e.textContent=!allowed?'Alerts are off on this phone.':next?'Alerts are on. Next: '+next.at.toLocaleDateString('en',{weekday:'short',day:'numeric',month:'short'})+' around '+spoken()+', '+next.title+'.':'Alerts are on. Nothing is scheduled yet, because no item has a due date.'};
+const status=()=>{const e=$('n-st');if(WEB){if(e)e.textContent=next?'Next reminder: '+next.at.toLocaleDateString('en',{weekday:'short',day:'numeric',month:'short'})+', '+next.title+'.':'No item has a due date yet.';return}if(e)e.textContent=!allowed?'Alerts are off on this phone.':next?'Alerts are on. Next: '+next.at.toLocaleDateString('en',{weekday:'short',day:'numeric',month:'short'})+' around '+spoken()+', '+next.title+'.':'Alerts are on. Nothing is scheduled yet, because no item has a due date.'};
 // Alerts already on screen are out of date once the app is open.
 // What the phone reports about alerts, with a button for each thing the rider can fix.
 async function health(){
@@ -132,7 +137,7 @@ async function health(){
 const clear=async()=>{Viewer.seen().catch(()=>{});try{const l=(await LN.getDeliveredNotifications()).notifications,old=l.filter(n=>n.id!==TEST&&n.id!==LONG);
   if(old.length===l.length)await LN.removeAllDeliveredNotifications();else if(old.length)await LN.removeDeliveredNotifications({notifications:old})}catch{}};
 window.shinroPlan=plan;
-const perm=async ask=>{try{allowed=(await(ask?LN.requestPermissions():LN.checkPermissions())).display==='granted'}catch{allowed=false}$('n-on').hidden=allowed;status();return allowed};
+const perm=async ask=>{if(WEB){status();return false}try{allowed=(await(ask?LN.requestPermissions():LN.checkPermissions())).display==='granted'}catch{allowed=false}$('n-on').hidden=allowed;status();return allowed};
 
 addEventListener('DOMContentLoaded',()=>{
   health().then(()=>perm(false)).then(sync);clear();
@@ -145,7 +150,7 @@ addEventListener('DOMContentLoaded',()=>{
   $('n-time').value=time();$('n-time').onchange=()=>{
     const v=$('n-time').value;if(!v){$('n-time').value=time();return}
     try{const skip=skipToday(time(),localStorage.getItem(SKIP));skip?localStorage.setItem(SKIP,skip):localStorage.removeItem(SKIP);localStorage.setItem(TIME,v)}catch{return say('The time could not be saved. Free some phone storage, then try again.')}
-    if(drawn)window.onShinroDraw(...drawn);say('Alerts will come around '+spoken()+(allowed?'.':', once alerts are turned on.'));
+    if(drawn)window.onShinroDraw(...drawn);say(WEB?'Time saved. Add the dates to your calendar again to use it there.':'Alerts will come around '+spoken()+(allowed?'.':', once alerts are turned on.'));
   };
   $('b-app').onclick=()=>Viewer.settings().catch(()=>say('Open Android Settings, Apps, ADV160 Tracker.'));
   $('b-long').onclick=async()=>{
@@ -170,19 +175,20 @@ addEventListener('DOMContentLoaded',()=>{
     say('Checking the photos');const gone=[];for(const f of new Map(filesOf(s0).map(f=>[f.path,f])).values())try{await Filesystem.stat({path:f.path,directory:Directory.Data})}catch{gone.push(f)}
     if(gone.length&&!confirm((gone.length===1?'1 photo or file is':gone.length+' photos or files are')+' no longer on this phone: '+gone.slice(0,3).map(f=>f.name).join(', ')+(gone.length>3?' and more':'')+'.\n\nMake the backup without '+(gone.length===1?'it':'them')+'? Everything else is included.'))return say('No backup was made.');
     const no=new Set(gone.map(f=>f.path)),fit=c=>Object.fromEntries(Object.entries(c||{}).map(([i,x])=>[i,x.files?.some(f=>no.has(f.path))?{...x,files:x.files.filter(f=>!no.has(f.path)),...(x.own?{own:false}:{})}:x])),s=no.size?{...s0,logs:fit(s0.logs),journal:fit(s0.journal),settings:fit(s0.settings)}:s0;
-    say('Making the backup');
+    say('Making the backup');const whole=[];
     try{
       try{for(const f of(await Filesystem.readdir({path:'',directory})).files)if(/^adv160-tracker-backup-/.test(f.name))await Filesystem.deleteFile({path:f.name,directory})}catch{}
       const seen=new Set(),E=[{name:'data.json',bytes:async()=>new TextEncoder().encode(JSON.stringify(data(s,cover,made.toISOString())))}];
       if(cover)E.push({name:'cover.jpg',bytes:async()=>un64(cover.split(',')[1])});
       for(const f of filesOf(s))if(!seen.has(f.path)){seen.add(f.path);E.push({name:'files/'+f.path,bytes:async()=>{try{return await loadFile(f.path)}catch{const r=[...Object.values(s.logs),...Object.values(s.journal)].find(r=>r.files?.includes(f));throw{lost:{name:f.name,date:r?.date}}}}})}
       // Written in pieces, so a large backup never sits in memory twice.
-      let buf=[],n=0,first=true;const flush=async()=>{if(!n)return;const u=new Uint8Array(n);let o=0;for(const x of buf){u.set(x,o);o+=x.length}buf=[];n=0;const q={path,directory,data:b64(u)};await(first?Filesystem.writeFile(q):Filesystem.appendFile(q));first=false};
+      let buf=[],n=0,first=true;const flush=async()=>{if(!n)return;const u=new Uint8Array(n);let o=0;for(const x of buf){u.set(x,o);o+=x.length}buf=[];n=0;if(WEB){whole.push(u);return}const q={path,directory,data:b64(u)};await(first?Filesystem.writeFile(q):Filesystem.appendFile(q));first=false};
       await zip(E,async u=>{for(let o=0;o<u.length;o+=524288){const x=u.subarray(o,o+524288);buf.push(x);n+=x.length;if(n>=524288)await flush()}});await flush();
     }catch(e){return say(e?.lost?'The backup stopped, because "'+e.lost.name+'" is no longer on this phone. '+(e.lost.date?'Open the entry from '+e.lost.date+', remove that file':'Remove or replace your bike photo in Profile')+', then try again.':'The backup could not be made. Free some phone storage, then try again.')}
     try{
-      const{uri}=await Filesystem.getUri({path,directory});
-      await Share.share({title:'ADV160 Tracker backup',files:[uri]});
+      if(WEB)web.download(whole,path,'application/zip');
+      else{const{uri}=await Filesystem.getUri({path,directory});
+      await Share.share({title:'ADV160 Tracker backup',files:[uri]})}
       LS.setItem(MADE,made.toISOString());say('Backup made with '+count(s)+'. Keep it somewhere outside this phone.'+(window.shinroFresh?.()||''));
     }catch(e){say(/cancel/i.test(e?.message||'')?'Backup not shared, so it was not saved anywhere.':'The backup could not be shared.')}
   });
@@ -230,6 +236,7 @@ addEventListener('DOMContentLoaded',()=>{
   acct=account({store,ls:LS,tell,say,wipe:()=>{swap({...migrate(blank())},null);show()},keep:()=>swap({...store.state},LS.getItem(COVER)),cover:()=>LS.getItem(COVER),setCover:u=>{if(u)LS.setItem(COVER,u);else LS.removeItem(COVER);show()},
     files:{get:async p=>{try{return new Blob([await loadFile(p)],{type:TYPE[ext(p)]})}catch{return null}},has:async p=>{try{await Filesystem.stat({path:p,directory:Directory.Data});return true}catch{return false}},put:async(p,b)=>{await Filesystem.writeFile({path:p,directory:Directory.Data,data:b64(new Uint8Array(await b.arrayBuffer())),recursive:true})}}});
   window.shinroLink=u=>acct.link(u);if(window.shinroUrl)acct.link(window.shinroUrl);
+  if(WEB){const u=web.emailLink();if(u)acct.link(u);web.start({ls:LS,say,on:()=>acct.on,dates:()=>web.calendar(drawn?.[0]||[],time(),new Date(),T),onSave:f=>store.onSave(f)})}
   {const U=window.testUpdater||(Capacitor.isNativePlatform()&&registerPlugin('Updater'));
     if(U)updates({ls:LS,on:f=>{if(Capacitor.isNativePlatform())App.addListener('resume',f)},app:{version:()=>U.version(),install:()=>U.install(),get:async(o,f)=>{const h=await U.addListener('progress',e=>f(e.n));try{await U.get(o)}finally{h.remove()}}}}).catch(()=>{})}
   $('b-load').onclick=()=>$('file').click();

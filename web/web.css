@@ -1,0 +1,41 @@
+/* The website. A phone-sized window looks like the app; a wide one gets a menu at the side and two columns. */
+#n-on .two2{display:flex;gap:4px;flex:none}.acts a.btn{flex:1 1 100px;display:grid;place-items:center;text-align:center;min-height:48px;border-radius:26px;padding:8px 20px;font-weight:600;text-decoration:none;background:var(--soft);color:var(--ink)}
+@media (max-width:480px),(min-width:1000px) and (max-width:1300px){#n-on{flex-wrap:wrap}#n-on .two2{width:100%}#n-on .two2 button{flex:1}}
+@media (hover:hover) and (pointer:fine){
+  /* no camera to open on a computer, so one button to choose a photo is enough */
+  .shot label:has([capture]){display:none}.shot:has([capture]){grid-template-columns:minmax(0,1fr)}.shot:has([capture]) label{background:var(--paint);color:var(--paintink)}
+  button:not(:disabled,.pin,.od,.it,.en,.pn,.t,.me):hover,.acts a.btn:hover,.shot label:hover{filter:brightness(.94)}.it:hover,.en:hover,.menu a:hover{opacity:.72}nav a:not([aria-current]):hover{color:#fff}
+  .sheet::before{display:none}
+  #zs,#fil,.chi{scrollbar-width:thin}
+}
+@media (min-width:700px){
+  dialog{margin:auto;border-radius:28px;max-height:88dvh}@keyframes up{from{transform:translateY(16px);opacity:0}}
+}
+@media (min-width:1000px){
+  body{--rail:216px;padding-left:var(--rail)}
+  nav{inset:0 auto 0 0;width:var(--rail);border-radius:0;padding:28px 12px;box-shadow:none}
+  nav::before{content:"";display:block;height:44px;margin:0 8px 100px;background:url(wordmark.svg) left center/contain no-repeat}
+  nav .in{display:grid;grid-template-columns:1fr;gap:4px;padding:0;margin:0}
+  nav a{display:flex;place-content:normal;align-items:center;gap:12px;min-height:52px;padding:0 14px;font-size:16px;border-radius:26px}
+  nav a svg,nav a[aria-current] svg{width:24px!important;height:24px!important;padding:0;background:none;color:inherit}nav a[aria-current]{background:var(--glow);color:#06222b}
+  /* Add sits in the menu, on every page */
+  #fab,#fab[hidden]{display:flex!important;align-items:center;justify-content:center;gap:8px;left:20px;right:auto;top:96px;bottom:auto;width:calc(var(--rail) - 40px);height:54px;border-radius:27px;box-shadow:none;font-size:17px}
+  #fab::after{content:attr(aria-label)}#fab svg{width:24px;height:24px}
+  #fab:focus-visible{outline-color:#fff}
+  #toast{left:calc(50% + var(--rail)/2);bottom:28px}
+  body:not([data-v=home])::before{left:var(--rail)}
+  main{padding:40px 32px 80px!important}.in{max-width:1120px}
+  .bk+h2,main .bk{max-width:760px}
+  #v-log,#v-account,#v-booklet,#v-bikes,#v-history,#v-look,#v-gear,#v-riding,#v-phone,#v-language,#v-about{max-width:760px;margin-inline:auto}
+  .co{display:block}
+  /* Home: the bike stays in view while the list scrolls */
+  body[data-v=home]{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:start}
+  [data-v=home] header{position:sticky;top:0;height:100vh;height:100dvh;overflow-y:auto;scrollbar-width:none;border-right:1px solid var(--line)}
+  [data-v=home] header .in{max-width:none}[data-v=home] main{padding-top:32px!important;max-width:680px;width:100%;margin:0 auto}
+  .top{padding-inline:28px}.bay{padding-top:24px}.ctl{padding-inline:28px}.panel{padding:20px 28px 28px}#zs{flex-wrap:wrap;overflow:visible;margin:0;padding-inline:0}
+  .menu a{border-radius:12px}
+  #v-costs:not([hidden]){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 32px;align-items:start}#v-costs>:not(.co){grid-column:1/-1}
+  #v-schedule:not([hidden]){display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:0 32px;align-items:start}#v-schedule>:not(.co){grid-column:1/-1}#v-schedule .gh:first-child{padding-top:8px}
+  #v-schedule>.co+.co,#v-profile>.co:not(.co+.co){position:sticky;top:24px}
+  #v-profile:not([hidden]){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px;align-items:start}#cover{width:100%;margin:0;height:auto;aspect-ratio:4/3;border-radius:28px}#v-profile>.co+.co h3:first-child{margin-top:0}
+}

@@ -1,7 +1,7 @@
 // Filipino for the screens. The app keeps writing English; this layer swaps each phrase for the one in fil/*.txt as it appears.
 // Lines are `English|Filipino`. # stands for a number, {} for any words, and {2} for the second one of either kind.
-import A from './fil/1-app.txt';import B from './fil/2-phone.txt';import C from './fil/3-care.txt';import D from './fil/4-gear.txt';import E from './fil/5-riding.txt';import F from './fil/6-rest.txt';
-export const DICT=[A,B,C,D,E,F].join('\n').split('\n').filter(l=>l.includes('|')).map(l=>l.split('|'));
+import A from './fil/1-app.txt';import B from './fil/2-phone.txt';import C from './fil/3-care.txt';import D from './fil/4-gear.txt';import E from './fil/5-riding.txt';import F from './fil/6-rest.txt';import G from './fil/7-web.txt';
+export const DICT=[A,B,C,D,E,F,G].join('\n').split('\n').filter(l=>l.includes('|')).map(l=>l.split('|'));
 const W='\u2060',low=s=>s.toLowerCase(),re=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
 const EX=new Map(),PT=[];
 for(const[en,fil]of DICT){

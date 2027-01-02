@@ -6,7 +6,7 @@ export async function mock(port){
   M.sql=(u,s,a)=>lock=lock.catch(()=>{}).then(async()=>{await db.exec(`set role ${u?'authenticated':'anon'};select set_config('request.uid','${u||''}',false)`);try{return(await db.query(s,a)).rows}finally{await db.exec('reset role')}});
   const J=x=>Buffer.from(JSON.stringify(x)).toString('base64url'),pub=u=>({id:u.id,aud:'authenticated',role:'authenticated',email:u.email,identities:[{id:u.id}],app_metadata:{},user_metadata:{},created_at:'2026-01-01T00:00:00Z'});
   const sess=u=>{const t=J({alg:'HS256',typ:'JWT'})+'.'+J({sub:u.id,exp:Math.floor(Date.now()/1000)+3600,n:uid()})+'.c2ln',r=uid();toks[t]=u.id;ref[r]=u;return{access_token:t,refresh_token:r,token_type:'bearer',expires_in:3600,expires_at:Math.floor(Date.now()/1000)+3600,user:pub(u)}};
-  const send=(u,kind,to)=>{const c=uid();codes[c]=u;M.mail.push({to:u.email,kind,url:to+'?code='+c})};
+  const send=(u,kind,to)=>{const c=uid();codes[c]=u;M.mail.push({to:u.email,kind,url:to+(to.includes('?')?'&':'?')+'code='+c})};
   M.srv=http.createServer(async(q,s)=>{
     const b=[];for await(const c of q)b.push(c);const raw=Buffer.concat(b),U=new URL(q.url,'http://x'),p=U.pathname,g=U.searchParams;
     const out=(n,x,h={})=>{s.writeHead(n,{'access-control-allow-origin':'*','access-control-allow-headers':'*, authorization, apikey, content-type, prefer, x-client-info, x-supabase-api-version, x-upsert, cache-control, accept-profile, content-profile','access-control-allow-methods':'*, DELETE, PUT, PATCH','content-type':'application/json',...h});s.end(x===undefined?'':Buffer.isBuffer(x)?x:JSON.stringify(x))},no=(n,code,msg)=>out(n,{code:n,error_code:code,msg:msg||code},{'x-supabase-api-version':'2024-01-01'});
