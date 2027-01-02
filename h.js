@@ -16,7 +16,7 @@ exports.wrap=p=>{
  p.del=async l=>{await l.locator('[data-a=edit]').click();await o.click('#ff [data-a=del]')};
 };
 exports.run=async(port,seed,fn,name)=>{let b,sv;const er=[];try{
- sv=http.createServer((q,s)=>{const f=__dirname+'/www'+(q.url==='/'?'/index.html':q.url);if(!fs.existsSync(f)){s.writeHead(404);return s.end()}s.setHeader('content-type',f.endsWith('html')?'text/html':f.endsWith('js')?'text/javascript':'application/octet-stream');s.end(fs.readFileSync(f))}).listen(port);
+ sv=http.createServer((q,s)=>{const f=__dirname+'/'+(process.env.DIST||'www')+(q.url==='/'?'/index.html':q.url);if(!fs.existsSync(f)){s.writeHead(404);return s.end()}s.setHeader('content-type',f.endsWith('html')?'text/html':f.endsWith('js')?'text/javascript':'application/octet-stream');s.end(fs.readFileSync(f))}).listen(port);
  b=await chromium.launch();const c=await b.newContext({viewport:{width:390,height:844},acceptDownloads:true,reducedMotion:process.env.MOTION?'no-preference':'reduce',deviceScaleFactor:+process.env.DSF||1}),p=await c.newPage();p.setDefaultTimeout(8000);p.on('pageerror',e=>er.push(e.message));p.er=er;p.dlg=[];exports.wrap(p);p.on('dialog',d=>{p.dlg.push(d.message());d.accept()});
  const U='http://localhost:'+port+'/';
  await p.addInitScript(v=>{if(location.protocol==='http:'&&!localStorage['shinro-v1']&&!localStorage['shinro-v2'])localStorage['shinro-v1']=JSON.stringify(v)},{items:JSON.parse(fs.readFileSync(__dirname+'/seed.json')),logs:{},settings:{main:{currency:'₱',kmDay:null}},...seed,lang:undefined});

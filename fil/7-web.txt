@@ -1,0 +1,29 @@
+Your log is kept only in this browser.|Nasa browser na ito lang ang log mo.
+Log in to save it online and see it on your phone too.|Mag-log in para ma-save ito online at makita rin sa phone mo.
+Not now|Huwag muna
+Reload|I-reload
+A new version is ready.|Handa na ang bagong bersyon.
+Next reminder: {}, {}.|Susunod na paalala: {}, {}.
+No item has a due date yet.|Wala pang item na may takdang petsa.
+Time saved.|Na-save ang oras.
+Add the dates to your calendar again to use it there.|Idagdag ulit ang mga petsa sa kalendaryo mo para magamit ito roon.
+The calendar reminds you at this time a week before, a day before, and on the day.|Magpapaalala ang kalendaryo sa oras na ito isang linggo bago, isang araw bago, at sa mismong araw.
+Items counted only by distance are not in it.|Wala roon ang mga item na sa layo lang binibilang.
+Add to calendar|Idagdag sa kalendaryo
+Get the Android app|Kunin ang Android app
+A website cannot alert you while it is closed.|Hindi makakapagpaalala ang website kapag nakasara ito.
+The Android app can, every day.|Kaya iyon ng Android app, araw-araw.
+No item has a coming due date yet.|Wala pang item na may paparating na takdang petsa.
+Log a service first.|Mag-log muna ng service.
+Calendar file made with # date.|Nagawa ang calendar file na may # petsa.
+Calendar file made with # dates.|Nagawa ang calendar file na may # petsa.
+Open it to add them to your calendar.|Buksan ito para maidagdag sa kalendaryo mo.
+The date is estimated from your usual riding.|Tantiya ang petsa mula sa karaniwan mong pagmamaneho.
+Save one now and then, and before you clear your browser.|Mag-save paminsan-minsan, at bago mo linisin ang browser mo.
+The next reset or restore replaces that copy, and clearing your browser removes it.|Papalitan iyon ng susunod na reset o restore, at mawawala kapag nilinis ang browser mo.
+Install on this device|I-install sa device na ito
+Opens in its own window, also without internet|Bubukas sa sarili nitong window, kahit walang internet
+Android app|Android app
+Daily alerts and a home screen widget|Araw-araw na alerts at widget sa home screen
+On a shared computer, log out when you finish and clear this site in the browser settings.|Sa computer na may ibang gumagamit, mag-log out pagkatapos at linisin ang site na ito sa settings ng browser.
+Your log stays in the browser until you do.|Mananatili ang log mo sa browser hanggang gawin mo iyon.

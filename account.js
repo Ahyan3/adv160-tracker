@@ -3,7 +3,8 @@ import {createClient} from '@supabase/supabase-js';
 import cloud from './cloud.json';
 import {createSync,COVER,COLLS} from './sync.js';
 import {icon} from './icons-ui.js';
-const OWNER='shinro-owner',BACK='shinro://auth/',PAGE=200;
+import {BACK as SITE} from './web/web.js';
+const OWNER='shinro-owner',BACK=WEB?SITE():'shinro://auth/',PAGE=200;
 const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const friendly=e=>{const c=e?.code||'',m=e?.message||'';
   if(e?.name==='AuthRetryableFetchError'||/fetch|network|load failed/i.test(m)||navigator.onLine===false)return'No connection. Check your internet, then try again.';
@@ -33,14 +34,14 @@ export function account({store,ls,tell,say,wipe,keep,cover,setCover,files}){
   }
   const soon=(ms=2500)=>{if(me){clearTimeout(timer);timer=setTimeout(run,ms)}};
   const status=()=>{const n=sync.waiting;return state||(n?n+(n===1?' change is':' changes are')+' waiting to be saved online.':sync.at?'Everything is saved online. Last checked '+new Date(sync.at).toLocaleString('en',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'})+'.':'Not saved online yet.')};
-  function line(){$('m-account').textContent=me?me.email:ls.getItem(OWNER)?'You are logged out. New entries are only on this phone.':'Save your log online and use it on another phone';if($('ac-s'))$('ac-s').textContent=me?status():''}
+  function line(){window.onShinroAccount?.();$('m-account').textContent=me?me.email:ls.getItem(OWNER)?'You are logged out. New entries are only on this phone.':'Save your log online and use it on another phone';if($('ac-s'))$('ac-s').textContent=me?status():''}
   const field=(id,l,type,auto,v='')=>`<label>${l}<input id="${id}" type="${type}" autocomplete="${auto}" value="${esc(v)}"${type==='email'?' inputmode="email" autocapitalize="none" spellcheck="false"':''}></label>`,eye='<label class="c"><input type="checkbox" id="ac-eye">Show password</label>';
   function paint(m=mode,note=''){if(me)mail=me.email;
     mode=me&&m!=='new'?'me':m==='me'?'in':m;const T={in:'Log in',up:'Create your account',forgot:'Reset your password',sent:'Check your email',new:'Choose a new password',me:'Your account'}[mode];
     $('ac-t').textContent=T;
     const go=t=>`<p id="ac-e" role="alert">${esc(note)}</p><button class="go" type="submit" id="ac-go">${t}</button>`,link=(m,t)=>`<button class="t" type="button" data-m="${m}">${t}</button>`;
     $('ac').innerHTML={
-      in:()=>field('ac-m','Email','email','email',mail)+field('ac-p','Password','password','current-password')+eye+go('Log in')+link('forgot','Forgot password')+link('up','Create an account'),
+      in:()=>field('ac-m','Email','email','email',mail)+field('ac-p','Password','password','current-password')+eye+go('Log in')+link('forgot','Forgot password')+link('up','Create an account')+(WEB?'<p class="sub">On a shared computer, log out when you finish and clear this site in the browser settings. Your log stays in the browser until you do.</p>':''),
       up:()=>'<p class="sub">Your log, photos and settings are saved online, so a lost or new phone does not lose them. The app still works without internet.</p>'+field('ac-m','Email','email','email',mail)+field('ac-p','Password, 8 or more characters','password','new-password')+eye+'<p class="sub"><b>Write your password down or save it in your phone.</b> It cannot be recovered by email yet, so without it nobody can open your online copy.</p><label class="c"><input type="checkbox" id="ac-k">I have saved my password</label>'+go('Create account')+link('in','I already have an account')+'<details class="mix"><summary>Who can see it</summary><p class="sub">Saved online: your email, your log, and the photos and numbers you add, such as the plate. Other riders cannot open it. The person who runs this app can reach the server it is kept on, which is run by Supabase. Do not save anything you would not want them to see.</p><p class="sub">You can delete the account and everything online at any time, under Profile, Account.</p></details>',
       forgot:()=>field('ac-m','Email','email','email',mail)+'<p class="sub">This works only for addresses the app can send email to. If a phone is still logged in, open Account there and tap Change password.</p>'+go('Send the reset email')+link('in','Back to log in'),
       sent:()=>`<p>We sent an email to <b>${esc(mail)}</b>. Open its link on this phone. If the app does not open by itself, come back here and log in.</p><p id="ac-e" role="alert">${esc(note)}</p>${link('in','Log in')}`,

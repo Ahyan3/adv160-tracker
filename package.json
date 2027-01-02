@@ -4,6 +4,8 @@
   "description": "Offline maintenance log and reminders for a Honda ADV160",
   "scripts": {
     "build": "python3 build.py",
+    "build:web": "WEB=1 python3 build.py",
+    "test:web": "node web/test.js",
     "test": "./all.sh",
     "sync": "npm run build && cap sync android"
   },
